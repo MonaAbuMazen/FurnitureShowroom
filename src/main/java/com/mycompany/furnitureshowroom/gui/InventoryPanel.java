@@ -13,6 +13,8 @@ import com.mycompany.furnitureshowroom.classes.InventoryClass;
 import com.mycompany.furnitureshowroom.db_access.InventoryDB;
 import com.mycompany.furnitureshowroom.jdbc.JDBConnection;
 import java.awt.Font;
+import java.awt.Image;
+import javax.swing.ImageIcon;
 
 public class InventoryPanel extends javax.swing.JPanel {
 
@@ -22,7 +24,10 @@ public class InventoryPanel extends javax.swing.JPanel {
     public InventoryPanel() {
         initComponents();
         inventory_show_table.getTableHeader().setFont(new Font("Times New Roman", Font.BOLD, 14));
-            
+        ImageIcon homeicon = new ImageIcon(getClass().getResource("/images/Home.png"));
+        Image imgHome = homeicon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
+        inventory_to_home_button.setIcon(new ImageIcon(imgHome));
+
     }
 
     /**
@@ -34,7 +39,6 @@ public class InventoryPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Supplyment_to_Home = new javax.swing.JLabel();
         inventory_id_label = new javax.swing.JLabel();
         furniture_id_label = new javax.swing.JLabel();
         warehouse_id_label = new javax.swing.JLabel();
@@ -56,19 +60,9 @@ public class InventoryPanel extends javax.swing.JPanel {
         inventory_delete_button = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         inventory_show_table = new javax.swing.JTable();
+        inventory_to_home_button = new javax.swing.JButton();
 
         setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Inventory", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Castellar", 1, 18))); // NOI18N
-
-        Supplyment_to_Home.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/furnitureshowroom/gui/download2.png"))); // NOI18N
-        Supplyment_to_Home.addAncestorListener(new javax.swing.event.AncestorListener() {
-            public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
-                Supplyment_to_HomeAncestorAdded(evt);
-            }
-            public void ancestorMoved(javax.swing.event.AncestorEvent evt) {
-            }
-            public void ancestorRemoved(javax.swing.event.AncestorEvent evt) {
-            }
-        });
 
         inventory_id_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         inventory_id_label.setText("Inventory ID");
@@ -171,9 +165,7 @@ public class InventoryPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(Supplyment_to_Home, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(332, 332, 332)
+                        .addGap(473, 473, 473)
                         .addComponent(inventory_add_button)
                         .addGap(18, 18, 18)
                         .addComponent(inventory_show_all_button)
@@ -192,7 +184,8 @@ public class InventoryPanel extends javax.swing.JPanel {
                             .addComponent(inventory_color_label)
                             .addComponent(inventory_size_label)
                             .addComponent(inventory_selling_price)
-                            .addComponent(inventory_current_quantity_label, javax.swing.GroupLayout.PREFERRED_SIZE, 235, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(inventory_current_quantity_label, javax.swing.GroupLayout.PREFERRED_SIZE, 235, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(inventory_to_home_button))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(inventory_size_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -209,15 +202,15 @@ public class InventoryPanel extends javax.swing.JPanel {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(Supplyment_to_Home, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(inventory_add_button)
-                        .addComponent(inventory_show_all_button)
-                        .addComponent(inventory_search_button)
-                        .addComponent(inventory_update_button)
-                        .addComponent(inventory_delete_button)))
+                .addGap(29, 29, 29)
+                .addComponent(inventory_to_home_button)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(inventory_add_button)
+                    .addComponent(inventory_show_all_button)
+                    .addComponent(inventory_search_button)
+                    .addComponent(inventory_update_button)
+                    .addComponent(inventory_delete_button))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -252,10 +245,6 @@ public class InventoryPanel extends javax.swing.JPanel {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
-
-    private void Supplyment_to_HomeAncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_Supplyment_to_HomeAncestorAdded
-        // TODO add your handling code here:
-    }//GEN-LAST:event_Supplyment_to_HomeAncestorAdded
 
     private void inventory_id_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_inventory_id_textfieldActionPerformed
         // TODO add your handling code here:
@@ -311,7 +300,6 @@ public class InventoryPanel extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel Supplyment_to_Home;
     private javax.swing.JLabel furniture_id_label;
     private javax.swing.JTextField furniture_id_textfield;
     private javax.swing.JTextField invenotory_color_textfield;
@@ -329,6 +317,7 @@ public class InventoryPanel extends javax.swing.JPanel {
     private javax.swing.JTable inventory_show_table;
     private javax.swing.JLabel inventory_size_label;
     private javax.swing.JTextField inventory_size_textfield;
+    private javax.swing.JButton inventory_to_home_button;
     private javax.swing.JButton inventory_update_button;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel warehouse_id_label;

@@ -24,7 +24,7 @@ public class SupplierPanel extends javax.swing.JPanel {
      */
     public SupplierPanel() {
         initComponents();
-        setSize(420, 1360);
+        //setSize(420, 1360);
         supplier_show_table.getTableHeader().setFont(new Font("Times New Roman", Font.BOLD, 14));
         ImageIcon homeicon = new ImageIcon(getClass().getResource("/images/Home.png"));
         Image imgHome = homeicon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
@@ -149,6 +149,7 @@ public class SupplierPanel extends javax.swing.JPanel {
                 return types [columnIndex];
             }
         });
+        supplier_show_table.setPreferredSize(new java.awt.Dimension(1350, 279));
         supplier_show_table.addAncestorListener(new javax.swing.event.AncestorListener() {
             public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
                 supplier_show_tableAncestorAdded(evt);
@@ -159,8 +160,6 @@ public class SupplierPanel extends javax.swing.JPanel {
             }
         });
         jScrollPane1.setViewportView(supplier_show_table);
-
-        supplier_to_home_button.setText("jButton1");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -247,7 +246,7 @@ public class SupplierPanel extends javax.swing.JPanel {
                             .addComponent(supplier_tax_number_label)
                             .addComponent(supplier_tax_number_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(53, Short.MAX_VALUE))
         );
 
         supplier_id_label.getAccessibleContext().setAccessibleName("");

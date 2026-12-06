@@ -9,14 +9,14 @@ package com.mycompany.furnitureshowroom;
  * @author Home
  */
 
-import com.mycompany.furnitureshowroom.gui.SupplierPanel;
-
+import com.mycompany.furnitureshowroom.gui.MainFrame;
+import javax.swing.SwingUtilities;
 
 public class FurnitureShowroom {
 
     public static void main(String[] args) {
 
-        
+        SwingUtilities.invokeLater(() -> new MainFrame().setVisible(true));
 
     }
 }
