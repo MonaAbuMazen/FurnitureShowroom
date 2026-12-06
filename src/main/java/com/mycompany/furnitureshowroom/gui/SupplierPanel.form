@@ -16,13 +16,243 @@
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-          <EmptySpace min="0" pref="854" max="32767" attributes="0"/>
+          <Group type="102" alignment="0" attributes="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="supplier_id_label" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_first_name_label" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_phone_label" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_street_label" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_city_label" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_tax_number_label" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_email_address_label" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                          <Component id="supplier_id_textfield" alignment="0" pref="150" max="32767" attributes="0"/>
+                          <Component id="supplier_first_name_textfield" alignment="0" max="32767" attributes="0"/>
+                          <Component id="supplier_phone_textfield" alignment="0" max="32767" attributes="0"/>
+                          <Component id="supplier_email_address_textfield" alignment="0" max="32767" attributes="0"/>
+                          <Component id="supplier_city_textfield" alignment="0" max="32767" attributes="0"/>
+                          <Component id="supplier_street_textfield" alignment="0" max="32767" attributes="0"/>
+                          <Component id="supplier_tax_number_textfield" alignment="0" max="32767" attributes="0"/>
+                      </Group>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="Supplier_to_Home" min="-2" max="-2" attributes="0"/>
+                  </Group>
+              </Group>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" attributes="0">
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Component id="jScrollPane1" min="-2" pref="940" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace min="-2" pref="54" max="-2" attributes="0"/>
+                      <Component id="supplier_add_button" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Component id="supplier_show_all_button" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Component id="supplier_search_button" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Component id="supplier_update_button" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Component id="supplier_delete_button" min="-2" max="-2" attributes="0"/>
+                  </Group>
+              </Group>
+              <EmptySpace pref="35" max="32767" attributes="0"/>
+          </Group>
       </Group>
     </DimensionLayout>
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
-          <EmptySpace min="0" pref="428" max="32767" attributes="0"/>
+          <Group type="102" alignment="0" attributes="0">
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="1" attributes="0">
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="supplier_add_button" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="supplier_show_all_button" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="supplier_search_button" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="supplier_update_button" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="supplier_delete_button" alignment="3" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Component id="Supplier_to_Home" min="-2" pref="55" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                  <Component id="supplier_id_textfield" min="-2" max="-2" attributes="0"/>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="supplier_id_label" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="supplier_first_name_label" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_first_name_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="supplier_phone_label" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_phone_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="supplier_email_address_label" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_email_address_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="supplier_city_label" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_city_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="supplier_street_label" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_street_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="supplier_tax_number_label" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_tax_number_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                  </Group>
+                  <Component id="jScrollPane1" alignment="0" min="-2" pref="250" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace pref="28" max="32767" attributes="0"/>
+          </Group>
       </Group>
     </DimensionLayout>
   </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="supplier_id_label">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Supplier ID"/>
+      </Properties>
+      <AccessibilityProperties>
+        <Property name="AccessibleContext.accessibleName" type="java.lang.String" value=""/>
+      </AccessibilityProperties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="supplier_first_name_label">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Supplier Name"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="supplier_phone_label">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Supplier Phone"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="supplier_email_address_label">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Supplier Email Address"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="supplier_city_label">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Supplier City"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="supplier_street_label">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Supplier Street"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="supplier_tax_number_label">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Supplier Tax Number"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="supplier_add_button">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="add"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_add_buttonActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="supplier_show_all_button">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="show all"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_show_all_buttonActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="supplier_update_button">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="update"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_update_buttonActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="supplier_delete_button">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="delete"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_delete_buttonActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JTextField" name="supplier_id_textfield">
+    </Component>
+    <Component class="javax.swing.JTextField" name="supplier_first_name_textfield">
+    </Component>
+    <Component class="javax.swing.JTextField" name="supplier_phone_textfield">
+    </Component>
+    <Component class="javax.swing.JTextField" name="supplier_email_address_textfield">
+    </Component>
+    <Component class="javax.swing.JTextField" name="supplier_city_textfield">
+    </Component>
+    <Component class="javax.swing.JTextField" name="supplier_street_textfield">
+    </Component>
+    <Component class="javax.swing.JTextField" name="supplier_tax_number_textfield">
+    </Component>
+    <Component class="javax.swing.JButton" name="supplier_search_button">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="search"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_search_buttonActionPerformed"/>
+      </Events>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="jScrollPane1">
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTable" name="supplier_show_table">
+          <Properties>
+            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+              <Table columnCount="7" rowCount="5">
+                <Column editable="true" title="Supplier ID" type="java.lang.String"/>
+                <Column editable="true" title="Supplier Name" type="java.lang.String"/>
+                <Column editable="true" title="Supplier Phone" type="java.lang.String"/>
+                <Column editable="true" title="Supplier Email Address" type="java.lang.String"/>
+                <Column editable="true" title="Supplier City" type="java.lang.String"/>
+                <Column editable="true" title="Supplier Street" type="java.lang.String"/>
+                <Column editable="true" title="Supplier Tax Number" type="java.lang.String"/>
+              </Table>
+            </Property>
+          </Properties>
+          <Events>
+            <EventHandler event="ancestorAdded" listener="javax.swing.event.AncestorListener" parameters="javax.swing.event.AncestorEvent" handler="supplier_show_tableAncestorAdded"/>
+          </Events>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JLabel" name="Supplier_to_Home">
+      <Properties>
+        <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+          <Image iconType="3" name="/com/mycompany/furnitureshowroom/gui/home_55dp_EA3323_FILL0_wght400_GRAD0_opsz48.png"/>
+        </Property>
+      </Properties>
+      <Events>
+        <EventHandler event="ancestorAdded" listener="javax.swing.event.AncestorListener" parameters="javax.swing.event.AncestorEvent" handler="Supplier_to_HomeAncestorAdded"/>
+      </Events>
+    </Component>
+  </SubComponents>
 </Form>
