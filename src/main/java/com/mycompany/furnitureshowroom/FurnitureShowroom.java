@@ -8,9 +8,15 @@ package com.mycompany.furnitureshowroom;
  *
  * @author Home
  */
+
+import com.mycompany.furnitureshowroom.gui.SupplierPanel;
+
+
 public class FurnitureShowroom {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+
+        
+
     }
 }

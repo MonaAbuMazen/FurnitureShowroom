@@ -13,6 +13,9 @@ import com.mycompany.furnitureshowroom.classes.SupplierClass;
 import com.mycompany.furnitureshowroom.db_access.SupplierDB;
 import com.mycompany.furnitureshowroom.jdbc.JDBConnection;
 import java.awt.Font;
+import java.awt.Image;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 
 public class SupplierPanel extends javax.swing.JPanel {
 
@@ -21,7 +24,11 @@ public class SupplierPanel extends javax.swing.JPanel {
      */
     public SupplierPanel() {
         initComponents();
+        setSize(420, 1360);
         supplier_show_table.getTableHeader().setFont(new Font("Times New Roman", Font.BOLD, 14));
+        ImageIcon homeicon = new ImageIcon(getClass().getResource("/images/Home.png"));
+        Image imgHome = homeicon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
+        supplier_to_home_button.setIcon(new ImageIcon(imgHome));
 
     }
 
@@ -55,7 +62,7 @@ public class SupplierPanel extends javax.swing.JPanel {
         supplier_search_button = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         supplier_show_table = new javax.swing.JTable();
-        Supplier_to_Home = new javax.swing.JLabel();
+        supplier_to_home_button = new javax.swing.JButton();
 
         setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Supplier", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Castellar", 1, 18))); // NOI18N
 
@@ -153,16 +160,7 @@ public class SupplierPanel extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(supplier_show_table);
 
-        Supplier_to_Home.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/furnitureshowroom/gui/download2.png"))); // NOI18N
-        Supplier_to_Home.addAncestorListener(new javax.swing.event.AncestorListener() {
-            public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
-                Supplier_to_HomeAncestorAdded(evt);
-            }
-            public void ancestorMoved(javax.swing.event.AncestorEvent evt) {
-            }
-            public void ancestorRemoved(javax.swing.event.AncestorEvent evt) {
-            }
-        });
+        supplier_to_home_button.setText("jButton1");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -171,9 +169,7 @@ public class SupplierPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(Supplier_to_Home, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(286, 286, 286)
+                        .addGap(427, 427, 427)
                         .addComponent(supplier_add_button)
                         .addGap(18, 18, 18)
                         .addComponent(supplier_show_all_button)
@@ -203,21 +199,24 @@ public class SupplierPanel extends javax.swing.JPanel {
                             .addComponent(supplier_street_textfield)
                             .addComponent(supplier_tax_number_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 940, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 940, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(supplier_to_home_button)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(Supplier_to_Home, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(supplier_add_button)
-                        .addComponent(supplier_show_all_button)
-                        .addComponent(supplier_search_button)
-                        .addComponent(supplier_update_button)
-                        .addComponent(supplier_delete_button)))
+                .addGap(17, 17, 17)
+                .addComponent(supplier_to_home_button)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(supplier_add_button)
+                    .addComponent(supplier_show_all_button)
+                    .addComponent(supplier_search_button)
+                    .addComponent(supplier_update_button)
+                    .addComponent(supplier_delete_button))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(supplier_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -281,10 +280,6 @@ public class SupplierPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_supplier_show_tableAncestorAdded
 
-    private void Supplier_to_HomeAncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_Supplier_to_HomeAncestorAdded
-        // TODO add your handling code here:
-    }//GEN-LAST:event_Supplier_to_HomeAncestorAdded
-
     private void supplier_id_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_id_textfieldActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_supplier_id_textfieldActionPerformed
@@ -316,7 +311,6 @@ public class SupplierPanel extends javax.swing.JPanel {
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel Supplier_to_Home;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JButton supplier_add_button;
     private javax.swing.JLabel supplier_city_label;
@@ -337,6 +331,7 @@ public class SupplierPanel extends javax.swing.JPanel {
     private javax.swing.JTextField supplier_street_textfield;
     private javax.swing.JLabel supplier_tax_number_label;
     private javax.swing.JTextField supplier_tax_number_textfield;
+    private javax.swing.JButton supplier_to_home_button;
     private javax.swing.JButton supplier_update_button;
     // End of variables declaration//GEN-END:variables
 }
