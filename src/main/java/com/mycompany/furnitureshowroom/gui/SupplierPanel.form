@@ -29,16 +29,6 @@
                           <Component id="supplier_tax_number_label" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="supplier_email_address_label" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Component id="supplier_id_textfield" alignment="0" pref="150" max="32767" attributes="0"/>
-                          <Component id="supplier_first_name_textfield" alignment="0" max="32767" attributes="0"/>
-                          <Component id="supplier_phone_textfield" alignment="0" max="32767" attributes="0"/>
-                          <Component id="supplier_email_address_textfield" alignment="0" max="32767" attributes="0"/>
-                          <Component id="supplier_city_textfield" alignment="0" max="32767" attributes="0"/>
-                          <Component id="supplier_street_textfield" alignment="0" max="32767" attributes="0"/>
-                          <Component id="supplier_tax_number_textfield" alignment="0" max="32767" attributes="0"/>
-                      </Group>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace max="-2" attributes="0"/>
@@ -47,11 +37,7 @@
               </Group>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="jScrollPane1" min="-2" pref="940" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="54" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="222" max="-2" attributes="0"/>
                       <Component id="supplier_add_button" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="supplier_show_all_button" min="-2" max="-2" attributes="0"/>
@@ -62,8 +48,22 @@
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="supplier_delete_button" min="-2" max="-2" attributes="0"/>
                   </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                          <Component id="supplier_id_textfield" alignment="0" max="32767" attributes="0"/>
+                          <Component id="supplier_first_name_textfield" alignment="0" max="32767" attributes="0"/>
+                          <Component id="supplier_phone_textfield" alignment="0" max="32767" attributes="0"/>
+                          <Component id="supplier_email_address_textfield" alignment="0" max="32767" attributes="0"/>
+                          <Component id="supplier_city_textfield" alignment="0" max="32767" attributes="0"/>
+                          <Component id="supplier_street_textfield" alignment="0" max="32767" attributes="0"/>
+                          <Component id="supplier_tax_number_textfield" alignment="0" min="-2" pref="150" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Component id="jScrollPane1" min="-2" pref="940" max="-2" attributes="0"/>
+                  </Group>
               </Group>
-              <EmptySpace pref="35" max="32767" attributes="0"/>
+              <EmptySpace pref="16" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -119,7 +119,7 @@
                   </Group>
                   <Component id="jScrollPane1" alignment="0" min="-2" pref="250" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace pref="28" max="32767" attributes="0"/>
+              <EmptySpace pref="23" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -127,6 +127,9 @@
   <SubComponents>
     <Component class="javax.swing.JLabel" name="supplier_id_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplier ID"/>
       </Properties>
       <AccessibilityProperties>
@@ -135,36 +138,57 @@
     </Component>
     <Component class="javax.swing.JLabel" name="supplier_first_name_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplier Name"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="supplier_phone_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplier Phone"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="supplier_email_address_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplier Email Address"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="supplier_city_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplier City"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="supplier_street_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplier Street"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="supplier_tax_number_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplier Tax Number"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="supplier_add_button">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="add"/>
       </Properties>
       <Events>
@@ -173,6 +197,9 @@
     </Component>
     <Component class="javax.swing.JButton" name="supplier_show_all_button">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="show all"/>
       </Properties>
       <Events>
@@ -181,6 +208,9 @@
     </Component>
     <Component class="javax.swing.JButton" name="supplier_update_button">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="update"/>
       </Properties>
       <Events>
@@ -189,6 +219,9 @@
     </Component>
     <Component class="javax.swing.JButton" name="supplier_delete_button">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="delete"/>
       </Properties>
       <Events>
@@ -196,21 +229,59 @@
       </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_id_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="14" style="1"/>
+        </Property>
+      </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_first_name_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="14" style="1"/>
+        </Property>
+      </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_phone_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="14" style="1"/>
+        </Property>
+      </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_email_address_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="14" style="1"/>
+        </Property>
+      </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_city_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="14" style="1"/>
+        </Property>
+      </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_street_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="14" style="1"/>
+        </Property>
+      </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_tax_number_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="14" style="1"/>
+        </Property>
+      </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="supplier_search_button">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="search"/>
       </Properties>
       <Events>
@@ -226,6 +297,9 @@
       <SubComponents>
         <Component class="javax.swing.JTable" name="supplier_show_table">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Calibri" size="14" style="1"/>
+            </Property>
             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
               <Table columnCount="7" rowCount="5">
                 <Column editable="true" title="Supplier ID" type="java.lang.String"/>

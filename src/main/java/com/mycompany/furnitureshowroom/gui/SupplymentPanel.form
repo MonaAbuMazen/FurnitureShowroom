@@ -21,7 +21,7 @@
                   <Group type="102" attributes="0">
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="Supplyment_to_Home" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="295" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="379" max="-2" attributes="0"/>
                       <Component id="supplyment_add_button" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="supplyment_show_all_button" min="-2" max="-2" attributes="0"/>
@@ -39,13 +39,15 @@
                           <Component id="supplier_id_label" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="furniture_id_label" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="request_date_label" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="supplyment_date_label" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="supplied_color_label" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="supplied_size_label" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="supplied_quantity_label" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="furniture_purchase_price_label" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
+                              <Component id="supplied_color_label" alignment="0" max="32767" attributes="0"/>
+                              <Component id="supplyment_date_label" alignment="0" max="32767" attributes="0"/>
+                          </Group>
+                          <Component id="furniture_purchase_price_label" min="-2" pref="213" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Component id="supplyment_id_textfield" alignment="0" pref="150" max="32767" attributes="0"/>
                           <Component id="supplier_id_textfield" alignment="0" max="32767" attributes="0"/>
@@ -61,7 +63,7 @@
                       <Component id="jScrollPane1" min="-2" pref="1212" max="-2" attributes="0"/>
                   </Group>
               </Group>
-              <EmptySpace pref="38" max="32767" attributes="0"/>
+              <EmptySpace pref="85" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -79,7 +81,7 @@
                       <Component id="supplyment_delete_button" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
               </Group>
-              <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
+              <EmptySpace min="23" pref="23" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="3" attributes="0">
@@ -127,9 +129,9 @@
                           <Component id="furniture_purchase_price_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
-                  <Component id="jScrollPane1" min="-2" pref="347" max="-2" attributes="0"/>
+                  <Component id="jScrollPane1" alignment="1" min="-2" pref="405" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace pref="20" max="32767" attributes="0"/>
+              <EmptySpace pref="21" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -147,96 +149,171 @@
     </Component>
     <Component class="javax.swing.JLabel" name="supplyment_id_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplyment ID"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="supplier_id_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplier ID"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="supplyment_id_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="18" style="1"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplyment_id_textfieldActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_id_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="18" style="1"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_id_textfieldActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="furniture_id_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Furniture ID"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="furniture_id_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="18" style="1"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="furniture_id_textfieldActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="request_date_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Request Date"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="request_date_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="18" style="1"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="request_date_textfieldActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="supplyment_date_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplyment Date"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="supplyment_date_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="18" style="1"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplyment_date_textfieldActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="supplied_color_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplied Color"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="supplied_size_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplied Size"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="supplied_quantity_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Supplied Quantity"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="furniture_purchase_price_label">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Furniture Purchase Price"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="supplied_color_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="18" style="1"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplied_color_textfieldActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="supplied_size_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="18" style="1"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplied_size_textfieldActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="supplied_quantity_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="18" style="1"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplied_quantity_textfieldActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="furniture_purchase_price_textfield">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Calibri" size="18" style="1"/>
+        </Property>
+      </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="furniture_purchase_price_textfieldActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JButton" name="supplyment_add_button">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="add"/>
       </Properties>
       <Events>
@@ -245,11 +322,17 @@
     </Component>
     <Component class="javax.swing.JButton" name="supplyment_show_all_button">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="show all"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="supplyment_search_button">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="search"/>
       </Properties>
       <Events>
@@ -258,6 +341,9 @@
     </Component>
     <Component class="javax.swing.JButton" name="supplyment_update_button">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="update"/>
       </Properties>
       <Events>
@@ -266,6 +352,9 @@
     </Component>
     <Component class="javax.swing.JButton" name="supplyment_delete_button">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="delete"/>
       </Properties>
     </Component>
@@ -278,17 +367,20 @@
       <SubComponents>
         <Component class="javax.swing.JTable" name="supplyment_show_table">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Calibri" size="14" style="1"/>
+            </Property>
             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
               <Table columnCount="9" rowCount="5">
-                <Column editable="true" title="Supplyment ID" type="java.lang.String"/>
-                <Column editable="true" title="Furniture ID" type="java.lang.String"/>
-                <Column editable="true" title="Supplier ID" type="java.lang.String"/>
-                <Column editable="true" title="Request Date" type="java.lang.String"/>
-                <Column editable="true" title="Supplyment Date" type="java.lang.String"/>
-                <Column editable="true" title="Supplied Color" type="java.lang.String"/>
-                <Column editable="true" title="Supplied Size" type="java.lang.String"/>
-                <Column editable="true" title="Supplied Quantity" type="java.lang.String"/>
-                <Column editable="true" title="Furniture Purchase Price" type="java.lang.Integer"/>
+                <Column editable="false" title="Supplyment ID" type="java.lang.String"/>
+                <Column editable="false" title="Furniture ID" type="java.lang.String"/>
+                <Column editable="false" title="Supplier ID" type="java.lang.String"/>
+                <Column editable="false" title="Request Date" type="java.lang.String"/>
+                <Column editable="false" title="Supplyment Date" type="java.lang.String"/>
+                <Column editable="false" title="Supplied Color" type="java.lang.String"/>
+                <Column editable="false" title="Supplied Size" type="java.lang.String"/>
+                <Column editable="false" title="Supplied Quantity" type="java.lang.String"/>
+                <Column editable="false" title="Furniture Purchase Price" type="java.lang.Integer"/>
               </Table>
             </Property>
           </Properties>

@@ -64,55 +64,79 @@ public class SupplymentPanel extends javax.swing.JPanel {
             }
         });
 
+        supplyment_id_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplyment_id_label.setText("Supplyment ID");
 
+        supplier_id_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplier_id_label.setText("Supplier ID");
 
+        supplyment_id_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
         supplyment_id_textfield.addActionListener(this::supplyment_id_textfieldActionPerformed);
 
+        supplier_id_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
         supplier_id_textfield.addActionListener(this::supplier_id_textfieldActionPerformed);
 
+        furniture_id_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         furniture_id_label.setText("Furniture ID");
 
+        furniture_id_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
         furniture_id_textfield.addActionListener(this::furniture_id_textfieldActionPerformed);
 
+        request_date_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         request_date_label.setText("Request Date");
 
+        request_date_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
         request_date_textfield.addActionListener(this::request_date_textfieldActionPerformed);
 
+        supplyment_date_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplyment_date_label.setText("Supplyment Date");
 
+        supplyment_date_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
         supplyment_date_textfield.addActionListener(this::supplyment_date_textfieldActionPerformed);
 
+        supplied_color_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplied_color_label.setText("Supplied Color");
 
+        supplied_size_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplied_size_label.setText("Supplied Size");
 
+        supplied_quantity_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplied_quantity_label.setText("Supplied Quantity");
 
+        furniture_purchase_price_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         furniture_purchase_price_label.setText("Furniture Purchase Price");
 
+        supplied_color_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
         supplied_color_textfield.addActionListener(this::supplied_color_textfieldActionPerformed);
 
+        supplied_size_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
         supplied_size_textfield.addActionListener(this::supplied_size_textfieldActionPerformed);
 
+        supplied_quantity_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
         supplied_quantity_textfield.addActionListener(this::supplied_quantity_textfieldActionPerformed);
 
+        furniture_purchase_price_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
         furniture_purchase_price_textfield.addActionListener(this::furniture_purchase_price_textfieldActionPerformed);
 
+        supplyment_add_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplyment_add_button.setText("add");
         supplyment_add_button.addActionListener(this::supplyment_add_buttonActionPerformed);
 
+        supplyment_show_all_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplyment_show_all_button.setText("show all");
 
+        supplyment_search_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplyment_search_button.setText("search");
         supplyment_search_button.addActionListener(this::supplyment_search_buttonActionPerformed);
 
+        supplyment_update_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplyment_update_button.setText("update");
         supplyment_update_button.addActionListener(this::supplyment_update_buttonActionPerformed);
 
+        supplyment_delete_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplyment_delete_button.setText("delete");
 
+        supplyment_show_table.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         supplyment_show_table.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null, null},
@@ -128,9 +152,16 @@ public class SupplymentPanel extends javax.swing.JPanel {
             Class[] types = new Class [] {
                 java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class
             };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false, false
+            };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
             }
         });
         supplyment_show_table.addAncestorListener(new javax.swing.event.AncestorListener() {
@@ -153,7 +184,7 @@ public class SupplymentPanel extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(Supplyment_to_Home)
-                        .addGap(295, 295, 295)
+                        .addGap(379, 379, 379)
                         .addComponent(supplyment_add_button)
                         .addGap(18, 18, 18)
                         .addComponent(supplyment_show_all_button)
@@ -170,12 +201,13 @@ public class SupplymentPanel extends javax.swing.JPanel {
                             .addComponent(supplier_id_label)
                             .addComponent(furniture_id_label)
                             .addComponent(request_date_label)
-                            .addComponent(supplyment_date_label)
-                            .addComponent(supplied_color_label)
                             .addComponent(supplied_size_label)
                             .addComponent(supplied_quantity_label)
-                            .addComponent(furniture_purchase_price_label))
-                        .addGap(18, 18, 18)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(supplied_color_label, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(supplyment_date_label, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(furniture_purchase_price_label, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(10, 10, 10)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(supplyment_id_textfield, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
                             .addComponent(supplier_id_textfield)
@@ -188,7 +220,7 @@ public class SupplymentPanel extends javax.swing.JPanel {
                             .addComponent(furniture_purchase_price_textfield))
                         .addGap(18, 18, 18)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1212, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(38, Short.MAX_VALUE))
+                .addContainerGap(85, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -240,8 +272,8 @@ public class SupplymentPanel extends javax.swing.JPanel {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(furniture_purchase_price_label)
                             .addComponent(furniture_purchase_price_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 347, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(20, Short.MAX_VALUE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 405, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(21, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
