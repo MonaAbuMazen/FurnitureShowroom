@@ -8,6 +8,12 @@ package com.mycompany.furnitureshowroom.gui;
  *
  * @author Home
  */
+
+import com.mycompany.furnitureshowroom.classes.SupplymentClass;
+import com.mycompany.furnitureshowroom.db_access.SupplymentDB;
+import com.mycompany.furnitureshowroom.jdbc.JDBConnection;
+import java.awt.Font;
+
 public class SupplymentPanel extends javax.swing.JPanel {
 
     /**
@@ -15,6 +21,7 @@ public class SupplymentPanel extends javax.swing.JPanel {
      */
     public SupplymentPanel() {
         initComponents();
+        supplyment_show_table.getTableHeader().setFont(new Font("Times New Roman", Font.BOLD, 14));
     }
 
     /**
@@ -53,7 +60,9 @@ public class SupplymentPanel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         supplyment_show_table = new javax.swing.JTable();
 
-        Supplyment_to_Home.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/furnitureshowroom/gui/home_55dp_EA3323_FILL0_wght400_GRAD0_opsz48.png"))); // NOI18N
+        setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Supplyment", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Castellar", 1, 18))); // NOI18N
+
+        Supplyment_to_Home.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/furnitureshowroom/gui/download2.png"))); // NOI18N
         Supplyment_to_Home.addAncestorListener(new javax.swing.event.AncestorListener() {
             public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
                 Supplyment_to_HomeAncestorAdded(evt);
@@ -183,8 +192,8 @@ public class SupplymentPanel extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(Supplyment_to_Home)
-                        .addGap(379, 379, 379)
+                        .addComponent(Supplyment_to_Home, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(293, 293, 293)
                         .addComponent(supplyment_add_button)
                         .addGap(18, 18, 18)
                         .addComponent(supplyment_show_all_button)
@@ -220,21 +229,21 @@ public class SupplymentPanel extends javax.swing.JPanel {
                             .addComponent(furniture_purchase_price_textfield))
                         .addGap(18, 18, 18)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1212, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(85, Short.MAX_VALUE))
+                .addContainerGap(75, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(Supplyment_to_Home, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Supplyment_to_Home, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(supplyment_add_button)
                         .addComponent(supplyment_show_all_button)
                         .addComponent(supplyment_search_button)
                         .addComponent(supplyment_update_button)
                         .addComponent(supplyment_delete_button)))
-                .addGap(23, 23, 23)
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -273,7 +282,7 @@ public class SupplymentPanel extends javax.swing.JPanel {
                             .addComponent(furniture_purchase_price_label)
                             .addComponent(furniture_purchase_price_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 405, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(21, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 

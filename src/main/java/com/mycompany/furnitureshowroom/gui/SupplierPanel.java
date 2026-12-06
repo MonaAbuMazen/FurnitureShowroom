@@ -8,6 +8,12 @@ package com.mycompany.furnitureshowroom.gui;
  *
  * @author Home
  */
+
+import com.mycompany.furnitureshowroom.classes.SupplierClass;
+import com.mycompany.furnitureshowroom.db_access.SupplierDB;
+import com.mycompany.furnitureshowroom.jdbc.JDBConnection;
+import java.awt.Font;
+
 public class SupplierPanel extends javax.swing.JPanel {
 
     /**
@@ -15,6 +21,8 @@ public class SupplierPanel extends javax.swing.JPanel {
      */
     public SupplierPanel() {
         initComponents();
+        supplier_show_table.getTableHeader().setFont(new Font("Times New Roman", Font.BOLD, 14));
+
     }
 
     /**
@@ -48,6 +56,8 @@ public class SupplierPanel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         supplier_show_table = new javax.swing.JTable();
         Supplier_to_Home = new javax.swing.JLabel();
+
+        setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Supplier", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Castellar", 1, 18))); // NOI18N
 
         supplier_id_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplier_id_label.setText("Supplier ID");
@@ -87,18 +97,25 @@ public class SupplierPanel extends javax.swing.JPanel {
         supplier_delete_button.addActionListener(this::supplier_delete_buttonActionPerformed);
 
         supplier_id_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        supplier_id_textfield.addActionListener(this::supplier_id_textfieldActionPerformed);
 
         supplier_first_name_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        supplier_first_name_textfield.addActionListener(this::supplier_first_name_textfieldActionPerformed);
 
         supplier_phone_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        supplier_phone_textfield.addActionListener(this::supplier_phone_textfieldActionPerformed);
 
         supplier_email_address_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        supplier_email_address_textfield.addActionListener(this::supplier_email_address_textfieldActionPerformed);
 
         supplier_city_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        supplier_city_textfield.addActionListener(this::supplier_city_textfieldActionPerformed);
 
         supplier_street_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        supplier_street_textfield.addActionListener(this::supplier_street_textfieldActionPerformed);
 
         supplier_tax_number_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        supplier_tax_number_textfield.addActionListener(this::supplier_tax_number_textfieldActionPerformed);
 
         supplier_search_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplier_search_button.setText("search");
@@ -136,7 +153,7 @@ public class SupplierPanel extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(supplier_show_table);
 
-        Supplier_to_Home.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/furnitureshowroom/gui/home_55dp_EA3323_FILL0_wght400_GRAD0_opsz48.png"))); // NOI18N
+        Supplier_to_Home.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/mycompany/furnitureshowroom/gui/download2.png"))); // NOI18N
         Supplier_to_Home.addAncestorListener(new javax.swing.event.AncestorListener() {
             public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
                 Supplier_to_HomeAncestorAdded(evt);
@@ -154,21 +171,9 @@ public class SupplierPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(22, 22, 22)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(supplier_id_label)
-                            .addComponent(supplier_first_name_label)
-                            .addComponent(supplier_phone_label)
-                            .addComponent(supplier_street_label)
-                            .addComponent(supplier_city_label)
-                            .addComponent(supplier_tax_number_label)
-                            .addComponent(supplier_email_address_label)))
-                    .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(Supplier_to_Home)))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(222, 222, 222)
+                        .addComponent(Supplier_to_Home, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(286, 286, 286)
                         .addComponent(supplier_add_button)
                         .addGap(18, 18, 18)
                         .addComponent(supplier_show_all_button)
@@ -179,6 +184,15 @@ public class SupplierPanel extends javax.swing.JPanel {
                         .addGap(18, 18, 18)
                         .addComponent(supplier_delete_button))
                     .addGroup(layout.createSequentialGroup()
+                        .addGap(22, 22, 22)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(supplier_id_label)
+                            .addComponent(supplier_first_name_label)
+                            .addComponent(supplier_phone_label)
+                            .addComponent(supplier_street_label)
+                            .addComponent(supplier_city_label)
+                            .addComponent(supplier_tax_number_label)
+                            .addComponent(supplier_email_address_label))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(supplier_id_textfield)
@@ -190,21 +204,21 @@ public class SupplierPanel extends javax.swing.JPanel {
                             .addComponent(supplier_tax_number_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 940, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(Supplier_to_Home, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(supplier_add_button)
                         .addComponent(supplier_show_all_button)
                         .addComponent(supplier_search_button)
                         .addComponent(supplier_update_button)
-                        .addComponent(supplier_delete_button))
-                    .addComponent(Supplier_to_Home, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(26, 26, 26)
+                        .addComponent(supplier_delete_button)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(supplier_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
@@ -233,8 +247,8 @@ public class SupplierPanel extends javax.swing.JPanel {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(supplier_tax_number_label)
                             .addComponent(supplier_tax_number_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(23, Short.MAX_VALUE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         supplier_id_label.getAccessibleContext().setAccessibleName("");
@@ -270,6 +284,34 @@ public class SupplierPanel extends javax.swing.JPanel {
     private void Supplier_to_HomeAncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_Supplier_to_HomeAncestorAdded
         // TODO add your handling code here:
     }//GEN-LAST:event_Supplier_to_HomeAncestorAdded
+
+    private void supplier_id_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_id_textfieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_supplier_id_textfieldActionPerformed
+
+    private void supplier_first_name_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_first_name_textfieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_supplier_first_name_textfieldActionPerformed
+
+    private void supplier_phone_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_phone_textfieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_supplier_phone_textfieldActionPerformed
+
+    private void supplier_email_address_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_email_address_textfieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_supplier_email_address_textfieldActionPerformed
+
+    private void supplier_city_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_city_textfieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_supplier_city_textfieldActionPerformed
+
+    private void supplier_street_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_street_textfieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_supplier_street_textfieldActionPerformed
+
+    private void supplier_tax_number_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_tax_number_textfieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_supplier_tax_number_textfieldActionPerformed
 
     
 

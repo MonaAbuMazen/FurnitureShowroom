@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 <Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <Properties>
+    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+      <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+        <TitledBorder title="Supplier">
+          <Font PropertyName="font" name="Castellar" size="18" style="1"/>
+        </TitledBorder>
+      </Border>
+    </Property>
+  </Properties>
   <AuxValues>
     <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
     <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
@@ -16,9 +25,23 @@
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Group type="102" alignment="0" attributes="0">
+          <Group type="102" attributes="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Group type="102" attributes="0">
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="Supplier_to_Home" min="-2" pref="135" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="286" max="-2" attributes="0"/>
+                      <Component id="supplier_add_button" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="separate" min="-2" max="-2" attributes="0"/>
+                      <Component id="supplier_show_all_button" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="separate" min="-2" max="-2" attributes="0"/>
+                      <Component id="supplier_search_button" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="separate" min="-2" max="-2" attributes="0"/>
+                      <Component id="supplier_update_button" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="separate" min="-2" max="-2" attributes="0"/>
+                      <Component id="supplier_delete_button" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
                       <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="supplier_id_label" min="-2" max="-2" attributes="0"/>
@@ -29,26 +52,6 @@
                           <Component id="supplier_tax_number_label" alignment="0" min="-2" max="-2" attributes="0"/>
                           <Component id="supplier_email_address_label" min="-2" max="-2" attributes="0"/>
                       </Group>
-                  </Group>
-                  <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="Supplier_to_Home" min="-2" max="-2" attributes="0"/>
-                  </Group>
-              </Group>
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Group type="102" attributes="0">
-                      <EmptySpace min="-2" pref="222" max="-2" attributes="0"/>
-                      <Component id="supplier_add_button" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="supplier_show_all_button" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="supplier_search_button" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="supplier_update_button" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Component id="supplier_delete_button" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="102" alignment="0" attributes="0">
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Component id="supplier_id_textfield" alignment="0" max="32767" attributes="0"/>
@@ -63,7 +66,7 @@
                       <Component id="jScrollPane1" min="-2" pref="940" max="-2" attributes="0"/>
                   </Group>
               </Group>
-              <EmptySpace pref="16" max="32767" attributes="0"/>
+              <EmptySpace max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -72,6 +75,7 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="1" attributes="0">
+                  <Component id="Supplier_to_Home" min="-2" pref="80" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="supplier_add_button" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="supplier_show_all_button" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -79,9 +83,8 @@
                       <Component id="supplier_update_button" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="supplier_delete_button" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <Component id="Supplier_to_Home" min="-2" pref="55" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                   <Component id="supplier_id_textfield" min="-2" max="-2" attributes="0"/>
                   <Group type="102" alignment="0" attributes="0">
@@ -117,9 +120,9 @@
                           <Component id="supplier_tax_number_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
-                  <Component id="jScrollPane1" alignment="0" min="-2" pref="250" max="-2" attributes="0"/>
+                  <Component id="jScrollPane1" alignment="0" pref="0" max="32767" attributes="0"/>
               </Group>
-              <EmptySpace pref="23" max="32767" attributes="0"/>
+              <EmptySpace max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -234,6 +237,9 @@
           <Font name="Calibri" size="14" style="1"/>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_id_textfieldActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_first_name_textfield">
       <Properties>
@@ -241,6 +247,9 @@
           <Font name="Calibri" size="14" style="1"/>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_first_name_textfieldActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_phone_textfield">
       <Properties>
@@ -248,6 +257,9 @@
           <Font name="Calibri" size="14" style="1"/>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_phone_textfieldActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_email_address_textfield">
       <Properties>
@@ -255,6 +267,9 @@
           <Font name="Calibri" size="14" style="1"/>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_email_address_textfieldActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_city_textfield">
       <Properties>
@@ -262,6 +277,9 @@
           <Font name="Calibri" size="14" style="1"/>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_city_textfieldActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_street_textfield">
       <Properties>
@@ -269,6 +287,9 @@
           <Font name="Calibri" size="14" style="1"/>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_street_textfieldActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="supplier_tax_number_textfield">
       <Properties>
@@ -276,6 +297,9 @@
           <Font name="Calibri" size="14" style="1"/>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_tax_number_textfieldActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="supplier_search_button">
       <Properties>
@@ -321,7 +345,7 @@
     <Component class="javax.swing.JLabel" name="Supplier_to_Home">
       <Properties>
         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-          <Image iconType="3" name="/com/mycompany/furnitureshowroom/gui/home_55dp_EA3323_FILL0_wght400_GRAD0_opsz48.png"/>
+          <Image iconType="3" name="/com/mycompany/furnitureshowroom/gui/download2.png"/>
         </Property>
       </Properties>
       <Events>
