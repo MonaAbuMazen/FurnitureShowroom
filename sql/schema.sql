@@ -270,6 +270,7 @@ ALTER TABLE DELIVERY ADD CHECK (delivery_status IN ('Pending', 'On_Way', 'Delive
 ALTER TABLE DELIVERY_STAFF ADD CHECK (delivery_staff_role IN ('Driver', 'Helper'));
 ALTER TABLE SALES_ASSISTANT ADD CHECK (sales_assistant_section IN ('Bedroom', 'Dining Room', 'Living Room'));
 ALTER TABLE ACCOUNTANT ADD CHECK (accountant_role IN ('Customer Accountant', 'Supplyment Accountant'));
+ALTER TABLE SUPPLIER ALTER COLUMN supplier_name SET NOT NULL;
 
 --insert statements
 
