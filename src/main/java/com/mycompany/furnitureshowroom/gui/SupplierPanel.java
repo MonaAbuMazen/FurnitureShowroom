@@ -17,6 +17,10 @@ import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import java.sql.SQLException;
+import java.util.List;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
 
 
 public class SupplierPanel extends javax.swing.JPanel {
@@ -27,8 +31,16 @@ public class SupplierPanel extends javax.swing.JPanel {
     public SupplierPanel() {
         
         initComponents();
-        //setSize(420, 1360);
         supplier_show_table.getTableHeader().setFont(new Font("Times New Roman", Font.BOLD, 14));
+        supplier_show_table.setRowHeight(30);
+        int[] widths = {140, 140, 140, 220, 110, 140, 175};
+        for(int i = 0; i < supplier_show_table.getColumnCount(); i++)
+            supplier_show_table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
+        DefaultTableCellRenderer r = new DefaultTableCellRenderer();
+        r.setVerticalAlignment(SwingConstants.CENTER);
+        r.setHorizontalAlignment(SwingConstants.CENTER);
+        for(int i = 0; i < supplier_show_table.getColumnCount(); i++)
+            supplier_show_table.getColumnModel().getColumn(i).setCellRenderer(r);
         ImageIcon homeicon = new ImageIcon(getClass().getResource("/images/Home.png"));
         Image imgHome = homeicon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
         supplier_to_home_button.setIcon(new ImageIcon(imgHome));
@@ -309,6 +321,39 @@ public class SupplierPanel extends javax.swing.JPanel {
 
     private void supplier_show_all_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_show_all_buttonActionPerformed
         // TODO add your handling code here:
+        
+        try{
+           
+          List<SupplierClass> list = new SupplierDB().getAllSuppliers();
+          DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
+          table.setRowCount(0);
+          
+          for(SupplierClass s : list){
+              
+              table.addRow(new Object[] {s.getSupplierId(), s.getSupplierName(), s.getSupplierPhone(), s.getSupplierEmailAddress()
+                      , s.getSupplierCity(), s.getSupplierStreet(), s.getSupplierTaxNumber()});
+              
+          } 
+        
+        }
+        
+        catch(SQLException ex){
+        
+            JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);            
+
+            clearFields();        
+            return;
+        
+        }
+        
+        catch(Exception ex){
+        
+            JOptionPane.showMessageDialog(this, "Connection to DataBase Failed", "Connection Failure", JOptionPane.ERROR_MESSAGE);
+            clearFields();
+            return;
+        
+        }
+        
     }//GEN-LAST:event_supplier_show_all_buttonActionPerformed
 
     private void supplier_search_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_search_buttonActionPerformed

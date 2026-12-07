@@ -42,7 +42,7 @@ public class SupplierClass {
     if(supplier_name.isEmpty() || supplier_name == null)   
         throw new IllegalArgumentException("Supplier Name is required");
         
-    if(!supplier_name.matches("[\\p{L} .'-]+"))
+    if(!supplier_name.matches("[\\p{L}\\d _.'&-]+"))
         throw new IllegalArgumentException("Supplier Name must not contain digits or symbals");
     
     this.supplier_name = supplier_name;
@@ -112,7 +112,7 @@ public class SupplierClass {
     if(supplier_street.isEmpty() || supplier_street == null)
         throw new IllegalArgumentException("Supplier street is required");
     
-    if(!supplier_street.matches("[\\p{L} .'-]+"))
+    if(!supplier_street.matches("[\\p{L}\\d _.,'/-]+"))
         throw new IllegalArgumentException("Supplier street must not contain digits or symbals");
         
     this.supplier_street = supplier_street;

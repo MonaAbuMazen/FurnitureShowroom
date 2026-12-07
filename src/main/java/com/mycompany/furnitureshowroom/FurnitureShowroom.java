@@ -10,6 +10,10 @@ package com.mycompany.furnitureshowroom;
  */
 
 import com.mycompany.furnitureshowroom.gui.MainFrame;
+import com.mycompany.furnitureshowroom.db_access.SupplierDB;
+import com.mycompany.furnitureshowroom.classes.SupplierClass;
+
+
 import javax.swing.SwingUtilities;
 
 public class FurnitureShowroom {
@@ -18,5 +22,15 @@ public class FurnitureShowroom {
 
         SwingUtilities.invokeLater(() -> new MainFrame().setVisible(true));
 
+        /*try{
+        for(SupplierClass s : SupplierDB.getAllSuppliers())
+            System.out.println(s.getSupplierId() + " " + s.getSupplierName());
+    
+        }
+        
+        catch(Exception ex){
+            ex.printStackTrace();
+        }*/
+        
     }
 }

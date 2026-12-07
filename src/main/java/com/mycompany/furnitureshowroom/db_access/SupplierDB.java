@@ -11,9 +11,12 @@ package com.mycompany.furnitureshowroom.db_access;
 
 import com.mycompany.furnitureshowroom.classes.SupplierClass;
 import com.mycompany.furnitureshowroom.jdbc.JDBConnection;
+import java.util.List;
 import java.sql.SQLException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
 
 public class SupplierDB {
     
@@ -40,10 +43,35 @@ public class SupplierDB {
         
     }
     
-    public void getAllSuppliers(SupplierClass s){
+    public static List<SupplierClass> getAllSuppliers() throws Exception, SQLException{
     
+        List<SupplierClass> list = new ArrayList<>();
         
+        String sql = "SELECT * FROM SUPPLIER ORDER BY supplier_id asc";
         
+        try(Connection c = new JDBConnection().getConnection();
+            
+            PreparedStatement ps = c.prepareStatement(sql);
+            ResultSet result = ps.executeQuery();){
+            
+            while(result.next()){
+                
+                SupplierClass s = new SupplierClass();
+                s.setSupplierId(result.getInt("supplier_id"));
+                s.setSupplierName(result.getString("supplier_name"));
+                s.setSupplierPhone(result.getString("supplier_phone"));
+                s.setSupplierEmailAddress(result.getString("supplier_email_address"));
+                s.setSupplierCity(result.getString("supplier_city"));
+                s.setSupplierStreet(result.getString("supplier_street"));
+                s.setSupplierTaxNumber(result.getString("supplier_tax_number"));
+                
+                list.add(s);
+                
+            }
+            
+        }
+        
+        return list;
     }
     
     public void searchSuppliers(SupplierDB s){
