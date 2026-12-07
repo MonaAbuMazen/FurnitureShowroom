@@ -13,9 +13,7 @@ package com.mycompany.furnitureshowroom.classes;
 public class SupplierClass {
 
     private int supplier_id;
-    private String supplier_first_name;
-    private String supplier_middle_name; 
-    private String supplier_last_name;
+    private String supplier_name;
     private String supplier_phone;
     private String supplier_email_address;
     private String supplier_city;
@@ -26,109 +24,120 @@ public class SupplierClass {
         
     }
     
-    public void setsupplier_id(int supplier_id){
+    public void setSupplierId(int supplier_id){
 
+    
     this.supplier_id = supplier_id;
 
     }
 
-    public int getsupplier_id(){
+    public int getSupplierId(){
 
         return supplier_id;
 
     }
 
-    public void setsupplier_first_name(String supplier_first_name){
+    public void setSupplierName(String supplier_name){
 
-    this.supplier_first_name = supplier_first_name;
-
-    }
-
-    public String getsupplier_first_name(){
-
-        return supplier_first_name;
-
-    }
-
-    public void setsupplier_middle_name(String supplier_middle_name){
-
-    this.supplier_middle_name = supplier_middle_name;
+    if(supplier_name.isEmpty() || supplier_name == null)   
+        throw new IllegalArgumentException("Supplier Name is required");
+        
+    if(!supplier_name.matches("[\\p{L} .'-]+"))
+        throw new IllegalArgumentException("Supplier Name must not contain digits or symbals");
+    
+    this.supplier_name = supplier_name;
 
     }
 
-    public String getsupplier_middle_name(){
+    public String getSupplierName(){
 
-        return supplier_middle_name;
-
-    }
-
-    public void setsupplier_last_name(String supplier_last_name){
-
-    this.supplier_last_name = supplier_last_name;
+        return supplier_name;
 
     }
+    
+    public void setSupplierPhone(String supplier_phone){
 
-    public String getsupplier_last_name(){
-
-        return supplier_last_name;
-
-    }
-
-    public void setsupplier_phone(String supplier_phone){
-
+    if(supplier_phone.isEmpty() || supplier_phone == null)   
+        throw new IllegalArgumentException("Supplier Phone is required");   
+        
+    if(!supplier_phone.matches("\\d{9,10}"))
+        throw new IllegalArgumentException("Supplier Phone must be 9-10 digits");
+       
     this.supplier_phone = supplier_phone;
 
     }
 
-    String getsupplier_phone(){
+    public String getSupplierPhone(){
 
         return supplier_phone;
 
     }
 
-    public void setsupplier_email_address(String supplier_email_address){
-
+    public void setSupplierEmailAddress(String supplier_email_address){
+    
+    //supplier email address is optional --> null or empty or filled with match
+    if(!supplier_email_address.isEmpty() && !supplier_email_address.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$"))
+        throw new IllegalArgumentException("Invalid Email Address");
+    
     this.supplier_email_address = supplier_email_address;
 
     }
 
-    public String getsupplier_email_address(){
+    public String getSupplierEmailAddress(){
 
         return supplier_email_address;
 
     }
 
-    public void setsupplier_city(String supplier_city){
+    public void setSupplierCity(String supplier_city){
+
+    if(supplier_city.isEmpty() || supplier_city == null)
+        throw new IllegalArgumentException("Supplier City is required");
+    
+    if(!supplier_city.matches("[\\p{L} .'-]+"))
+        throw new IllegalArgumentException("Supplier City must not contain digits or symbals");
 
     this.supplier_city = supplier_city;
 
     }
 
-    public String getsupplier_city(){
+    public String getSupplierCity(){
 
         return supplier_city;
 
     }
 
-    public void setsupplier_street(String supplier_street){
+    public void setSupplierStreet(String supplier_street){
 
+    if(supplier_street.isEmpty() || supplier_street == null)
+        throw new IllegalArgumentException("Supplier street is required");
+    
+    if(!supplier_street.matches("[\\p{L} .'-]+"))
+        throw new IllegalArgumentException("Supplier street must not contain digits or symbals");
+        
     this.supplier_street = supplier_street;
 
     }
 
-    public String getsupplier_street(){
+    public String getSupplierStreet(){
 
         return supplier_street;
 
     }
 
-    public void setsupplier_tax_number(String supplier_tax_number){
+    public void setSupplierTaxNumber(String supplier_tax_number){
 
+    if(supplier_tax_number.isEmpty() || supplier_tax_number == null)   
+        throw new IllegalArgumentException("Supplier Tax Number is required");   
+        
+    if(!supplier_tax_number.matches("\\d{9,10}"))
+        throw new IllegalArgumentException("Supplier Tax Number must be 9-10 digits");
+        
     this.supplier_tax_number = supplier_tax_number;
 
     }
 
-    public String getsupplier_tax_number(){
+    public String getSupplierTaxNumber(){
 
         return supplier_tax_number;
 

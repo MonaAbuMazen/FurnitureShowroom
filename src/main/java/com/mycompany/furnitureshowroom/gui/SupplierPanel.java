@@ -11,11 +11,13 @@ package com.mycompany.furnitureshowroom.gui;
 
 import com.mycompany.furnitureshowroom.classes.SupplierClass;
 import com.mycompany.furnitureshowroom.db_access.SupplierDB;
-import com.mycompany.furnitureshowroom.jdbc.JDBConnection;
 import java.awt.Font;
 import java.awt.Image;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
+import java.sql.SQLException;
+
 
 public class SupplierPanel extends javax.swing.JPanel {
 
@@ -23,6 +25,7 @@ public class SupplierPanel extends javax.swing.JPanel {
      * Creates new form SupplierPanel
      */
     public SupplierPanel() {
+        
         initComponents();
         //setSize(420, 1360);
         supplier_show_table.getTableHeader().setFont(new Font("Times New Roman", Font.BOLD, 14));
@@ -42,7 +45,7 @@ public class SupplierPanel extends javax.swing.JPanel {
     private void initComponents() {
 
         supplier_id_label = new javax.swing.JLabel();
-        supplier_first_name_label = new javax.swing.JLabel();
+        supplier_name_label = new javax.swing.JLabel();
         supplier_phone_label = new javax.swing.JLabel();
         supplier_email_address_label = new javax.swing.JLabel();
         supplier_city_label = new javax.swing.JLabel();
@@ -53,7 +56,7 @@ public class SupplierPanel extends javax.swing.JPanel {
         supplier_update_button = new javax.swing.JButton();
         supplier_delete_button = new javax.swing.JButton();
         supplier_id_textfield = new javax.swing.JTextField();
-        supplier_first_name_textfield = new javax.swing.JTextField();
+        supplier_name_textfield = new javax.swing.JTextField();
         supplier_phone_textfield = new javax.swing.JTextField();
         supplier_email_address_textfield = new javax.swing.JTextField();
         supplier_city_textfield = new javax.swing.JTextField();
@@ -69,8 +72,8 @@ public class SupplierPanel extends javax.swing.JPanel {
         supplier_id_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplier_id_label.setText("Supplier ID");
 
-        supplier_first_name_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        supplier_first_name_label.setText("Supplier Name");
+        supplier_name_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        supplier_name_label.setText("Supplier Name");
 
         supplier_phone_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplier_phone_label.setText("Supplier Phone");
@@ -106,8 +109,8 @@ public class SupplierPanel extends javax.swing.JPanel {
         supplier_id_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         supplier_id_textfield.addActionListener(this::supplier_id_textfieldActionPerformed);
 
-        supplier_first_name_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
-        supplier_first_name_textfield.addActionListener(this::supplier_first_name_textfieldActionPerformed);
+        supplier_name_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
+        supplier_name_textfield.addActionListener(this::supplier_name_textfieldActionPerformed);
 
         supplier_phone_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         supplier_phone_textfield.addActionListener(this::supplier_phone_textfieldActionPerformed);
@@ -182,7 +185,7 @@ public class SupplierPanel extends javax.swing.JPanel {
                         .addGap(22, 22, 22)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(supplier_id_label)
-                            .addComponent(supplier_first_name_label)
+                            .addComponent(supplier_name_label)
                             .addComponent(supplier_phone_label)
                             .addComponent(supplier_street_label)
                             .addComponent(supplier_city_label)
@@ -191,7 +194,7 @@ public class SupplierPanel extends javax.swing.JPanel {
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(supplier_id_textfield)
-                            .addComponent(supplier_first_name_textfield)
+                            .addComponent(supplier_name_textfield)
                             .addComponent(supplier_phone_textfield)
                             .addComponent(supplier_email_address_textfield)
                             .addComponent(supplier_city_textfield)
@@ -223,8 +226,8 @@ public class SupplierPanel extends javax.swing.JPanel {
                         .addComponent(supplier_id_label)
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(supplier_first_name_label)
-                            .addComponent(supplier_first_name_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(supplier_name_label)
+                            .addComponent(supplier_name_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(supplier_phone_label)
@@ -255,8 +258,53 @@ public class SupplierPanel extends javax.swing.JPanel {
     private void supplier_add_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_add_buttonActionPerformed
         // TODO add your handling code here:
         
+    SupplierClass s = new SupplierClass();
+    try{
         
+        s.setSupplierName(supplier_name_textfield.getText().trim());
+        s.setSupplierPhone(supplier_phone_textfield.getText().trim());
+        s.setSupplierEmailAddress(supplier_email_address_textfield.getText().trim());
+        s.setSupplierCity(supplier_city_textfield.getText().trim());
+        s.setSupplierStreet(supplier_street_textfield.getText().trim());
+        s.setSupplierTaxNumber(supplier_tax_number_textfield.getText().trim());        
         
+        SupplierDB sdb = new SupplierDB();
+        sdb.insertSupplier(s);
+        
+    }
+    
+    catch(IllegalArgumentException ex){
+        
+        JOptionPane.showMessageDialog(this, ex.getMessage(), "Add Failure", JOptionPane.ERROR_MESSAGE);
+        clearFields();
+        return;
+        
+    }
+    
+    catch(SQLException ex){
+        
+        if("23505".equals(ex.getSQLState()))
+        JOptionPane.showMessageDialog(this, "Tax Number is already Exists", "Inserting Failure", JOptionPane.ERROR_MESSAGE);
+
+        else
+        JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);            
+        
+        clearFields();        
+        return;
+        
+    }
+    
+    catch(Exception ex){
+        
+        JOptionPane.showMessageDialog(this, "Connection to DataBase Failed", "Connection Failure", JOptionPane.ERROR_MESSAGE);
+        clearFields();
+        return;
+        
+    }
+    
+    JOptionPane.showMessageDialog(this, "Adding Supplier Succeeded and Supplier ID is already srial generated", "Success", JOptionPane.INFORMATION_MESSAGE);
+    clearFields();
+    
     }//GEN-LAST:event_supplier_add_buttonActionPerformed
 
     private void supplier_show_all_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_show_all_buttonActionPerformed
@@ -283,9 +331,9 @@ public class SupplierPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_supplier_id_textfieldActionPerformed
 
-    private void supplier_first_name_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_first_name_textfieldActionPerformed
+    private void supplier_name_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_name_textfieldActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_supplier_first_name_textfieldActionPerformed
+    }//GEN-LAST:event_supplier_name_textfieldActionPerformed
 
     private void supplier_phone_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_phone_textfieldActionPerformed
         // TODO add your handling code here:
@@ -307,8 +355,18 @@ public class SupplierPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_supplier_tax_number_textfieldActionPerformed
 
+    public void clearFields(){
+        
+        supplier_id_textfield.setText("");
+        supplier_name_textfield.setText("");
+        supplier_phone_textfield.setText("");
+        supplier_email_address_textfield.setText("");
+        supplier_city_textfield.setText("");
+        supplier_street_textfield.setText("");
+        supplier_tax_number_textfield.setText("");
+        
+    }
     
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JButton supplier_add_button;
@@ -317,10 +375,10 @@ public class SupplierPanel extends javax.swing.JPanel {
     private javax.swing.JButton supplier_delete_button;
     private javax.swing.JLabel supplier_email_address_label;
     private javax.swing.JTextField supplier_email_address_textfield;
-    private javax.swing.JLabel supplier_first_name_label;
-    private javax.swing.JTextField supplier_first_name_textfield;
     private javax.swing.JLabel supplier_id_label;
     private javax.swing.JTextField supplier_id_textfield;
+    private javax.swing.JLabel supplier_name_label;
+    private javax.swing.JTextField supplier_name_textfield;
     private javax.swing.JLabel supplier_phone_label;
     private javax.swing.JTextField supplier_phone_textfield;
     private javax.swing.JButton supplier_search_button;
