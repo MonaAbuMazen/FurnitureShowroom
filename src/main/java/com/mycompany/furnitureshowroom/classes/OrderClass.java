@@ -11,7 +11,6 @@ public class OrderClass {
     private LocalDate orderDate;
     private String orderPaymentType;
     private String orderReceivingType;
-    private Integer orderReceiptNumber;   //INTEGER -> because it can be null.
     private BigDecimal discountRate;
 
     // Empty Constructor
@@ -21,7 +20,7 @@ public class OrderClass {
     // Parameterized Constructor
     public OrderClass(int orderId, int customerId,
             LocalDate orderDate, String orderPaymentType,
-            String orderReceivingType, int orderReceiptNumber,
+            String orderReceivingType,
             BigDecimal discountRate) {
 
         this.orderId = orderId;
@@ -29,7 +28,6 @@ public class OrderClass {
         this.orderDate = orderDate;
         this.orderPaymentType = orderPaymentType;
         this.orderReceivingType = orderReceivingType;
-        this.orderReceiptNumber = orderReceiptNumber;
         this.discountRate = discountRate;
     }
 
@@ -71,14 +69,6 @@ public class OrderClass {
 
     public void setOrderReceivingType(String orderReceivingType) {
         this.orderReceivingType = orderReceivingType;
-    }
-
-    public Integer getOrderReceiptNumber() {
-        return orderReceiptNumber;
-    }
-
-    public void setOrderReceiptNumber(Integer orderReceiptNumber) {
-        this.orderReceiptNumber = orderReceiptNumber;
     }
 
     public BigDecimal getDiscountRate() {
