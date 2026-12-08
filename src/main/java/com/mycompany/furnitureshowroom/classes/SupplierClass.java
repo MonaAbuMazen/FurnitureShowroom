@@ -19,14 +19,38 @@ public class SupplierClass {
     private String supplier_city;
     private String supplier_street;
     private String supplier_tax_number;
-
+    
     public SupplierClass(){
+        
+    }
+
+    public SupplierClass(int supplier_id, String supplier_name, String supplier_phone, String supplier_email_address
+                       , String supplier_city, String supplier_street, String supplier_tax_number){
+        
+        this.supplier_id = supplier_id;
+        this.supplier_name = supplier_name;
+        this.supplier_phone = supplier_phone;
+        this.supplier_email_address = supplier_email_address;
+        this.supplier_city = supplier_city;
+        this.supplier_street = supplier_street;
+        this.supplier_tax_number = supplier_tax_number;
+        
+    }
+    
+    public SupplierClass(String supplier_name, String supplier_phone, String supplier_email_address
+                       , String supplier_city, String supplier_street, String supplier_tax_number){
+        
+        this.supplier_name = supplier_name;
+        this.supplier_phone = supplier_phone;
+        this.supplier_email_address = supplier_email_address;
+        this.supplier_city = supplier_city;
+        this.supplier_street = supplier_street;
+        this.supplier_tax_number = supplier_tax_number;
         
     }
     
     public void setSupplierId(int supplier_id){
 
-    
     this.supplier_id = supplier_id;
 
     }

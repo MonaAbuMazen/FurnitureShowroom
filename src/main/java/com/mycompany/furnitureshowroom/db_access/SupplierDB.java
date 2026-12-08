@@ -50,7 +50,6 @@ public class SupplierDB {
         String sql = "SELECT * FROM SUPPLIER ORDER BY supplier_id asc";
         
         try(Connection c = new JDBConnection().getConnection();
-            
             PreparedStatement ps = c.prepareStatement(sql);
             ResultSet result = ps.executeQuery();){
             
@@ -74,9 +73,56 @@ public class SupplierDB {
         return list;
     }
     
-    public void searchSuppliers(SupplierDB s){
+    public List<SupplierClass> searchSuppliers(SupplierClass s) throws Exception, SQLException{
         
+        List<SupplierClass> list = new ArrayList<>();
         
+        String sql = "SELECT * FROM SUPPLIER WHERE "
+                      + "(? = 0 OR supplier_id = ?) AND "
+                      + "(? = '' OR supplier_name ILIKE '%' || ? || '%') AND "
+                      + "(? = '' OR supplier_phone = ?) AND "
+                      + "(? = '' OR supplier_email_address ILIKE '%' || ? || '%') AND "
+                      + "(? = '' OR supplier_city ILIKE '%' || ? || '%') AND "
+                      + "(? = '' OR supplier_street ILIKE '%' || ? || '%') AND "
+                      + "(? = '' OR supplier_tax_number = ?) "
+                      + "ORDER BY supplier_id asc";
+         
+        try(Connection c = new JDBConnection().getConnection();
+                PreparedStatement ps = c.prepareStatement(sql);){
+            
+            ps.setInt(1, s.getSupplierId());
+            ps.setInt(2, s.getSupplierId());
+            
+            String[] columns = {s.getSupplierName(), s.getSupplierPhone(), s.getSupplierEmailAddress()
+                              , s.getSupplierCity(), s.getSupplierStreet(), s.getSupplierTaxNumber()};
+            
+            for(int i = 0; i < columns.length; i++){
+                
+                ps.setString(3 + 2*i, columns[i]);
+                ps.setString(4 + 2*i, columns[i]);
+                
+            }
+            
+            ResultSet result = ps.executeQuery();
+            
+            while(result.next()){
+                
+                SupplierClass sup = new SupplierClass();
+                sup.setSupplierId(result.getInt("supplier_id"));
+                sup.setSupplierName(result.getString("supplier_name"));
+                sup.setSupplierPhone(result.getString("supplier_phone"));
+                sup.setSupplierEmailAddress(result.getString("supplier_email_address"));
+                sup.setSupplierCity(result.getString("supplier_city"));
+                sup.setSupplierStreet(result.getString("supplier_street"));
+                sup.setSupplierTaxNumber(result.getString("supplier_tax_number"));
+                
+                list.add(sup);
+                
+            }
+            
+            return list;
+            
+        }
         
     }
     

@@ -32,7 +32,12 @@ public class MainFrame extends javax.swing.JFrame {
      */
     public MainFrame() {
         
-        //initComponents();
+        initComponents();
+        revalidate();
+        repaint();
+        setSize(1500, 700);     //(width, height)
+        setLocationRelativeTo(null);
+        
         setTitle("Furniture Showroom");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         container.add(new SupplierPanel(), "supplier");     /*from mona: each time a panel is created we have to add a reference points to it to the container panel
@@ -40,8 +45,6 @@ public class MainFrame extends javax.swing.JFrame {
         container.add(new SupplymentPanel(), "supplyment");
         container.add(new InventoryPanel(), "inventory");
         setContentPane(container);                          //from mona: this statement comes from after adding the panels to panel container
-        setSize(1500, 700);     //(width, height)
-        setLocationRelativeTo(null);
         
     }
     
@@ -63,6 +66,7 @@ public class MainFrame extends javax.swing.JFrame {
     private void initComponents() {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(1500, 400));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -75,7 +79,7 @@ public class MainFrame extends javax.swing.JFrame {
             .addGap(0, 300, Short.MAX_VALUE)
         );
 
-        pack();
+        setBounds(0, 0, 414, 308);
     }// </editor-fold>//GEN-END:initComponents
 
     /**

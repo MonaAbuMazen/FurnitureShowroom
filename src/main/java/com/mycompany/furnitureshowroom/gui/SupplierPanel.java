@@ -33,7 +33,9 @@ public class SupplierPanel extends javax.swing.JPanel {
         initComponents();
         supplier_show_table.getTableHeader().setFont(new Font("Times New Roman", Font.BOLD, 14));
         supplier_show_table.setRowHeight(30);
-        int[] widths = {140, 140, 140, 220, 110, 140, 175};
+        DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
+        table.setRowCount(0);
+        int[] widths = {140, 175, 175, 220, 175, 175, 175};
         for(int i = 0; i < supplier_show_table.getColumnCount(); i++)
             supplier_show_table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
         DefaultTableCellRenderer r = new DefaultTableCellRenderer();
@@ -80,6 +82,7 @@ public class SupplierPanel extends javax.swing.JPanel {
         supplier_to_home_button = new javax.swing.JButton();
 
         setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Supplier", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Castellar", 1, 18))); // NOI18N
+        setPreferredSize(new java.awt.Dimension(1350, 400));
 
         supplier_id_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplier_id_label.setText("Supplier ID");
@@ -164,7 +167,8 @@ public class SupplierPanel extends javax.swing.JPanel {
                 return types [columnIndex];
             }
         });
-        supplier_show_table.setPreferredSize(new java.awt.Dimension(1350, 279));
+        supplier_show_table.setFillsViewportHeight(true);
+        supplier_show_table.setPreferredSize(new java.awt.Dimension(1500, 279));
         supplier_show_table.addAncestorListener(new javax.swing.event.AncestorListener() {
             public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
                 supplier_show_tableAncestorAdded(evt);
@@ -213,11 +217,11 @@ public class SupplierPanel extends javax.swing.JPanel {
                             .addComponent(supplier_street_textfield)
                             .addComponent(supplier_tax_number_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 940, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 940, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(supplier_to_home_button)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -261,7 +265,7 @@ public class SupplierPanel extends javax.swing.JPanel {
                             .addComponent(supplier_tax_number_label)
                             .addComponent(supplier_tax_number_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                .addContainerGap(53, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         supplier_id_label.getAccessibleContext().setAccessibleName("");
@@ -269,27 +273,39 @@ public class SupplierPanel extends javax.swing.JPanel {
 
     private void supplier_add_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_add_buttonActionPerformed
         // TODO add your handling code here:
+    
+    String name, phone, email, city, street, taxNumber;
+    
+    name = supplier_name_textfield.getText().trim();
+    phone = supplier_phone_textfield.getText().trim();
+    email = supplier_email_address_textfield.getText().trim();
+    city = supplier_city_textfield.getText().trim();
+    street = supplier_street_textfield.getText().trim();
+    taxNumber = supplier_tax_number_textfield.getText().trim();
+    
+    if(!supplier_id_textfield.getText().trim().isEmpty()){
         
-    SupplierClass s = new SupplierClass();
+        JOptionPane.showMessageDialog(this, "Supplier ID is already serial generated", "Error", JOptionPane.ERROR_MESSAGE);
+        supplier_id_textfield.setText("");
+    
+    }
+
+    
+    if(name.isEmpty() && phone.isEmpty() && email.isEmpty() && city.isEmpty() && street.isEmpty() && taxNumber.isEmpty()){
+
+        JOptionPane.showMessageDialog(this, "Enter fields to add", "Error", JOptionPane.ERROR_MESSAGE);
+        return;
+
+    }
+        
     try{
         
-        s.setSupplierName(supplier_name_textfield.getText().trim());
-        s.setSupplierPhone(supplier_phone_textfield.getText().trim());
-        s.setSupplierEmailAddress(supplier_email_address_textfield.getText().trim());
-        s.setSupplierCity(supplier_city_textfield.getText().trim());
-        s.setSupplierStreet(supplier_street_textfield.getText().trim());
-        s.setSupplierTaxNumber(supplier_tax_number_textfield.getText().trim());        
+        SupplierClass s = new SupplierClass(supplier_name_textfield.getText().trim(), supplier_phone_textfield.getText().trim()
+        , supplier_email_address_textfield.getText().trim(), supplier_city_textfield.getText().trim()
+        , supplier_street_textfield.getText().trim(), supplier_tax_number_textfield.getText().trim());       
         
         SupplierDB sdb = new SupplierDB();
         sdb.insertSupplier(s);
-        
-    }
-    
-    catch(IllegalArgumentException ex){
-        
-        JOptionPane.showMessageDialog(this, ex.getMessage(), "Add Failure", JOptionPane.ERROR_MESSAGE);
-        clearFields();
-        return;
         
     }
     
@@ -301,7 +317,6 @@ public class SupplierPanel extends javax.swing.JPanel {
         else
         JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);            
         
-        clearFields();        
         return;
         
     }
@@ -322,6 +337,8 @@ public class SupplierPanel extends javax.swing.JPanel {
     private void supplier_show_all_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_show_all_buttonActionPerformed
         // TODO add your handling code here:
         
+        clearFields();
+        
         try{
            
           List<SupplierClass> list = new SupplierDB().getAllSuppliers();
@@ -339,9 +356,9 @@ public class SupplierPanel extends javax.swing.JPanel {
         
         catch(SQLException ex){
         
-            JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);            
-
-            clearFields();        
+            JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);
+            DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
+            table.setRowCount(0);            
             return;
         
         }
@@ -349,7 +366,8 @@ public class SupplierPanel extends javax.swing.JPanel {
         catch(Exception ex){
         
             JOptionPane.showMessageDialog(this, "Connection to DataBase Failed", "Connection Failure", JOptionPane.ERROR_MESSAGE);
-            clearFields();
+            DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
+            table.setRowCount(0);
             return;
         
         }
@@ -358,6 +376,110 @@ public class SupplierPanel extends javax.swing.JPanel {
 
     private void supplier_search_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_search_buttonActionPerformed
         // TODO add your handling code here:
+        
+        int id;
+        String name, phone, email, city, street, taxNumber;
+        
+        try{ 
+            
+            id = (supplier_id_textfield.getText().trim().isEmpty()) ? 0 : Integer.parseInt(supplier_id_textfield.getText().trim());
+            name = supplier_name_textfield.getText().trim();
+            phone = supplier_phone_textfield.getText().trim();
+            email = supplier_email_address_textfield.getText().trim();
+            city = supplier_city_textfield.getText().trim();
+            street = supplier_street_textfield.getText().trim();
+            taxNumber = supplier_tax_number_textfield.getText().trim();
+
+            if(id == 0 && name.isEmpty() && phone.isEmpty() && email.isEmpty() && city.isEmpty() && street.isEmpty() && taxNumber.isEmpty()){
+
+                JOptionPane.showMessageDialog(this, "Enter at least one field to search", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+
+            }
+
+            if(id < 0)
+                throw new IllegalArgumentException("Supplier ID must not be negative");
+
+            if(!name.isEmpty() && !name.matches("[\\p{L}\\d _.'&-]+"))
+                throw new IllegalArgumentException("Supplier Name must not contain digits or symbals");
+
+            if(!phone.isEmpty() && !phone.matches("\\d{9,10}"))
+                throw new IllegalArgumentException("Supplier Phone must be 9-10 digits");
+
+            if(!email.isEmpty() && !email.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$"))
+                throw new IllegalArgumentException("Invalid Email Address");
+
+            if(!city.isEmpty() && !city.matches("[\\p{L} .'-]+"))
+                throw new IllegalArgumentException("Supplier City must not contain digits or symbals");
+
+            if(!street.isEmpty() && !street.matches("[\\p{L}\\d _.,'/-]+"))
+                throw new IllegalArgumentException("Supplier street must not contain digits or symbals");
+
+            if(!taxNumber.isEmpty() && !taxNumber.matches("\\d{9,10}"))
+                throw new IllegalArgumentException("Supplier Tax Number must be 9-10 digits");
+
+            SupplierClass s = new SupplierClass(id, name, phone, email, city, street, taxNumber);
+
+            SupplierDB sdb = new SupplierDB();
+            List<SupplierClass> list = sdb.searchSuppliers(s);
+
+            DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
+            table.setRowCount(0);
+
+            if(list.isEmpty())
+                JOptionPane.showMessageDialog(this, "Searched records are not found", "", JOptionPane.INFORMATION_MESSAGE);
+
+            else{
+
+                for(SupplierClass sup : list){
+
+                    table.addRow(new Object[] {sup.getSupplierId(), sup.getSupplierName(), sup.getSupplierPhone(), sup.getSupplierEmailAddress()
+                            , sup.getSupplierCity(), sup.getSupplierStreet(), sup.getSupplierTaxNumber()});
+
+                }
+
+            }
+            
+            clearFields();
+        
+        }
+        
+        catch(NumberFormatException ex){
+            
+            JOptionPane.showMessageDialog(this, "Supplier ID must contain only numbers", "Failure", JOptionPane.ERROR_MESSAGE);
+            DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
+            table.setRowCount(0);
+            return;
+            
+        }
+        
+        catch(IllegalArgumentException ex){
+            
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Failure", JOptionPane.ERROR_MESSAGE);
+            DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
+            table.setRowCount(0);
+            return;
+            
+        }
+        
+        catch(SQLException ex){
+        
+            JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);            
+            DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
+            table.setRowCount(0);
+            return;
+        
+        }
+        
+        catch(Exception ex){
+            
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
+            table.setRowCount(0);
+            return;
+            
+        }
+        
     }//GEN-LAST:event_supplier_search_buttonActionPerformed
 
     private void supplier_update_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_update_buttonActionPerformed
