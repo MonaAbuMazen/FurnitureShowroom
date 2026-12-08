@@ -55,14 +55,9 @@ public class SupplierDB {
             
             while(result.next()){
                 
-                SupplierClass s = new SupplierClass();
-                s.setSupplierId(result.getInt("supplier_id"));
-                s.setSupplierName(result.getString("supplier_name"));
-                s.setSupplierPhone(result.getString("supplier_phone"));
-                s.setSupplierEmailAddress(result.getString("supplier_email_address"));
-                s.setSupplierCity(result.getString("supplier_city"));
-                s.setSupplierStreet(result.getString("supplier_street"));
-                s.setSupplierTaxNumber(result.getString("supplier_tax_number"));
+                SupplierClass s = new SupplierClass(result.getInt("supplier_id"), result.getString("supplier_name")
+                , result.getString("supplier_phone"), result.getString("supplier_email_address")
+                , result.getString("supplier_city"), result.getString("supplier_street"), result.getString("supplier_tax_number"));
                 
                 list.add(s);
                 
@@ -126,15 +121,39 @@ public class SupplierDB {
         
     }
     
-    public void updateSupplier(SupplierDB s){
+    public void updateSupplier(SupplierClass s) throws Exception, SQLException{
         
+        String sql = "UPDATE SUPPLIER SET supplier_name = ?, supplier_phone = ?, supplier_email_address = ?"
+                   + ", supplier_city = ?, supplier_street = ?, supplier_tax_number = ? WHERE supplier_id = ?";
         
+        try(Connection c = new JDBConnection().getConnection();
+            PreparedStatement ps = c.prepareStatement(sql)){
+            
+            ps.setString(1, s.getSupplierName());
+            ps.setString(2, s.getSupplierPhone());
+            ps.setString(3, s.getSupplierEmailAddress());
+            ps.setString(4, s.getSupplierCity());
+            ps.setString(5, s.getSupplierStreet());
+            ps.setString(6, s.getSupplierTaxNumber());
+            ps.setInt(7, s.getSupplierId());
+            
+            ps.executeUpdate();
+            
+        }
         
     }
     
-    public void deleteSupplier(SupplierDB s){
+    public void deleteSupplier(int id) throws SQLException, Exception{
         
+        String sql = "DELETE FROM SUPPLIER WHERE supplier_id = ?";
         
+        try(Connection c = new JDBConnection().getConnection();
+            PreparedStatement ps = c.prepareStatement(sql);){
+            
+            ps.setInt(1, id);
+            ps.executeUpdate();
+            
+        }
         
     }
     

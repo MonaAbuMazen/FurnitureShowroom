@@ -35,7 +35,7 @@ public class MainFrame extends javax.swing.JFrame {
         initComponents();
         revalidate();
         repaint();
-        setSize(1500, 700);     //(width, height)
+        setSize(1000, 700);     //(width, height)
         setLocationRelativeTo(null);
         
         setTitle("Furniture Showroom");
@@ -66,7 +66,7 @@ public class MainFrame extends javax.swing.JFrame {
     private void initComponents() {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1500, 400));
+        setPreferredSize(new java.awt.Dimension(1000, 500));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
