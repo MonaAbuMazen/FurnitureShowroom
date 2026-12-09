@@ -17,6 +17,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 
 public class SupplierDB {
     
@@ -26,9 +27,9 @@ public class SupplierDB {
                    + "supplier_city, supplier_street, supplier_tax_number) "
                    + "VALUES(?, ?, ?, ?, ?, ?)";
         
-        try(Connection c = new JDBConnection().getConnection()){
+        try(Connection c = new JDBConnection().getConnection();
+                PreparedStatement prepSt = c.prepareStatement(sql);){
             
-            PreparedStatement prepSt = c.prepareStatement(sql);
                         
             prepSt.setString(1, s.getSupplierName());
             prepSt.setString(2, s.getSupplierPhone());
@@ -102,14 +103,10 @@ public class SupplierDB {
             
             while(result.next()){
                 
-                SupplierClass sup = new SupplierClass();
-                sup.setSupplierId(result.getInt("supplier_id"));
-                sup.setSupplierName(result.getString("supplier_name"));
-                sup.setSupplierPhone(result.getString("supplier_phone"));
-                sup.setSupplierEmailAddress(result.getString("supplier_email_address"));
-                sup.setSupplierCity(result.getString("supplier_city"));
-                sup.setSupplierStreet(result.getString("supplier_street"));
-                sup.setSupplierTaxNumber(result.getString("supplier_tax_number"));
+                SupplierClass sup = new SupplierClass(result.getInt("supplier_id"), result.getString("supplier_name")
+                                                , result.getString("supplier_phone"), result.getString("supplier_email_address")
+                                                , result.getString("supplier_city"), result.getString("supplier_street")
+                                                , result.getString("supplier_tax_number"));
                 
                 list.add(sup);
                 
@@ -121,7 +118,7 @@ public class SupplierDB {
         
     }
     
-    public void updateSupplier(SupplierClass s) throws Exception, SQLException{
+    public int updateSupplier(SupplierClass s) throws Exception, SQLException{
         
         String sql = "UPDATE SUPPLIER SET supplier_name = ?, supplier_phone = ?, supplier_email_address = ?"
                    + ", supplier_city = ?, supplier_street = ?, supplier_tax_number = ? WHERE supplier_id = ?";
@@ -137,13 +134,13 @@ public class SupplierDB {
             ps.setString(6, s.getSupplierTaxNumber());
             ps.setInt(7, s.getSupplierId());
             
-            ps.executeUpdate();
-            
+            int foundrow = ps.executeUpdate();
+            return foundrow;
         }
         
     }
     
-    public void deleteSupplier(int id) throws SQLException, Exception{
+    public int deleteSupplier(int id) throws SQLException, Exception{
         
         String sql = "DELETE FROM SUPPLIER WHERE supplier_id = ?";
         
@@ -151,7 +148,8 @@ public class SupplierDB {
             PreparedStatement ps = c.prepareStatement(sql);){
             
             ps.setInt(1, id);
-            ps.executeUpdate();
+            int foundrow = ps.executeUpdate();
+            return foundrow;
             
         }
         

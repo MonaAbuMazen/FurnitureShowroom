@@ -40,12 +40,12 @@ public class SupplierClass {
     public SupplierClass(String supplier_name, String supplier_phone, String supplier_email_address
                        , String supplier_city, String supplier_street, String supplier_tax_number){
         
-        this.supplier_name = supplier_name;
-        this.supplier_phone = supplier_phone;
-        this.supplier_email_address = supplier_email_address;
-        this.supplier_city = supplier_city;
-        this.supplier_street = supplier_street;
-        this.supplier_tax_number = supplier_tax_number;
+        setSupplierName(supplier_name);
+        setSupplierPhone(supplier_phone);
+        setSupplierEmailAddress(supplier_email_address);
+        setSupplierCity(supplier_city);
+        setSupplierStreet(supplier_street);
+        setSupplierTaxNumber(supplier_tax_number);
         
     }
     
@@ -63,7 +63,7 @@ public class SupplierClass {
 
     public void setSupplierName(String supplier_name){
 
-    if(supplier_name.isEmpty() || supplier_name == null)   
+    if(supplier_name == null || supplier_name.isEmpty())   
         throw new IllegalArgumentException("Supplier Name is required");
         
     if(!supplier_name.matches("[\\p{L}\\d _.'&-]+"))
@@ -81,7 +81,7 @@ public class SupplierClass {
     
     public void setSupplierPhone(String supplier_phone){
 
-    if(supplier_phone.isEmpty() || supplier_phone == null)   
+    if(supplier_phone == null || supplier_phone.isEmpty())   
         throw new IllegalArgumentException("Supplier Phone is required");   
         
     if(!supplier_phone.matches("\\d{9,10}"))
@@ -100,7 +100,7 @@ public class SupplierClass {
     public void setSupplierEmailAddress(String supplier_email_address){
     
     //supplier email address is optional --> null or empty or filled with match
-    if(!supplier_email_address.isEmpty() && !supplier_email_address.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$"))
+    if(supplier_email_address != null && !supplier_email_address.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$"))
         throw new IllegalArgumentException("Invalid Email Address");
     
     this.supplier_email_address = supplier_email_address;
@@ -115,7 +115,7 @@ public class SupplierClass {
 
     public void setSupplierCity(String supplier_city){
 
-    if(supplier_city.isEmpty() || supplier_city == null)
+    if(supplier_city == null || supplier_city.isEmpty())
         throw new IllegalArgumentException("Supplier City is required");
     
     if(!supplier_city.matches("[\\p{L} .'-]+"))
@@ -133,7 +133,7 @@ public class SupplierClass {
 
     public void setSupplierStreet(String supplier_street){
 
-    if(supplier_street.isEmpty() || supplier_street == null)
+    if(supplier_street == null || supplier_street.isEmpty())
         throw new IllegalArgumentException("Supplier street is required");
     
     if(!supplier_street.matches("[\\p{L}\\d _.,'/-]+"))
@@ -151,7 +151,7 @@ public class SupplierClass {
 
     public void setSupplierTaxNumber(String supplier_tax_number){
 
-    if(supplier_tax_number.isEmpty() || supplier_tax_number == null)   
+    if(supplier_tax_number == null || supplier_tax_number.isEmpty())   
         throw new IllegalArgumentException("Supplier Tax Number is required");   
         
     if(!supplier_tax_number.matches("\\d{9,10}"))

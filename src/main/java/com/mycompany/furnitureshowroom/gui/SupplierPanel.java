@@ -40,6 +40,7 @@ public class SupplierPanel extends javax.swing.JPanel {
         supplier_show_table.setRowHeight(30);
         DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
         table.setRowCount(0);
+        //table.is
         int[] widths = {140, 175, 175, 220, 175, 175, 175};
         for(int i = 0; i < supplier_show_table.getColumnCount(); i++)
             supplier_show_table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
@@ -150,7 +151,6 @@ public class SupplierPanel extends javax.swing.JPanel {
             }
         });
         supplier_show_table.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
-        supplier_show_table.setEnabled(false);
         supplier_show_table.setFillsViewportHeight(true);
         supplier_show_table.setPreferredSize(new java.awt.Dimension(1500, 197));
         supplier_show_table.setShowGrid(false);
@@ -308,7 +308,7 @@ public class SupplierPanel extends javax.swing.JPanel {
     
     if(!supplier_id_textfield.getText().trim().isEmpty()){
         
-        JOptionPane.showMessageDialog(this, "Supplier ID is already serial generated", "Error", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, "Supplier ID is already srial generated", "Error", JOptionPane.ERROR_MESSAGE);
         supplier_id_textfield.setText("");
     
     }
@@ -363,15 +363,8 @@ public class SupplierPanel extends javax.swing.JPanel {
         try{
            
           List<SupplierClass> list = new SupplierDB().getAllSuppliers();
-          DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
-          table.setRowCount(0);
           
-          for(SupplierClass s : list){
-              
-              table.addRow(new Object[] {s.getSupplierId(), s.getSupplierName(), s.getSupplierPhone(), s.getSupplierEmailAddress()
-                      , s.getSupplierCity(), s.getSupplierStreet(), s.getSupplierTaxNumber()});
-              
-          } 
+          fillTable(list);
         
         }
         
@@ -446,20 +439,12 @@ public class SupplierPanel extends javax.swing.JPanel {
             SupplierDB sdb = new SupplierDB();
             List<SupplierClass> list = sdb.searchSuppliers(s);
 
-            DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
-            table.setRowCount(0);
-
             if(list.isEmpty())
                 JOptionPane.showMessageDialog(this, "Searched records are not found", "", JOptionPane.INFORMATION_MESSAGE);
 
             else{
 
-                for(SupplierClass sup : list){
-
-                    table.addRow(new Object[] {sup.getSupplierId(), sup.getSupplierName(), sup.getSupplierPhone(), sup.getSupplierEmailAddress()
-                            , sup.getSupplierCity(), sup.getSupplierStreet(), sup.getSupplierTaxNumber()});
-
-                }
+                fillTable(list);
 
             }
             
@@ -507,12 +492,12 @@ public class SupplierPanel extends javax.swing.JPanel {
 
     private void supplier_update_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_update_buttonActionPerformed
         // TODO add your handling code here:
-        
-        DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
-        table.setRowCount(0);
-        
-        if(Integer.parseInt(supplier_id_textfield.getText()) == 0)
+                
+        if(supplier_id_textfield.getText().trim().isEmpty() || Integer.parseInt(supplier_id_textfield.getText().trim()) == 0){
+           
             JOptionPane.showMessageDialog(this, "Select a record to update");
+            return;
+        }
         
         String name, phone, email, city, street, taxNumber;
         
@@ -536,21 +521,26 @@ public class SupplierPanel extends javax.swing.JPanel {
             s.setSupplierTaxNumber(taxNumber);
  
             if(name.equals(oldname) && phone.equals(oldphone) && email.equals(oldemail) && city.equals(oldcity)
-               && street.equals(oldstreet) && taxNumber.equals(oldtaxnumber))
+               && street.equals(oldstreet) && taxNumber.equals(oldtaxnumber)){
+                
                 JOptionPane.showMessageDialog(this, "No changes to update");
+                return;
+            
+            }
             
             SupplierDB sdb = new SupplierDB();
-            sdb.updateSupplier(s);
+            int isfound = sdb.updateSupplier(s);
+            if(isfound != 0){
+                
+                JOptionPane.showMessageDialog(this, "Supplier Not Found", "Failure", JOptionPane.ERROR_MESSAGE);
+                return;
+                
+            }
             JOptionPane.showMessageDialog(this, "Record is updated successfully", "Success", JOptionPane.INFORMATION_MESSAGE);
             
             List<SupplierClass> list = sdb.getAllSuppliers();
             
-            for(SupplierClass sup : list){
-
-                table.addRow(new Object[] {sup.getSupplierId(), sup.getSupplierName(), sup.getSupplierPhone(), sup.getSupplierEmailAddress()
-                        , sup.getSupplierCity(), sup.getSupplierStreet(), sup.getSupplierTaxNumber()});
-
-                }
+            fillTable(list);
             
             clearFields();
             
@@ -559,7 +549,6 @@ public class SupplierPanel extends javax.swing.JPanel {
         catch(IllegalArgumentException ex){
             
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Failure", JOptionPane.ERROR_MESSAGE);
-            table.setRowCount(0);
             return;
             
         }
@@ -579,7 +568,6 @@ public class SupplierPanel extends javax.swing.JPanel {
         catch(Exception ex){
             
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            table.setRowCount(0);
             return;
             
         }
@@ -591,40 +579,56 @@ public class SupplierPanel extends javax.swing.JPanel {
         
         int id = Integer.parseInt(supplier_id_textfield.getText());
 
-        if(id == 0)
+        if(id == 0){
+            
             JOptionPane.showMessageDialog(this, "Select a record to delete");
+            return;
+            
+        }
         
         int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete the selected supplier?", "Confirm Delete", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
         
-        if(choice != JOptionPane.YES_OPTION){
-            
-            clearFields();
+        if(choice != JOptionPane.YES_OPTION)
             return;
-
-        }
-        
-        DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
-        
+                
         try{
             
             SupplierDB sdb = new SupplierDB();
-            sdb.deleteSupplier(id);
+            int isfound = sdb.deleteSupplier(id);  
+            clearFields();
+            if(isfound != 0){
+                
+                JOptionPane.showMessageDialog(this, "Supplier Not Found", "Failure", JOptionPane.ERROR_MESSAGE);
+                return;
+                
+            }
             clearFields();
             JOptionPane.showMessageDialog(this, "Selected record deleted successfully", "Success", JOptionPane.PLAIN_MESSAGE);
             List<SupplierClass> list = sdb.getAllSuppliers();
             
-            for(SupplierClass sup : list){
-
-                table.addRow(new Object[] {sup.getSupplierId(), sup.getSupplierName(), sup.getSupplierPhone(), sup.getSupplierEmailAddress()
-                        , sup.getSupplierCity(), sup.getSupplierStreet(), sup.getSupplierTaxNumber()});
-
-                }
+            fillTable(list);
             
         }
         
-        catch(SQLException ex){
+        catch (SQLException ex) {
             
-            JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);            
+            if ("23503".equals(ex.getSQLState())) {
+                
+                JOptionPane.showMessageDialog(this,
+                    "Cannot delete this supplier because it has related supplyments.\n"
+                  + "Delete its supplyments first.",
+                    "Delete Failure", JOptionPane.ERROR_MESSAGE);
+                
+            } 
+            
+            else {
+                
+                JOptionPane.showMessageDialog(this,
+                    "DataBase Error: " + ex.getMessage(),
+                    "DataBase Error", JOptionPane.ERROR_MESSAGE);
+                
+            }
+            
             ex.printStackTrace();
             return;
             
@@ -646,7 +650,6 @@ public class SupplierPanel extends javax.swing.JPanel {
 
         if(row < 0){
 
-            JOptionPane.showMessageDialog(this, "Choose from the table a record to be updated", "Failure", JOptionPane.ERROR_MESSAGE);
             return;
 
         }
@@ -681,16 +684,24 @@ public class SupplierPanel extends javax.swing.JPanel {
         
     }
     
-    public void setOldFields(String oldname, String oldphone, String oldemailaddress, String oldcity
+    public void setOldFields(String oldname, String oldphone, String oldemail, String oldcity
                            , String oldstreet, String oldtaxnumber){
         
         this.oldname = oldname;
         this.oldphone = oldphone;
-        this.oldphone = oldemailaddress;
-        this.oldphone = oldcity;
-        this.oldphone = oldstreet;
+        this.oldemail = oldemail;
+        this.oldcity = oldcity;
+        this.oldstreet = oldstreet;
         this.oldtaxnumber = oldtaxnumber;
         
+    }
+    
+    private void fillTable(List<SupplierClass> list) {
+        DefaultTableModel m = (DefaultTableModel) supplier_show_table.getModel();
+        m.setRowCount(0);
+        for (SupplierClass s : list)
+            m.addRow(new Object[]{s.getSupplierId(), s.getSupplierName(), s.getSupplierPhone(),
+                    s.getSupplierEmailAddress(), s.getSupplierCity(), s.getSupplierStreet(), s.getSupplierTaxNumber()});
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
