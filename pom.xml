@@ -22,6 +22,14 @@
             <artifactId>ij</artifactId>
             <version>1.54p</version>
         </dependency>
+        
+        <dependency>
+            <groupId>com.toedter</groupId>
+            <artifactId>jcalendar</artifactId>
+            <version>1.4</version>
+        </dependency>
+
+
     </dependencies>    
     
 </project>
