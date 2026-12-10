@@ -220,6 +220,7 @@ PRIMARY KEY(manager_number)
 
 ALTER TABLE SUPPLIER RENAME COLUMN supplier_first TO supplier_name;
 ALTER TABLE SUPPLIER ALTER COLUMN supplier_name TYPE name_type;
+ALTER TABLE SUPPLIER ALTER COLUMN supplier_name SET NOT NULL;
 ALTER TABLE SUPPLIER DROP COLUMN supplier_middle;
 ALTER TABLE SUPPLIER DROP COLUMN supplier_last;
 ALTER TABLE SUPPLIER ALTER COLUMN supplier_phone TYPE phone_type;
@@ -235,12 +236,14 @@ OR (furniture_category = 'Wardrobe' AND furniture_size IN ('2-Door', '3-Door', '
 OR (furniture_category IN ('Sofa Set', 'Dining Set', 'Dining Table') AND furniture_size IN ('4-Seater', '6-Seater', '7-Seater', '8-Seater', 'L-Shape'))
 OR (furniture_category IN ('NightStand', 'Dining Chairs', 'Kitchen Cabinet Set', 'Coffee Table') AND furniture_size IN ('Small', 'Medium', 'Large', 'Standard'))); 
 ALTER TABLE SUPPLYMENT RENAME COLUMN supplyment_color TO supplied_color;
+ALTER TABLE SUPPLYMENT RENAME COLUMN supplyment_date TO supply_date;
 ALTER TABLE SUPPLYMENT ALTER COLUMN supplied_color TYPE color_type;
 ALTER TABLE SUPPLYMENT RENAME COLUMN supplyment_size TO supplied_size;
 ALTER TABLE SUPPLYMENT ALTER COLUMN supplied_size TYPE size_type;
 ALTER TABLE SUPPLYMENT RENAME COLUMN supplyment_quantity TO supplied_quantity;
 ALTER TABLE SUPPLYMENT ALTER COLUMN supplied_quantity TYPE quantity_type USING supplied_quantity::quantity_type;
 ALTER TABLE SUPPLYMENT ADD CHECK (supplied_quantity >= 0);
+ALTER TABLE SUPPLYMENT ALTER COLUMN furniture_purchase_price TYPE NUMERIC(10, 2);
 ALTER TABLE WAREHOUSE ALTER COLUMN warehouse_city TYPE address_type;
 ALTER TABLE WAREHOUSE ALTER COLUMN warehouse_street TYPE address_type;
 ALTER TABLE WAREHOUSE ALTER COLUMN warehouse_phone TYPE phone_type;
@@ -254,6 +257,7 @@ ALTER TABLE CUSTOMER ALTER COLUMN customer_middle_name TYPE name_type;
 ALTER TABLE CUSTOMER RENAME COLUMN Ccustomer_last TO customer_last_name;
 ALTER TABLE CUSTOMER ALTER COLUMN customer_last_name TYPE name_type;
 ALTER TABLE CUSTOMER ALTER COLUMN customer_primary_phone TYPE phone_type;
+ALTER TABLE ORDERS DROP COLUMN order_receipt_number;
 ALTER TABLE ORDERS ALTER COLUMN discount_rate TYPE NUMERIC(10, 3);
 ALTER TABLE ORDERS ADD CHECK (order_payment_type IN ('Cash', 'Installment'));
 ALTER TABLE ORDERS ADD CHECK (order_receiving_type IN ('Pickup', 'Delivery'));
@@ -270,10 +274,6 @@ ALTER TABLE DELIVERY ADD CHECK (delivery_status IN ('Pending', 'On_Way', 'Delive
 ALTER TABLE DELIVERY_STAFF ADD CHECK (delivery_staff_role IN ('Driver', 'Helper'));
 ALTER TABLE SALES_ASSISTANT ADD CHECK (sales_assistant_section IN ('Bedroom', 'Dining Room', 'Living Room'));
 ALTER TABLE ACCOUNTANT ADD CHECK (accountant_role IN ('Customer Accountant', 'Supplyment Accountant'));
-ALTER TABLE SUPPLIER ALTER COLUMN supplier_name SET NOT NULL;
-ALTER TABLE ORDERS DROP COLUMN order_receipt_number;
-ALTER TABLE INVENTORY ALTER COLUMN inventory_selling_price TYPE NUMERIC(10, 2);
-ALTER TABLE INSTALLMENT_PAYMENT ADD COLUMN payment_date DATE ;
 
 --insert statements
 
@@ -341,11 +341,11 @@ INSERT INTO INSTALLMENT VALUES (DEFAULT, 3, 2000, 'Active', '2026-06-15', 2);
 INSERT INTO INSTALLMENT VALUES (DEFAULT, 8, 5000, 'Overdue', '2026-11-01', 4);
 
 -- INSTALLMENT_PAYMENT (5 rows)
-INSERT INTO INSTALLMENT_PAYMENT VALUES (1, 1 ,'2026-09-01');
-INSERT INTO INSTALLMENT_PAYMENT VALUES (1, 2 ,'2026-09-02');
-INSERT INTO INSTALLMENT_PAYMENT VALUES (2, 1 ,'2026-09-03');
-INSERT INTO INSTALLMENT_PAYMENT VALUES (3, 1 ,'2026-09-04');
-INSERT INTO INSTALLMENT_PAYMENT VALUES (4, 1 ,'2026-09-05');
+INSERT INTO INSTALLMENT_PAYMENT VALUES (1, 1);
+INSERT INTO INSTALLMENT_PAYMENT VALUES (1, 2);
+INSERT INTO INSTALLMENT_PAYMENT VALUES (2, 1);
+INSERT INTO INSTALLMENT_PAYMENT VALUES (3, 1);
+INSERT INTO INSTALLMENT_PAYMENT VALUES (4, 1);
 
 -- DELIVERY_ORDER (5 rows)
 INSERT INTO DELIVERY_ORDER VALUES (DEFAULT, 1);
@@ -402,3 +402,5 @@ INSERT INTO MANAGER VALUES (DEFAULT, 102, 2);
 INSERT INTO MANAGER VALUES (DEFAULT, 103, 3);
 INSERT INTO MANAGER VALUES (DEFAULT, 104, 4);
 INSERT INTO MANAGER VALUES (DEFAULT, 105, 5);
+
+select * from supplier order by supplier_id;
