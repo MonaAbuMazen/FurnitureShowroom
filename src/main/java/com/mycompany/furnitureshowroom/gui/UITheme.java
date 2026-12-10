@@ -72,7 +72,11 @@ public class UITheme {
         button.setBorderPainted(false);
         button.setOpaque(true);
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseEntered(java.awt.event.MouseEvent e) { button.setBackground(ACTIVE_BROWN); }
+            @Override public void mouseExited(java.awt.event.MouseEvent e)  { button.setBackground(DARK_BROWN); }
+        });
+    
     }
     
     
@@ -135,6 +139,15 @@ public class UITheme {
         for (int i = 0; i < table.getColumnCount(); i++) {
             table.getColumnModel().getColumn(i).setCellRenderer(renderer);
         }
+    }
+    
+    public static void styleCard(JPanel p) {
+        
+        p.setBackground(FIELD_BACKGROUND);
+        p.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(LIGHT_BEIGE, 1, true),   // true = زوايا مدوّرة
+            BorderFactory.createEmptyBorder(15, 20, 15, 20)));
+    
     }
 
 }

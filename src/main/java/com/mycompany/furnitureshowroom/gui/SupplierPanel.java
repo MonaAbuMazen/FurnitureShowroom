@@ -29,6 +29,13 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import javax.swing.JPanel;
+import static javax.swing.JTable.AUTO_RESIZE_OFF;
 
 public class SupplierPanel extends javax.swing.JPanel {
 
@@ -42,6 +49,7 @@ public class SupplierPanel extends javax.swing.JPanel {
     public SupplierPanel() {
         
         initComponents();
+        buildCreativeLayout();   
         setBorder(null);
         setPreferredSize(null);
         applyTheme();
@@ -49,11 +57,12 @@ public class SupplierPanel extends javax.swing.JPanel {
         DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
         table.setRowCount(0);
         
-        int[] widths = {110, 175, 155, 235, 130, 180, 210};
+        int[] widths = {80, 160, 130, 230, 120, 170, 150};
         for(int i = 0; i < supplier_show_table.getColumnCount(); i++)
             supplier_show_table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
         
         UITheme.styleTable(supplier_show_table);
+        supplier_show_table.setAutoResizeMode(AUTO_RESIZE_OFF);
          
         SwingUtilities.invokeLater(() ->
             jScrollPane1.getHorizontalScrollBar().setValue(0));
@@ -87,7 +96,71 @@ public class SupplierPanel extends javax.swing.JPanel {
         jScrollPane1.getViewport().setBackground(UITheme.FIELD_BACKGROUND);
         jScrollPane1.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
         jScrollPane1.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-                
+        jScrollPane1.setBorder(BorderFactory.createLineBorder(UITheme.LIGHT_BEIGE, 2, true));
+        
+    }
+    
+    private void buildCreativeLayout() {
+
+        removeAll();
+        setLayout(new BorderLayout(0, 15));
+
+        // ===== بطاقة الحقول =====
+        JPanel card = new JPanel(new GridBagLayout());
+        UITheme.styleCard(card);
+
+        JLabel[] labels = {supplier_id_label, supplier_name_label, supplier_phone_label,
+            supplier_email_address_label, supplier_city_label, supplier_street_label,
+            supplier_tax_number_label};
+
+        JTextField[] fields = {supplier_id_textfield, supplier_name_textfield, supplier_phone_textfield,
+            supplier_email_address_textfield, supplier_city_textfield, supplier_street_textfield,
+            supplier_tax_number_textfield};
+
+        GridBagConstraints g = new GridBagConstraints();
+        g.insets = new Insets(6, 8, 6, 8);
+        g.fill = GridBagConstraints.HORIZONTAL;
+        g.anchor = GridBagConstraints.WEST;
+
+        // 4 حقول بكل صف: label فوق، textfield تحته
+        for (int i = 0; i < labels.length; i++) {
+            int row = i / 4;
+            g.gridx = i % 4;
+            g.weightx = 1;
+            g.gridwidth = 1;
+
+            g.gridy = row * 2;
+            card.add(labels[i], g);
+
+            g.gridy = row * 2 + 1;
+            card.add(fields[i], g);
+        }
+
+        // ===== الأزرار =====
+        supplier_buttons_panel.removeAll();
+        supplier_buttons_panel.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        supplier_buttons_panel.setOpaque(false);
+        supplier_buttons_panel.add(supplier_add_button);
+        supplier_buttons_panel.add(supplier_show_all_button);
+        supplier_buttons_panel.add(supplier_search_button);
+        supplier_buttons_panel.add(supplier_update_button);
+        supplier_buttons_panel.add(supplier_delete_button);
+
+        g.gridx = 0;
+        g.gridy = 4;
+        g.gridwidth = 4;
+        g.anchor = GridBagConstraints.EAST;
+        g.insets = new Insets(15, 8, 0, 8);
+        card.add(supplier_buttons_panel, g);
+
+        // ===== الجدول =====
+        jScrollPane1.setPreferredSize(null);
+
+        add(card, BorderLayout.NORTH);
+        add(jScrollPane1, BorderLayout.CENTER);
+
+        revalidate();
+        repaint();
     }
 
     /**
@@ -343,13 +416,18 @@ public class SupplierPanel extends javax.swing.JPanel {
     try{
         
         SupplierClass s = new SupplierClass(name, phone, email, city, street, taxNumber);       
-        
         SupplierDB sdb = new SupplierDB();
         sdb.insertSupplier(s);
-        JOptionPane.showMessageDialog(this, "Adding Supplier Succeeded and Supplier ID is already serial generated", "Success", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, "Supplier add Successfully (ID is already serial generated)", "Success", JOptionPane.INFORMATION_MESSAGE);
         fillTable(sdb.getAllSuppliers());
         clearFields();
         
+    }
+    
+    catch(IllegalArgumentException ex){
+        
+        JOptionPane.showMessageDialog(this, ex.getMessage(), "Failure", JOptionPane.ERROR_MESSAGE);
+    
     }
     
     catch(SQLException ex){
@@ -462,9 +540,7 @@ public class SupplierPanel extends javax.swing.JPanel {
                 fillTable(list);
 
             }
-            
-            clearFields();
-        
+                    
         }
         
         catch(NumberFormatException ex){
@@ -508,10 +584,12 @@ public class SupplierPanel extends javax.swing.JPanel {
     private void supplier_update_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_update_buttonActionPerformed
         // TODO add your handling code here:
                 
-        if(supplier_id_textfield.getText().trim().isEmpty() || Integer.parseInt(supplier_id_textfield.getText().trim()) == 0){
-           
+        String idText = supplier_id_textfield.getText().trim();
+        if(idText.isEmpty() || idText.equals("0")){
+            
             JOptionPane.showMessageDialog(this, "Select a record to update");
             return;
+        
         }
         
         String name, phone, email, city, street, taxNumber;
@@ -525,6 +603,14 @@ public class SupplierPanel extends javax.swing.JPanel {
             street = supplier_street_textfield.getText().trim();
             taxNumber = supplier_tax_number_textfield.getText().trim();
             
+            if(name.equals(oldname) && phone.equals(oldphone) && email.equals(oldemail) && city.equals(oldcity)
+               && street.equals(oldstreet) && taxNumber.equals(oldtaxnumber)){
+                
+                JOptionPane.showMessageDialog(this, "No changes to update");
+                return;
+            
+            }
+            
             SupplierClass s = new SupplierClass();
             
             s.setSupplierId(Integer.parseInt(supplier_id_textfield.getText().trim()));
@@ -534,14 +620,6 @@ public class SupplierPanel extends javax.swing.JPanel {
             s.setSupplierCity(city);
             s.setSupplierStreet(street);
             s.setSupplierTaxNumber(taxNumber);
- 
-            if(name.equals(oldname) && phone.equals(oldphone) && email.equals(oldemail) && city.equals(oldcity)
-               && street.equals(oldstreet) && taxNumber.equals(oldtaxnumber)){
-                
-                JOptionPane.showMessageDialog(this, "No changes to update");
-                return;
-            
-            }
             
             SupplierDB sdb = new SupplierDB();
             int isfound = sdb.updateSupplier(s);
@@ -592,8 +670,9 @@ public class SupplierPanel extends javax.swing.JPanel {
     private void supplier_delete_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_delete_buttonActionPerformed
         // TODO add your handling code here:
         
-        int id = Integer.parseInt(supplier_id_textfield.getText());
-
+        String idText = supplier_id_textfield.getText().trim();
+        int id = idText.isEmpty() ? 0 : Integer.parseInt(idText);
+        
         if(id == 0){
             
             JOptionPane.showMessageDialog(this, "Select a record to delete");
@@ -619,9 +698,7 @@ public class SupplierPanel extends javax.swing.JPanel {
             }
             clearFields();
             JOptionPane.showMessageDialog(this, "Selected record deleted successfully", "Success", JOptionPane.PLAIN_MESSAGE);
-            List<SupplierClass> list = sdb.getAllSuppliers();
-            
-            fillTable(list);
+            fillTable(sdb.getAllSuppliers());
             
         }
         
