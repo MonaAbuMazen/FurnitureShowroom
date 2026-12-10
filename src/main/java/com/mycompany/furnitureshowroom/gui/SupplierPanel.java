@@ -11,8 +11,8 @@ package com.mycompany.furnitureshowroom.gui;
 
 import com.mycompany.furnitureshowroom.classes.SupplierClass;
 import com.mycompany.furnitureshowroom.db_access.SupplierDB;
-import java.awt.Color;
 import java.awt.Cursor;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
 import javax.swing.Icon;
@@ -23,8 +23,10 @@ import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
@@ -40,101 +42,52 @@ public class SupplierPanel extends javax.swing.JPanel {
     public SupplierPanel() {
         
         initComponents();
+        setBorder(null);
+        setPreferredSize(null);
         applyTheme();
-        setSize(800, 500);
-        supplier_show_table.getTableHeader().setFont(new Font("Times New Roman", Font.BOLD, 14));
-        supplier_show_table.setRowHeight(30);
+        
         DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
         table.setRowCount(0);
-        int[] widths = {140, 175, 175, 220, 175, 175, 175};
+        
+        int[] widths = {110, 175, 155, 235, 130, 180, 210};
         for(int i = 0; i < supplier_show_table.getColumnCount(); i++)
             supplier_show_table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
-        DefaultTableCellRenderer r = new DefaultTableCellRenderer() {
-            @Override
-            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable t, Object v,
-                    boolean sel, boolean foc, int row, int col) {
-                super.getTableCellRendererComponent(t, v, sel, foc, row, col);
-                if (!sel)
-                    setBackground(row % 2 == 0 ? java.awt.Color.WHITE : new java.awt.Color(245, 240, 232));
-                return this;
-            }
-        };
-        r.setHorizontalAlignment(SwingConstants.CENTER);
-        for(int i = 0; i < supplier_show_table.getColumnCount(); i++)
-            supplier_show_table.getColumnModel().getColumn(i).setCellRenderer(r);
-        supplier_show_table.setShowHorizontalLines(false);
-        supplier_show_table.setShowVerticalLines(true);
-        supplier_show_table.setIntercellSpacing(new java.awt.Dimension(1, 0));
         
-        int totalWidth = 0;
-        for (int w : widths) totalWidth += w;
-        supplier_show_table.setPreferredScrollableViewportSize(
-            new java.awt.Dimension(650, supplier_show_table.getPreferredScrollableViewportSize().height));
-
+        UITheme.styleTable(supplier_show_table);
+         
+        SwingUtilities.invokeLater(() ->
+            jScrollPane1.getHorizontalScrollBar().setValue(0));
     }
     
     private void applyTheme(){
         
-        Color background = new Color(244, 227, 207);
-        Color darkBrown = new Color(91, 56, 37);
-        Color lightBeige = new Color(232, 206, 179);
-        Color textColor = new Color(65, 43, 29);
+        UITheme.stylePanel(this);
         
-        setBackground(background);
-        setOpaque(true);
-        
-        setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
-        
-        JLabel[] labels = { supplier_id_label, supplier_name_label, supplier_phone_label
+        JLabel[] labels = {supplier_id_label, supplier_name_label, supplier_phone_label
                 , supplier_email_address_label, supplier_city_label, supplier_street_label, supplier_tax_number_label};
         
-        for(JLabel label : labels){
-            
-            label.setForeground(textColor);
-            label.setFont(new Font("serif", Font.BOLD, 17));
-            
-        }
+        for(JLabel label: labels)
+            UITheme.styleLabel(label);
         
-        JTextField[] fields = {supplier_id_textfield, supplier_name_textfield, supplier_phone_textfield
-                , supplier_email_address_textfield, supplier_city_textfield, supplier_street_textfield, supplier_tax_number_textfield};
+        JTextField[] fields = {supplier_id_textfield, supplier_name_textfield, supplier_phone_textfield, supplier_email_address_textfield
+                , supplier_city_textfield, supplier_street_textfield, supplier_tax_number_textfield};
         
-        for(JTextField field : fields){
-            
-            field.setBackground(new Color(255, 250, 243));
-            field.setForeground(textColor);
-            field.setFont(new Font("Arial", Font.BOLD, 14));
-            field.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(lightBeige),BorderFactory.createEmptyBorder(5, 8, 5, 8)));              
-        
-        }
+        for(JTextField field: fields)
+            UITheme.styleTextField(field);
         
         JButton[] buttons = {supplier_add_button, supplier_show_all_button, supplier_search_button
                 , supplier_update_button, supplier_delete_button};
-        
-        for(JButton button : buttons){
-            
-            button.setBackground(darkBrown);
-            button.setForeground(Color.WHITE);
-            button.setFont(new Font("serif", Font.BOLD, 16));
-            button.setFocusPainted(false);
-            button.setBorderPainted(false);
-            button.setOpaque(true);
-            button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-            
-        }
-        
-        supplier_buttons_panel.setBackground(background);
-        Color tableBackground = new Color(255, 250, 243);
-        
-        supplier_show_table.setBackground(tableBackground);
-        supplier_show_table.setForeground(textColor);
-        supplier_show_table.setFont(new Font("Arial", Font.PLAIN, 14));
-        supplier_show_table.setSelectionBackground(lightBeige);
-        supplier_show_table.setSelectionForeground(textColor);
-        supplier_show_table.setGridColor(lightBeige);
-        
-        jScrollPane1.setBackground(tableBackground);
-        jScrollPane1.getViewport().setBackground(tableBackground);
-        
+     
+        for(JButton button : buttons)
+            UITheme.styleButton(button);
+                
+        supplier_buttons_panel.setBackground(UITheme.BACKGROUND);
+        supplier_buttons_panel.setOpaque(true);
+        jScrollPane1.setBackground(UITheme.FIELD_BACKGROUND);
+        jScrollPane1.getViewport().setBackground(UITheme.FIELD_BACKGROUND);
+        jScrollPane1.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+        jScrollPane1.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+                
     }
 
     /**
@@ -169,7 +122,7 @@ public class SupplierPanel extends javax.swing.JPanel {
         supplier_update_button = new javax.swing.JButton();
         supplier_delete_button = new javax.swing.JButton();
 
-        setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Supplier", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Castellar", 1, 18))); // NOI18N
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         setPreferredSize(new java.awt.Dimension(700, 500));
 
         supplier_id_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
@@ -208,7 +161,7 @@ public class SupplierPanel extends javax.swing.JPanel {
         supplier_tax_number_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
 
         jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
-        jScrollPane1.setPreferredSize(new java.awt.Dimension(452, 279));
+        jScrollPane1.setPreferredSize(new java.awt.Dimension(800, 400));
 
         supplier_show_table.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         supplier_show_table.setModel(new javax.swing.table.DefaultTableModel(
@@ -324,7 +277,7 @@ public class SupplierPanel extends javax.swing.JPanel {
                         .addComponent(supplier_street_textfield, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(supplier_tax_number_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(99, 99, 99)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 399, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 445, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
@@ -334,7 +287,7 @@ public class SupplierPanel extends javax.swing.JPanel {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(82, 82, 82)
+                .addGap(43, 43, 43)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(supplier_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
@@ -363,10 +316,10 @@ public class SupplierPanel extends javax.swing.JPanel {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(supplier_tax_number_label)
                             .addComponent(supplier_tax_number_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 335, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(supplier_buttons_panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(28, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         supplier_id_label.getAccessibleContext().setAccessibleName("");

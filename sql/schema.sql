@@ -150,6 +150,8 @@ employee_hire_date DATE NOT NULL,
 employee_phone phone_type,
 employee_worked_hours INT NOT NULL,
 employee_hourly_rate INT NOT NULL
+username VARCHAR(30) UNIQUE,
+password VARCHAR(50)
 
 );
 
@@ -278,6 +280,8 @@ ALTER TABLE SUPPLIER ALTER COLUMN supplier_name SET NOT NULL;
 ALTER TABLE ORDERS DROP COLUMN order_receipt_number;
 ALTER TABLE INVENTORY ALTER COLUMN inventory_selling_price TYPE NUMERIC(10, 2);
 ALTER TABLE INSTALLMENT_PAYMENT ADD COLUMN payment_date DATE ;
+ALTER TABLE EMPLOYEE ADD COLUMN username VARCHAR(30) UNIQUE;--جديد
+ALTER TABLE EMPLOYEE ADD COLUMN password VARCHAR(50);--جديد
 
 --insert statements
 
@@ -355,10 +359,10 @@ INSERT INTO INSTALLMENT_PAYMENT VALUES (4, 1 ,'2026-09-05');
 --INSERT INTO INSTALLMENT_PAYMENT VALUES (2, 1);
 --INSERT INTO INSTALLMENT_PAYMENT VALUES (3, 1);
 --INSERT INTO INSTALLMENT_PAYMENT VALUES (4, 1);
-delete from installment_payment where installment_id = 1;
-delete from installment_payment where installment_id = 2;
-delete from installment_payment where installment_id = 3;
-delete from installment_payment where installment_id = 4;
+delete from installment_payment where installment_id = 1;--جديد
+delete from installment_payment where installment_id = 2;--جديد
+delete from installment_payment where installment_id = 3;--جديد
+delete from installment_payment where installment_id = 4;--جديد
 
 
 -- DELIVERY_ORDER (5 rows)
@@ -369,11 +373,16 @@ INSERT INTO DELIVERY_ORDER VALUES (DEFAULT, 4);
 INSERT INTO DELIVERY_ORDER VALUES (DEFAULT, 5);
 
 -- EMPLOYEE (5 rows)
-INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Tariq', 'Ali', 'Nassar', 'Nablus', 'Rafidia', 10, 'tariq.nassar@showroom.com', '1992-04-12', '2023-01-15', '0598101010', 160, 25);
+INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Tariq', 'Ali', 'Nassar', 'Nablus', 'Rafidia', 10, 'tariq.nassar@showroom.com', '1992-04-12', '2023-01-15', '0598101010', 160, 25, );
 INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Dana', 'Hasan', 'Odeh', 'Nablus', 'Al_Makhfieh', 4, 'dana.odeh@showroom.com', '1995-08-22', '2024-02-01', '0598202020', 150, 22);
 INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Samir', 'Fadi', 'Khoury', 'Ramallah', 'Al_Tireh', 8, 'samir.khoury@showroom.com', '1989-11-05', '2022-06-10', '0598303030', 170, 30);
 INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Rania', 'Zaid', 'Bitar', 'Jenin', 'Nazareth_St', 19, 'rania.bitar@showroom.com', '1997-01-30', '2025-01-20', '0598404040', 140, 20);
 INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Mahmoud', 'Sami', 'Jaber', 'Hebron', 'Ein_Sara', 3, 'mahmoud.jaber@showroom.com', '1991-07-18', '2023-09-01', '0598505050', 165, 24);
+UPDATE EMPLOYEE SET username = NULL, password = NULL;
+UPDATE EMPLOYEE SET username = 'purchasing', password = '1234' WHERE employee_id = 1;--جديد
+UPDATE EMPLOYEE SET username = 'sales',      password = '1234' WHERE employee_id = 2;--جديد
+UPDATE EMPLOYEE SET username = 'manager',    password = '1234' WHERE employee_id = 3;--جديد
+
 
 -- DELIVERY_STAFF (5 rows)
 INSERT INTO DELIVERY_STAFF VALUES ('Driver', 1, 'VAN-101');
@@ -417,4 +426,4 @@ INSERT INTO MANAGER VALUES (DEFAULT, 103, 3);
 INSERT INTO MANAGER VALUES (DEFAULT, 104, 4);
 INSERT INTO MANAGER VALUES (DEFAULT, 105, 5);
 
-select * from installment_payment order by installment_id;
+select * from employee order by employee_id;
