@@ -234,13 +234,13 @@ public class SupplymentPanel extends javax.swing.JPanel {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap(20, Short.MAX_VALUE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(supplyment_add_button)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(supplyment_show_all_button)
                         .addComponent(supplyment_search_button)
                         .addComponent(supplyment_update_button)
-                        .addComponent(supplyment_delete_button)))
+                        .addComponent(supplyment_delete_button))
+                    .addComponent(supplyment_add_button))
                 .addGap(15, 15, 15))
         );
 
