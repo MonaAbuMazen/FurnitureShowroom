@@ -50,7 +50,9 @@ public class SupplierClass {
     }
     
     public void setSupplierId(int supplier_id){
-
+        
+    if(supplier_id <= 0)
+                throw new IllegalArgumentException("Supplier ID must not be negative or zero");    
     this.supplier_id = supplier_id;
 
     }

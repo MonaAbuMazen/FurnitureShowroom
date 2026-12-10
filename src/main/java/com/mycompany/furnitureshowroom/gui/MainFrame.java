@@ -41,8 +41,8 @@ public class MainFrame extends javax.swing.JFrame {
         setTitle("Furniture Showroom");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         container.add(new SupplierPanel(), "supplier");     /*from mona: each time a panel is created we have to add a reference points to it to the container panel
-                                                              and give it a name which must be the same name of the card in card show statement */
-        container.add(new SupplymentPanel(), "supplyment");
+                                                              //and give it a name which must be the same name of the card in card show statement */
+        //container.add(new SupplymentPanel(), "supplyment");
         container.add(new InventoryPanel(), "inventory");
         setContentPane(container);                          //from mona: this statement comes from after adding the panels to panel container
         

@@ -11,23 +11,63 @@ package com.mycompany.furnitureshowroom.gui;
 
 import com.mycompany.furnitureshowroom.classes.SupplymentClass;
 import com.mycompany.furnitureshowroom.db_access.SupplymentDB;
-import com.mycompany.furnitureshowroom.jdbc.JDBConnection;
 import java.awt.Font;
 import java.awt.Image;
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.Date;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.List;
+import java.util.Objects;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
 
 public class SupplymentPanel extends javax.swing.JPanel {
 
     /**
      * Creates new form SupplymentPanel
      */
+    
+    private int oldsupplierid, oldfurnitureid, oldsuppliedquantity;
+    private LocalDate oldrequestdate, oldsupplydate;
+    private String oldsuppliedcolor, oldsuppliedsize;
+    private BigDecimal oldfurniturepurchaseprice;
+    
     public SupplymentPanel() {
         initComponents();
+        //setSize(800, 500);
         supplyment_show_table.getTableHeader().setFont(new Font("Times New Roman", Font.BOLD, 14));
+        supplyment_show_table.setRowHeight(30);
+        DefaultTableModel table = (DefaultTableModel) supplyment_show_table.getModel();
+        table.setRowCount(0);
+        int[] widths = {120, 110, 110, 120, 120, 130, 110, 130, 150};
+        for(int i = 0; i < supplyment_show_table.getColumnCount(); i++)
+            supplyment_show_table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
+        DefaultTableCellRenderer r = new DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable t, Object v,
+                    boolean sel, boolean foc, int row, int col) {
+                super.getTableCellRendererComponent(t, v, sel, foc, row, col);
+                if (!sel)
+                    setBackground(row % 2 == 0 ? java.awt.Color.WHITE : new java.awt.Color(245, 240, 232));
+                return this;
+            }
+        };
+        r.setHorizontalAlignment(SwingConstants.CENTER);      
+        r.setHorizontalAlignment(SwingConstants.CENTER);
+        for(int i = 0; i < supplyment_show_table.getColumnCount(); i++)
+            supplyment_show_table.getColumnModel().getColumn(i).setCellRenderer(r);
+        supplyment_show_table.setShowHorizontalLines(false);
+        supplyment_show_table.setShowVerticalLines(true);
+        supplyment_show_table.setIntercellSpacing(new java.awt.Dimension(1, 0));
         ImageIcon homeicon = new ImageIcon(getClass().getResource("/images/Home.png"));
         Image imgHome = homeicon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
         supplyment_to_home_button.setIcon(new ImageIcon(imgHome));
-
+        
     }
 
     /**
@@ -46,9 +86,7 @@ public class SupplymentPanel extends javax.swing.JPanel {
         furniture_id_label = new javax.swing.JLabel();
         furniture_id_textfield = new javax.swing.JTextField();
         request_date_label = new javax.swing.JLabel();
-        request_date_textfield = new javax.swing.JTextField();
         supplyment_date_label = new javax.swing.JLabel();
-        supplyment_date_textfield = new javax.swing.JTextField();
         supplied_color_label = new javax.swing.JLabel();
         supplied_size_label = new javax.swing.JLabel();
         supplied_quantity_label = new javax.swing.JLabel();
@@ -57,14 +95,17 @@ public class SupplymentPanel extends javax.swing.JPanel {
         supplied_size_textfield = new javax.swing.JTextField();
         supplied_quantity_textfield = new javax.swing.JTextField();
         furniture_purchase_price_textfield = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        supplyment_show_table = new javax.swing.JTable();
+        supplyment_to_home_button = new javax.swing.JButton();
+        supply_date_chooser = new com.toedter.calendar.JDateChooser();
+        request_date_chooser = new com.toedter.calendar.JDateChooser();
+        jPanel2 = new javax.swing.JPanel();
         supplyment_add_button = new javax.swing.JButton();
         supplyment_show_all_button = new javax.swing.JButton();
         supplyment_search_button = new javax.swing.JButton();
         supplyment_update_button = new javax.swing.JButton();
         supplyment_delete_button = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        supplyment_show_table = new javax.swing.JTable();
-        supplyment_to_home_button = new javax.swing.JButton();
 
         setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Supplyment", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Castellar", 1, 18))); // NOI18N
 
@@ -75,28 +116,19 @@ public class SupplymentPanel extends javax.swing.JPanel {
         supplier_id_label.setText("Supplier ID");
 
         supplyment_id_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
-        supplyment_id_textfield.addActionListener(this::supplyment_id_textfieldActionPerformed);
 
         supplier_id_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
-        supplier_id_textfield.addActionListener(this::supplier_id_textfieldActionPerformed);
 
         furniture_id_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         furniture_id_label.setText("Furniture ID");
 
         furniture_id_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
-        furniture_id_textfield.addActionListener(this::furniture_id_textfieldActionPerformed);
 
         request_date_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         request_date_label.setText("Request Date");
 
-        request_date_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
-        request_date_textfield.addActionListener(this::request_date_textfieldActionPerformed);
-
         supplyment_date_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        supplyment_date_label.setText("Supplyment Date");
-
-        supplyment_date_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
-        supplyment_date_textfield.addActionListener(this::supplyment_date_textfieldActionPerformed);
+        supplyment_date_label.setText("Supply Date");
 
         supplied_color_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         supplied_color_label.setText("Supplied Color");
@@ -111,34 +143,16 @@ public class SupplymentPanel extends javax.swing.JPanel {
         furniture_purchase_price_label.setText("Furniture Purchase Price");
 
         supplied_color_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
-        supplied_color_textfield.addActionListener(this::supplied_color_textfieldActionPerformed);
 
         supplied_size_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
-        supplied_size_textfield.addActionListener(this::supplied_size_textfieldActionPerformed);
 
         supplied_quantity_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
-        supplied_quantity_textfield.addActionListener(this::supplied_quantity_textfieldActionPerformed);
 
         furniture_purchase_price_textfield.setFont(new java.awt.Font("Calibri", 1, 18)); // NOI18N
-        furniture_purchase_price_textfield.addActionListener(this::furniture_purchase_price_textfieldActionPerformed);
 
-        supplyment_add_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        supplyment_add_button.setText("add");
-        supplyment_add_button.addActionListener(this::supplyment_add_buttonActionPerformed);
-
-        supplyment_show_all_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        supplyment_show_all_button.setText("show all");
-
-        supplyment_search_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        supplyment_search_button.setText("search");
-        supplyment_search_button.addActionListener(this::supplyment_search_buttonActionPerformed);
-
-        supplyment_update_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        supplyment_update_button.setText("update");
-        supplyment_update_button.addActionListener(this::supplyment_update_buttonActionPerformed);
-
-        supplyment_delete_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        supplyment_delete_button.setText("delete");
+        jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
+        jScrollPane1.setAutoscrolls(true);
+        jScrollPane1.setFocusCycleRoot(true);
 
         supplyment_show_table.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         supplyment_show_table.setModel(new javax.swing.table.DefaultTableModel(
@@ -150,11 +164,11 @@ public class SupplymentPanel extends javax.swing.JPanel {
                 {null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "Supplyment ID", "Furniture ID", "Supplier ID", "Request Date", "Supplyment Date", "Supplied Color", "Supplied Size", "Supplied Quantity", "Furniture Purchase Price"
+                "Supplyment ID", "Supplier ID", "Furniture ID", "Request Date", "Supply Date", "Supplied Color", "Supplied Size", "Supplied Quantity", "Furniture Purchase Price"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class
+                java.lang.Integer.class, java.lang.Integer.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.Object.class
             };
             boolean[] canEdit = new boolean [] {
                 false, false, false, false, false, false, false, false, false
@@ -168,179 +182,667 @@ public class SupplymentPanel extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
-        supplyment_show_table.addAncestorListener(new javax.swing.event.AncestorListener() {
-            public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
-                supplyment_show_tableAncestorAdded(evt);
-            }
-            public void ancestorMoved(javax.swing.event.AncestorEvent evt) {
-            }
-            public void ancestorRemoved(javax.swing.event.AncestorEvent evt) {
+        supplyment_show_table.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+        supplyment_show_table.setFillsViewportHeight(true);
+        supplyment_show_table.setPreferredSize(null);
+        supplyment_show_table.setShowVerticalLines(true);
+        supplyment_show_table.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                supplyment_show_tableMouseClicked(evt);
             }
         });
         jScrollPane1.setViewportView(supplyment_show_table);
+
+        supplyment_add_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        supplyment_add_button.setText("add");
+        supplyment_add_button.addActionListener(this::supplyment_add_buttonActionPerformed);
+
+        supplyment_show_all_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        supplyment_show_all_button.setText("show all");
+        supplyment_show_all_button.addActionListener(this::supplyment_show_all_buttonActionPerformed);
+
+        supplyment_search_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        supplyment_search_button.setText("search");
+        supplyment_search_button.addActionListener(this::supplyment_search_buttonActionPerformed);
+
+        supplyment_update_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        supplyment_update_button.setText("update");
+        supplyment_update_button.addActionListener(this::supplyment_update_buttonActionPerformed);
+
+        supplyment_delete_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        supplyment_delete_button.setText("delete");
+        supplyment_delete_button.addActionListener(this::supplyment_delete_buttonActionPerformed);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(supplyment_add_button)
+                .addGap(18, 18, 18)
+                .addComponent(supplyment_show_all_button)
+                .addGap(18, 18, 18)
+                .addComponent(supplyment_search_button)
+                .addGap(18, 18, 18)
+                .addComponent(supplyment_update_button)
+                .addGap(18, 18, 18)
+                .addComponent(supplyment_delete_button)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addContainerGap(20, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(supplyment_add_button)
+                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(supplyment_show_all_button)
+                        .addComponent(supplyment_search_button)
+                        .addComponent(supplyment_update_button)
+                        .addComponent(supplyment_delete_button)))
+                .addGap(15, 15, 15))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(19, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(supplyment_id_label)
+                    .addComponent(supplier_id_label)
+                    .addComponent(furniture_id_label)
+                    .addComponent(supplied_size_label)
+                    .addComponent(supplied_quantity_label)
+                    .addComponent(supplied_color_label)
+                    .addComponent(furniture_purchase_price_label, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(supplyment_to_home_button)
+                    .addComponent(request_date_label)
+                    .addComponent(supplyment_date_label, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(434, 434, 434)
-                        .addComponent(supplyment_add_button)
-                        .addGap(18, 18, 18)
-                        .addComponent(supplyment_show_all_button)
-                        .addGap(18, 18, 18)
-                        .addComponent(supplyment_search_button)
-                        .addGap(18, 18, 18)
-                        .addComponent(supplyment_update_button)
-                        .addGap(18, 18, 18)
-                        .addComponent(supplyment_delete_button))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(19, 19, 19)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(supplyment_id_label)
-                            .addComponent(supplier_id_label)
-                            .addComponent(furniture_id_label)
-                            .addComponent(request_date_label)
-                            .addComponent(supplied_size_label)
-                            .addComponent(supplied_quantity_label)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(supplied_color_label, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(supplyment_date_label, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addComponent(furniture_purchase_price_label, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(supplyment_to_home_button))
-                        .addGap(10, 10, 10)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(supplyment_id_textfield, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
-                            .addComponent(supplier_id_textfield)
-                            .addComponent(furniture_id_textfield)
-                            .addComponent(request_date_textfield)
-                            .addComponent(supplyment_date_textfield)
-                            .addComponent(supplied_color_textfield)
-                            .addComponent(supplied_size_textfield)
-                            .addComponent(supplied_quantity_textfield)
-                            .addComponent(furniture_purchase_price_textfield))
-                        .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1212, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(75, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(supplyment_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(supplier_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(furniture_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(supply_date_chooser, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(supplied_color_textfield)
+                                .addComponent(supplied_size_textfield)
+                                .addComponent(supplied_quantity_textfield)
+                                .addComponent(furniture_purchase_price_textfield))
+                            .addComponent(request_date_chooser, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 504, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(1058, 1058, 1058))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(29, 29, 29)
                 .addComponent(supplyment_to_home_button)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(supplyment_add_button)
-                    .addComponent(supplyment_show_all_button)
-                    .addComponent(supplyment_search_button)
-                    .addComponent(supplyment_update_button)
-                    .addComponent(supplyment_delete_button))
-                .addGap(18, 18, 18)
+                .addGap(52, 52, 52)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(supplyment_id_label)
-                            .addComponent(supplyment_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(supplyment_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(supplyment_id_label))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(supplier_id_label)
                             .addComponent(supplier_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(furniture_id_label)
-                            .addComponent(furniture_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(furniture_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(furniture_id_label))
                         .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(request_date_label)
-                            .addComponent(request_date_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(request_date_label, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(request_date_chooser, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(supplyment_date_label)
-                            .addComponent(supplyment_date_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(supply_date_chooser, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(supplied_color_label)
                             .addComponent(supplied_color_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(supplied_size_label)
-                            .addComponent(supplied_size_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(supplied_quantity_label)
-                            .addComponent(supplied_quantity_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(furniture_purchase_price_label)
-                            .addComponent(furniture_purchase_price_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 405, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(supplied_size_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(supplied_quantity_label)
+                    .addComponent(supplied_quantity_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(furniture_purchase_price_label)
+                    .addComponent(furniture_purchase_price_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(42, 42, 42)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(45, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void supplyment_id_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplyment_id_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_supplyment_id_textfieldActionPerformed
-
-    private void supplyment_date_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplyment_date_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_supplyment_date_textfieldActionPerformed
-
-    private void request_date_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_request_date_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_request_date_textfieldActionPerformed
-
-    private void furniture_id_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_furniture_id_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_furniture_id_textfieldActionPerformed
-
-    private void supplier_id_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_id_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_supplier_id_textfieldActionPerformed
-
-    private void supplied_color_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplied_color_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_supplied_color_textfieldActionPerformed
-
-    private void supplied_quantity_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplied_quantity_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_supplied_quantity_textfieldActionPerformed
-
-    private void supplied_size_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplied_size_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_supplied_size_textfieldActionPerformed
-
-    private void furniture_purchase_price_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_furniture_purchase_price_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_furniture_purchase_price_textfieldActionPerformed
-
-    private void supplyment_add_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplyment_add_buttonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_supplyment_add_buttonActionPerformed
-
     private void supplyment_search_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplyment_search_buttonActionPerformed
         // TODO add your handling code here:
+        
+        int supplyment_id, supplier_id, furniture_id, supplied_quantity;
+        LocalDate request_date, supply_date;
+        String supplied_color, supplied_size;
+        BigDecimal furniture_purchase_price;
+
+        Date selected_request_date = request_date_chooser.getDate(); 
+        request_date = null;
+        if (selected_request_date != null)
+            request_date = selected_request_date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+
+        Date selected_supply_date = supply_date_chooser.getDate(); 
+        supply_date = null;
+        if (selected_supply_date != null)
+            supply_date = selected_supply_date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+
+        supplied_color = supplied_color_textfield.getText().trim();
+        supplied_size = supplied_size_textfield.getText().trim();
+
+        try{
+
+            supplyment_id = (supplyment_id_textfield.getText().trim().isEmpty()) ? 0 : Integer.parseInt(supplyment_id_textfield.getText().trim());
+            supplier_id = (supplier_id_textfield.getText().trim().isEmpty()) ? 0 : Integer.parseInt(supplier_id_textfield.getText().trim());
+            furniture_id = (furniture_id_textfield.getText().trim().isEmpty()) ? 0 : Integer.parseInt(furniture_id_textfield.getText().trim());
+            supplied_quantity = (supplied_quantity_textfield.getText().trim().isEmpty()) ? 0 : Integer.parseInt(supplied_quantity_textfield.getText().trim());
+            furniture_purchase_price = (furniture_purchase_price_textfield.getText().trim().isEmpty()) ? null : new BigDecimal(furniture_purchase_price_textfield.getText().trim());
+
+            
+            if(supplyment_id == 0 && supplier_id == 0 && furniture_id == 0 && request_date == null && supply_date == null 
+                    && supplied_color.isEmpty() && supplied_size.isEmpty() && supplied_quantity == 0 && furniture_purchase_price == null){
+
+                JOptionPane.showMessageDialog(this, "Enter at least one field to search", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+
+            }
+
+            if(supplier_id < 0)
+                throw new IllegalArgumentException("Supplier ID must not be negative or zero");
+            
+            if(furniture_id < 0)
+                throw new IllegalArgumentException("Furniture ID must not be negative or zero");
+            
+            if(request_date != null)
+                if(request_date.isAfter(LocalDate.now()))
+                    throw new IllegalArgumentException("Request Date cannot be in the future");
+
+            if (supply_date != null && request_date != null && supply_date.isBefore(request_date))
+                throw new IllegalArgumentException("Supply Date cannot be before request date");   
+
+            if(!supplied_color.isEmpty() && !supplied_color.matches("[\\p{L} ]+"))
+                throw new IllegalArgumentException("Supplied Color must not contain digits or symbols");
+
+            if(!supplied_size.isEmpty() && !supplied_size.matches("[\\p{L}\\d x.×-]+"))
+                throw new IllegalArgumentException("Supplier Size cannot contain symbols");
+            
+            if(supplied_quantity < 0)
+                throw new IllegalArgumentException("Supplied Quantity ID must not be negative or zero");
+            
+            if(furniture_purchase_price!= null && furniture_purchase_price.signum() < 0)
+                throw new IllegalArgumentException("Furniture Purchase Price must be greater than zero");
+
+            SupplymentClass s = new SupplymentClass(supplyment_id, supplier_id, furniture_id, request_date, supply_date
+                    , supplied_color, supplied_size, supplied_quantity, furniture_purchase_price);
+            
+            SupplymentDB sdb = new SupplymentDB();
+            List<SupplymentClass> list = sdb.searchSupplyments(s);
+
+            if(list.isEmpty())
+                JOptionPane.showMessageDialog(this, "Searched records are not found");
+
+            else{
+
+                fillTable(list);
+
+            }
+            
+            clearFields();
+        
+        }
+        
+        catch(NumberFormatException ex){
+            
+            if(ex.getMessage().contains("ID"))
+                JOptionPane.showMessageDialog(this, "ID must contain digits only", "Failure", JOptionPane.ERROR_MESSAGE);
+
+            if(ex.getMessage().contains("Quantity"))
+                                JOptionPane.showMessageDialog(this, "Quantity must contain digits only", "Failure", JOptionPane.ERROR_MESSAGE);
+            
+            else 
+                JOptionPane.showMessageDialog(this, "Price must be a number", "Failure", JOptionPane.ERROR_MESSAGE);
+            
+            DefaultTableModel table = (DefaultTableModel) supplyment_show_table.getModel();
+            table.setRowCount(0);
+            return;
+            
+        }
+        
+        catch(IllegalArgumentException ex){
+            
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Failure", JOptionPane.ERROR_MESSAGE);
+            DefaultTableModel table = (DefaultTableModel) supplyment_show_table.getModel();
+            table.setRowCount(0);
+            return;
+            
+        }
+        
+        catch(SQLException ex){
+        
+            JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);            
+            DefaultTableModel table = (DefaultTableModel) supplyment_show_table.getModel();
+            table.setRowCount(0);
+            return;
+        
+        }
+        
+        catch(Exception ex){
+            
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            DefaultTableModel table = (DefaultTableModel) supplyment_show_table.getModel();
+            table.setRowCount(0);
+            return;
+            
+        }
+        
     }//GEN-LAST:event_supplyment_search_buttonActionPerformed
 
     private void supplyment_update_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplyment_update_buttonActionPerformed
         // TODO add your handling code here:
+        
+        if(supplyment_id_textfield.getText().trim().isEmpty() || Integer.parseInt(supplyment_id_textfield.getText().trim()) == 0){
+           
+            JOptionPane.showMessageDialog(this, "Select a record to update");
+            return;
+        }
+        
+        int supplier_id, furniture_id, supplied_quantity;
+        LocalDate request_date, supply_date;
+        String supplied_color, supplied_size;
+        BigDecimal furniture_purchase_price;  
+        
+        try{ 
+
+            supplier_id = (supplier_id_textfield.getText().trim().isEmpty()) ? 0 : Integer.parseInt(supplier_id_textfield.getText().trim());
+            furniture_id = (furniture_id_textfield.getText().trim().isEmpty()) ? 0 : Integer.parseInt(furniture_id_textfield.getText().trim());
+            supplied_quantity = (supplied_quantity_textfield.getText().trim().isEmpty()) ? 0 : Integer.parseInt(supplied_quantity_textfield.getText().trim());
+            furniture_purchase_price = (furniture_purchase_price_textfield.getText().trim().isEmpty()) ? null : new BigDecimal(furniture_purchase_price_textfield.getText().trim());
+
+            Date selected_request_date = request_date_chooser.getDate(); 
+            request_date = null;
+            if (selected_request_date != null)
+                request_date = selected_request_date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+
+            Date selected_supply_date = supply_date_chooser.getDate(); 
+            supply_date = null;
+            if (selected_supply_date != null)
+                supply_date = selected_supply_date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+
+            supplied_color = supplied_color_textfield.getText().trim();
+            supplied_size = supplied_size_textfield.getText().trim();
+            
+            SupplymentClass s = new SupplymentClass();
+            
+            s.setSupplymentId(Integer.parseInt(supplyment_id_textfield.getText().trim()));
+            s.setSupplierId(supplier_id);
+            s.setFurnitureId(furniture_id);
+            s.setRequestDate(request_date);
+            s.setSupplyDate(supply_date);
+            s.setSuppliedColor(supplied_color);
+            s.setSuppliedSize(supplied_size);
+            s.setSuppliedQuantity(supplied_quantity);
+            s.setFurniturePurchasePrice(furniture_purchase_price);
+ 
+            if(supplier_id == oldsupplierid && furniture_id == oldfurnitureid && Objects.equals(request_date, oldrequestdate) 
+                    && Objects.equals(supply_date, oldsupplydate) && java.util.Objects.equals(supplied_color, oldsuppliedcolor) 
+                    && supplied_size.equals(oldsuppliedsize) && supplied_quantity == oldsuppliedquantity 
+                    && furniture_purchase_price.compareTo(oldfurniturepurchaseprice) == 0){
+                
+                JOptionPane.showMessageDialog(this, "No changes to update");
+                return;
+            
+            }
+            
+            SupplymentDB sdb = new SupplymentDB();
+            int isfound = sdb.updateSupplyment(s);
+            if(isfound == 0){
+                
+                JOptionPane.showMessageDialog(this, "Supplyment Not Found", "Failure", JOptionPane.ERROR_MESSAGE);
+                return;
+                
+            }
+            JOptionPane.showMessageDialog(this, "Record is updated successfully", "Success", JOptionPane.INFORMATION_MESSAGE);
+            
+            List<SupplymentClass> list = sdb.getAllSupplyments();
+            
+            fillTable(list);
+            
+            clearFields();
+            
+        }
+        
+        catch(NumberFormatException ex){
+            
+            if(ex.getMessage().contains("ID"))
+                JOptionPane.showMessageDialog(this, "ID must contain digits only", "Failure", JOptionPane.ERROR_MESSAGE);
+
+            if(ex.getMessage().contains("Quantity"))
+                                JOptionPane.showMessageDialog(this, "Quantity must contain digits only", "Failure", JOptionPane.ERROR_MESSAGE);
+            
+            else 
+                JOptionPane.showMessageDialog(this, "Price must be a number", "Failure", JOptionPane.ERROR_MESSAGE);
+            
+            DefaultTableModel table = (DefaultTableModel) supplyment_show_table.getModel();
+            table.setRowCount(0);
+            return;
+            
+        }
+        
+        catch(IllegalArgumentException ex){
+            
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Failure", JOptionPane.ERROR_MESSAGE);
+            return;
+            
+        }
+        
+        catch(SQLException ex){
+        
+            if ("23503".equals(ex.getSQLState()))
+                JOptionPane.showMessageDialog(this,
+                    "Supplier ID or Furniture ID does not exist",
+                    "Failure", JOptionPane.ERROR_MESSAGE);
+            else
+                JOptionPane.showMessageDialog(this,
+                    "DataBase Error: " + ex.getMessage(),
+                    "DataBase Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        
+        }
+        
+        catch(Exception ex){
+            
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+            
+        }
+        
+        
     }//GEN-LAST:event_supplyment_update_buttonActionPerformed
 
-    private void supplyment_show_tableAncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_supplyment_show_tableAncestorAdded
+    private void supplyment_delete_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplyment_delete_buttonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_supplyment_show_tableAncestorAdded
+        
+        int supplymentid = Integer.parseInt(supplyment_id_textfield.getText());
+
+        if(supplymentid == 0){
+            
+            JOptionPane.showMessageDialog(this, "Select a record to delete");
+            return;
+            
+        }
+        
+        int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete the selected supplyment?", "Confirm Delete", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        
+        if(choice != JOptionPane.YES_OPTION)
+            return;
+                
+        try{
+            
+            SupplymentDB sdb = new SupplymentDB();
+            int isfound = sdb.deleteSupplyment(supplymentid);  
+            clearFields();
+            if(isfound == 0){
+                
+                JOptionPane.showMessageDialog(this, "Supplyment Not Found", "Failure", JOptionPane.ERROR_MESSAGE);
+                return;
+                
+            }
+            clearFields();
+            JOptionPane.showMessageDialog(this, "Selected record deleted successfully", "Success", JOptionPane.PLAIN_MESSAGE);
+            List<SupplymentClass> list = sdb.getAllSupplyments();
+            
+            fillTable(list);
+            
+        }
+        
+        catch (SQLException ex) {
+            
+            JOptionPane.showMessageDialog(this,"DataBase Error: " + ex.getMessage(),"Error", JOptionPane.ERROR_MESSAGE);
+            ex.printStackTrace();
+            return;
+            
+        }
+        
+        catch(Exception ex){
+            
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+            
+        }
+        
+        
+    }//GEN-LAST:event_supplyment_delete_buttonActionPerformed
+
+    private void supplyment_show_all_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplyment_show_all_buttonActionPerformed
+        // TODO add your handling code here:
+        
+        try{
+           
+          List<SupplymentClass> list = new SupplymentDB().getAllSupplyments();
+          
+          fillTable(list);
+        
+        }
+        
+        catch(SQLException ex){
+        
+            JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);
+            ex.printStackTrace();
+            DefaultTableModel table = (DefaultTableModel) supplyment_show_table.getModel();
+            table.setRowCount(0);            
+            return;
+        
+        }
+        
+        catch(Exception ex){
+        
+            JOptionPane.showMessageDialog(this, "Connection to DataBase Failed", "Connection Failure", JOptionPane.ERROR_MESSAGE);
+            ex.printStackTrace();
+            DefaultTableModel table = (DefaultTableModel) supplyment_show_table.getModel();
+            table.setRowCount(0);
+            return;
+        
+        }
+        
+        
+    }//GEN-LAST:event_supplyment_show_all_buttonActionPerformed
+
+    private void supplyment_show_tableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_supplyment_show_tableMouseClicked
+        // TODO add your handling code here:
+        
+        int row = supplyment_show_table.getSelectedRow();
+
+        if(row < 0){
+
+            return;
+
+        }
+
+        LocalDate request_date, supply_date;
+        
+        supplyment_id_textfield.setText(supplyment_show_table.getValueAt(row, 0).toString());
+        supplyment_id_textfield.setEditable(false);
+        
+        supplier_id_textfield.setText(supplyment_show_table.getValueAt(row, 1).toString());
+        furniture_id_textfield.setText(supplyment_show_table.getValueAt(row, 2).toString());
+        supplied_color_textfield.setText(supplyment_show_table.getValueAt(row, 5).toString());
+        supplied_size_textfield.setText(supplyment_show_table.getValueAt(row, 6).toString());
+        supplied_quantity_textfield.setText(supplyment_show_table.getValueAt(row, 7).toString());
+        furniture_purchase_price_textfield.setText(supplyment_show_table.getValueAt(row, 8).toString());
+        
+        Object rd = supplyment_show_table.getValueAt(row, 3);
+        request_date_chooser.setDate(rd == null ? null : java.sql.Date.valueOf(rd.toString()));
+
+        Object sd = supplyment_show_table.getValueAt(row, 4);
+        supply_date_chooser.setDate(sd == null ? null : java.sql.Date.valueOf(sd.toString()));
+        
+        request_date = (rd == null ? null : LocalDate.parse(rd.toString()));
+        supply_date = (sd == null ? null : LocalDate.parse(sd.toString()));        
+        
+        setOldFields(Integer.parseInt(supplier_id_textfield.getText()), Integer.parseInt(furniture_id_textfield.getText())
+            , request_date, supply_date, supplied_color_textfield.getText(), supplied_size_textfield.getText()
+            , Integer.parseInt(supplied_quantity_textfield.getText())
+            , new BigDecimal(furniture_purchase_price_textfield.getText()));
+        
+    }//GEN-LAST:event_supplyment_show_tableMouseClicked
+
+    private void supplyment_add_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplyment_add_buttonActionPerformed
+        // TODO add your handling code here:
+
+        int supplier_id, furniture_id, supplied_quantity;
+        LocalDate request_date, supply_date;
+        String supplied_color, supplied_size;
+        BigDecimal furniture_purchase_price;
+
+        try{
+
+            supplier_id = Integer.parseInt(supplier_id_textfield.getText().trim());
+            furniture_id = Integer.parseInt(furniture_id_textfield.getText().trim());
+            supplied_quantity = Integer.parseInt(supplied_quantity_textfield.getText().trim());
+            furniture_purchase_price = new BigDecimal(furniture_purchase_price_textfield.getText().trim());
 
 
+            Date selected_request_date = request_date_chooser.getDate();
+            request_date = null;
+            if (selected_request_date != null)
+            request_date = selected_request_date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+
+            Date selected_supply_date = supply_date_chooser.getDate();
+            supply_date = null;
+            if (selected_supply_date != null)
+            supply_date = selected_supply_date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+
+            supplied_color = supplied_color_textfield.getText().trim();
+            supplied_size = supplied_size_textfield.getText().trim();
+            
+            /*if(supplier_id == 0 && furniture_id == 0 && request_date == null && supply_date == null
+                    && supplied_color.isEmpty() && supplied_size.isEmpty() && supplied_quantity == 0 
+                    && furniture_purchase_price == null){
+
+                JOptionPane.showMessageDialog(this, "");
+                
+            }*/
+            
+            SupplymentClass s = new SupplymentClass(supplier_id, furniture_id, request_date, supply_date
+                , supplied_color, supplied_size, supplied_quantity, furniture_purchase_price);
+
+            SupplymentDB sdb = new SupplymentDB();
+            sdb.insertSupplyment(s);
+            JOptionPane.showMessageDialog(this, "Adding Supplyment Succeeded and Supplyment ID is already serial generated", "Success", JOptionPane.INFORMATION_MESSAGE);
+            fillTable(sdb.getAllSupplyments());
+            clearFields();
+
+        }
+        
+        catch(NumberFormatException ex){
+            
+            JOptionPane.showMessageDialog(this,
+                "Supplier ID, Furniture ID, Quantity and Price are required and must be valid numbers",
+                "Failure", JOptionPane.ERROR_MESSAGE);
+            return;
+
+        }
+        
+        catch(IllegalArgumentException ex){
+            
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Failure", JOptionPane.ERROR_MESSAGE);
+            return;
+            
+        }
+
+        catch(SQLException ex){
+
+            if ("23503".equals(ex.getSQLState()))
+                JOptionPane.showMessageDialog(this,
+                    "Supplier ID or Furniture ID does not exist",
+                    "Failure", JOptionPane.ERROR_MESSAGE);
+            else
+                JOptionPane.showMessageDialog(this,
+                    "DataBase Error: " + ex.getMessage(),
+                    "DataBase Error", JOptionPane.ERROR_MESSAGE);
+            return;
+
+        }
+
+        catch(Exception ex){
+
+            JOptionPane.showMessageDialog(this, "Connection to DataBase Failed", "Connection Failure", JOptionPane.ERROR_MESSAGE);
+            clearFields();
+            return;
+
+        }
+
+    }//GEN-LAST:event_supplyment_add_buttonActionPerformed
+
+    public void clearFields(){
+        
+        supplyment_id_textfield.setText("");
+        supplyment_id_textfield.setEditable(true);
+        supplier_id_textfield.setText("");
+        furniture_id_textfield.setText("");
+        request_date_chooser.setDate(null);
+        supply_date_chooser.setDate(null);
+        supplied_color_textfield.setText("");
+        supplied_size_textfield.setText("");
+        supplied_quantity_textfield.setText("");
+        furniture_purchase_price_textfield.setText("");
+        
+    }
+    
+    public void setOldFields(int oldsupplierid, int oldfurnitureid, LocalDate oldrequestdate, LocalDate oldsupplydate
+            , String oldsuppliedcolor, String oldsuppliedsize, int oldsuppliedquantity, BigDecimal oldfurniturepurchaseprice){
+        
+        this.oldsupplierid = oldsupplierid;
+        this.oldfurnitureid = oldfurnitureid;
+        this.oldrequestdate = oldrequestdate;
+        this.oldsupplydate = oldsupplydate;
+        this.oldsuppliedcolor = oldsuppliedcolor;
+        this.oldsuppliedsize = oldsuppliedsize;        
+        this.oldsuppliedquantity = oldsuppliedquantity;
+        this.oldfurniturepurchaseprice = oldfurniturepurchaseprice;
+        
+    }
+    
+    private void fillTable(List<SupplymentClass> list) {
+        
+        DefaultTableModel m = (DefaultTableModel) supplyment_show_table.getModel();
+        m.setRowCount(0);
+        for (SupplymentClass s : list)
+            m.addRow(new Object[]{s.getSupplymentId(), s.getSupplierId(), s.getFurnitureId(), s.getRequestDate(), s.getSupplyDate()
+                    , s.getSuppliedColor(), s.getSuppliedSize(), s.getSuppliedQuantity(), s.getFurniturePurchasePrice()});
+    
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel furniture_id_label;
     private javax.swing.JTextField furniture_id_textfield;
     private javax.swing.JLabel furniture_purchase_price_label;
     private javax.swing.JTextField furniture_purchase_price_textfield;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
+    private com.toedter.calendar.JDateChooser request_date_chooser;
     private javax.swing.JLabel request_date_label;
-    private javax.swing.JTextField request_date_textfield;
     private javax.swing.JLabel supplied_color_label;
     private javax.swing.JTextField supplied_color_textfield;
     private javax.swing.JLabel supplied_quantity_label;
@@ -349,9 +851,9 @@ public class SupplymentPanel extends javax.swing.JPanel {
     private javax.swing.JTextField supplied_size_textfield;
     private javax.swing.JLabel supplier_id_label;
     private javax.swing.JTextField supplier_id_textfield;
+    private com.toedter.calendar.JDateChooser supply_date_chooser;
     private javax.swing.JButton supplyment_add_button;
     private javax.swing.JLabel supplyment_date_label;
-    private javax.swing.JTextField supplyment_date_textfield;
     private javax.swing.JButton supplyment_delete_button;
     private javax.swing.JLabel supplyment_id_label;
     private javax.swing.JTextField supplyment_id_textfield;
