@@ -150,8 +150,6 @@ employee_hire_date DATE NOT NULL,
 employee_phone phone_type,
 employee_worked_hours INT NOT NULL,
 employee_hourly_rate INT NOT NULL
-username VARCHAR(30) UNIQUE,
-password VARCHAR(50)
 
 );
 
