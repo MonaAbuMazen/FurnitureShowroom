@@ -35,7 +35,9 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import javax.swing.JPanel;
+import javax.swing.JTable;
 import static javax.swing.JTable.AUTO_RESIZE_OFF;
+import javax.swing.UIManager;
 
 public class SupplierPanel extends javax.swing.JPanel {
 
@@ -57,15 +59,12 @@ public class SupplierPanel extends javax.swing.JPanel {
         DefaultTableModel table = (DefaultTableModel) supplier_show_table.getModel();
         table.setRowCount(0);
         
-        int[] widths = {80, 160, 130, 230, 120, 170, 150};
+        int[] widths = {60, 150, 120, 220, 110, 150, 130};
         for(int i = 0; i < supplier_show_table.getColumnCount(); i++)
             supplier_show_table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
         
         UITheme.styleTable(supplier_show_table);
-        supplier_show_table.setAutoResizeMode(AUTO_RESIZE_OFF);
          
-        SwingUtilities.invokeLater(() ->
-            jScrollPane1.getHorizontalScrollBar().setValue(0));
     }
     
     private void applyTheme(){
@@ -91,10 +90,11 @@ public class SupplierPanel extends javax.swing.JPanel {
             UITheme.styleButton(button);
                 
         supplier_buttons_panel.setBackground(UITheme.BACKGROUND);
-        supplier_buttons_panel.setOpaque(true);
+        supplier_buttons_panel.setOpaque(false);
+        supplier_buttons_panel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
         jScrollPane1.setBackground(UITheme.FIELD_BACKGROUND);
         jScrollPane1.getViewport().setBackground(UITheme.FIELD_BACKGROUND);
-        jScrollPane1.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
+        jScrollPane1.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         jScrollPane1.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         jScrollPane1.setBorder(BorderFactory.createLineBorder(UITheme.LIGHT_BEIGE, 2, true));
         
@@ -135,10 +135,10 @@ public class SupplierPanel extends javax.swing.JPanel {
             g.gridy = row * 2 + 1;
             card.add(fields[i], g);
         }
-
+        
         // ===== الأزرار =====
         supplier_buttons_panel.removeAll();
-        supplier_buttons_panel.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        supplier_buttons_panel.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 0));
         supplier_buttons_panel.setOpaque(false);
         supplier_buttons_panel.add(supplier_add_button);
         supplier_buttons_panel.add(supplier_show_all_button);
@@ -149,13 +149,17 @@ public class SupplierPanel extends javax.swing.JPanel {
         g.gridx = 0;
         g.gridy = 4;
         g.gridwidth = 4;
-        g.anchor = GridBagConstraints.EAST;
+        g.anchor = GridBagConstraints.WEST;
         g.insets = new Insets(15, 8, 0, 8);
         card.add(supplier_buttons_panel, g);
 
         // ===== الجدول =====
         jScrollPane1.setPreferredSize(null);
-
+        jScrollPane1.setBorder(BorderFactory.createLineBorder(UITheme.LIGHT_BEIGE, 2, true));
+        String[] heads = {"ID", "Name", "Phone", "Email", "City", "Street", "Tax No."};
+        for (int i = 0; i < heads.length; i++)
+            supplier_show_table.getColumnModel().getColumn(i).setHeaderValue(heads[i]);
+        supplier_show_table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
         add(card, BorderLayout.NORTH);
         add(jScrollPane1, BorderLayout.CENTER);
 

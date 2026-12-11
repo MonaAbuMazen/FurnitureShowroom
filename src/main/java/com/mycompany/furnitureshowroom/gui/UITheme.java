@@ -59,12 +59,14 @@ public class UITheme {
         field.setBackground(FIELD_BACKGROUND);
         field.setForeground(TEXT_COLOR);
         field.setFont(FIELD_FONT);
-        field.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(LIGHT_BEIGE), BorderFactory.createEmptyBorder(5, 8, 5, 8)));
-        
+        field.setMargin(new java.awt.Insets(8, 10, 8, 10));          // يكبّر الحقل    
+
     }
     
     public static void styleButton(JButton button){
         
+        button.setMargin(new java.awt.Insets(10, 22, 10, 22));
+        button.setFont(new Font("serif", Font.BOLD, 18));
         button.setBackground(DARK_BROWN);
         button.setForeground(Color.WHITE);
         button.setFont(BUTTON_FONT);
@@ -96,14 +98,17 @@ public class UITheme {
         table.setIntercellSpacing(new Dimension(1, 0));
 
         table.setFillsViewportHeight(true);
-        table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
 
         JTableHeader header = table.getTableHeader();
         header.setBackground(DARK_BROWN);
         header.setForeground(Color.WHITE);
         header.setFont(new Font("Georgia", Font.BOLD, 15));
         header.setReorderingAllowed(false);
-
+        header.setBorder(BorderFactory.createEmptyBorder());
+        header.setPreferredSize(new Dimension(0, 38));
+        header.setOpaque(true);
+        
         DefaultTableCellRenderer renderer =
             new DefaultTableCellRenderer() {
 
