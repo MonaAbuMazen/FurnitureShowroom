@@ -44,5 +44,10 @@ public class FurnitureShowroom {
             f.setLocationRelativeTo(null);
             f.setVisible(true);
         });
+        
+        javax.swing.SwingUtilities.invokeLater(() ->
+        new com.mycompany.furnitureshowroom.gui.MainFrame().setVisible(true)); // log in is available since it's not a comment in MainFrame
+
+        
     }
 }
