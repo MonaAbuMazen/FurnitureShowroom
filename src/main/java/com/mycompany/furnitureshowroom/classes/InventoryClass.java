@@ -10,4 +10,6 @@ package com.mycompany.furnitureshowroom.classes;
  */
 public class InventoryClass {
     
+    
+    
 }

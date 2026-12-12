@@ -274,12 +274,13 @@ ALTER TABLE DELIVERY ADD CHECK (delivery_status IN ('Pending', 'On_Way', 'Delive
 ALTER TABLE DELIVERY_STAFF ADD CHECK (delivery_staff_role IN ('Driver', 'Helper'));
 ALTER TABLE SALES_ASSISTANT ADD CHECK (sales_assistant_section IN ('Bedroom', 'Dining Room', 'Living Room'));
 ALTER TABLE ACCOUNTANT ADD CHECK (accountant_role IN ('Customer Accountant', 'Supplyment Accountant'));
-ALTER TABLE SUPPLIER ALTER COLUMN supplier_name SET NOT NULL;
-ALTER TABLE ORDERS DROP COLUMN order_receipt_number;
 ALTER TABLE INVENTORY ALTER COLUMN inventory_selling_price TYPE NUMERIC(10, 2);
 ALTER TABLE INSTALLMENT_PAYMENT ADD COLUMN payment_date DATE ;
 ALTER TABLE EMPLOYEE ADD COLUMN username VARCHAR(30) UNIQUE;--جديد
 ALTER TABLE EMPLOYEE ADD COLUMN password VARCHAR(50);--جديد
+ALTER TABLE INVENTORY ADD UNIQUE (furniture_id, warehouse_id, inventory_color, inventory_size);--NEW
+ALTER TABLE FURNITURE DROP COLUMN furniture_size;--جديد
+ALTER TABLE FURNITURE DROP COLUMN furniture_color;--جديد
 
 --insert statements
 
@@ -291,18 +292,20 @@ INSERT INTO SUPPLIER VALUES (DEFAULT, 'carpentry_workshop', '0598334455', 'carpe
 INSERT INTO SUPPLIER VALUES (DEFAULT, 'woodshop', '0598377755', 'woodshop.@gmail.com', 'Qalqilya', 'City_Center_street', '440002211');
 
 -- FURNITURE (5 rows)
-INSERT INTO FURNITURE VALUES (DEFAULT, 'brown', 'Single', 'Kids Bed', 'Bedroom');
-INSERT INTO FURNITURE VALUES (DEFAULT, 'black', 'Medium', 'Coffee Table', 'Living Room');
-INSERT INTO FURNITURE VALUES (DEFAULT, 'brown', '7-Seater', 'Sofa Set', 'Living Room');
-INSERT INTO FURNITURE VALUES (DEFAULT, 'white', '3-Door', 'Wardrobe', 'Bedroom');
-INSERT INTO FURNITURE VALUES (DEFAULT, 'white', '6-Seater', 'Dining Set', 'Dining Room');
+--TRUNCATE FURNITURE RESTART IDENTITY CASCADE;(نفذي هاد اول رح يحذف بيانات الفيرنيتشر والسلبلايمنت و الانفينتوري والاوردر ديتيلز)
+--عشان هيك عيدي تنفيذ الانسيرت للفيرنيتشر بعدها السبلايمنت بعدها الانفينتوري بعدها الاوردر ديتيلز
+INSERT INTO FURNITURE VALUES (DEFAULT, 'Kids Bed', 'Bedroom');
+INSERT INTO FURNITURE VALUES (DEFAULT, 'Coffee Table', 'Living Room');
+INSERT INTO FURNITURE VALUES (DEFAULT, 'Sofa Set', 'Living Room');
+INSERT INTO FURNITURE VALUES (DEFAULT, 'Wardrobe', 'Bedroom');
+INSERT INTO FURNITURE VALUES (DEFAULT, 'Dining Set', 'Dining Room');
 
 -- SUPPLYMENT (5 rows)
-INSERT INTO SUPPLYMENT VALUES (DEFAULT, 1, 1, '2026-02-08', '2026-02-15', 'white', 'Single', 50, 10000);
-INSERT INTO SUPPLYMENT VALUES (DEFAULT, 2, 5, '2026-02-18', '2026-02-20', 'brown', '6-Seater', 10, 7000);
-INSERT INTO SUPPLYMENT VALUES (DEFAULT, 2, 3, '2026-05-03', '2026-03-15', 'brown', '7-Seater', 22, 8500);
-INSERT INTO SUPPLYMENT VALUES (DEFAULT, 4, 1, '2026-07-17', '2026-08-15', 'white', 'Single', 35, 10000);
-INSERT INTO SUPPLYMENT VALUES (DEFAULT, 3, 5, '2026-08-08', '2026-09-20', 'black', '6-Seater', 10, 25000);
+INSERT INTO SUPPLYMENT VALUES (DEFAULT, 1, 1, '2026-02-08', '2026-02-15', 'brown', 'Single',   50, 10000.00);
+INSERT INTO SUPPLYMENT VALUES (DEFAULT, 2, 2, '2026-02-18', '2026-02-20', 'black', 'Medium',  10,  7000.00);
+INSERT INTO SUPPLYMENT VALUES (DEFAULT, 2, 3, '2026-03-03', '2026-03-15', 'brown', '7-Seater', 22,  8500.00);
+INSERT INTO SUPPLYMENT VALUES (DEFAULT, 4, 4, '2026-07-17', '2026-08-15', 'white', '3-Door',   35,  3000.00);
+INSERT INTO SUPPLYMENT VALUES (DEFAULT, 3, 5, '2026-08-08', '2026-09-20', 'white', '6-Seater', 10, 25000.00);
 
 -- WAREHOUSE (5 rows)
 INSERT INTO WAREHOUSE VALUES (DEFAULT, 'Nablus', 'Al_aqsa', 5, '0568888888');
@@ -347,20 +350,18 @@ INSERT INTO INSTALLMENT VALUES (DEFAULT, 3, 2000, 'Active', '2026-06-15', 2);
 INSERT INTO INSTALLMENT VALUES (DEFAULT, 8, 5000, 'Overdue', '2026-11-01', 4);
 
 -- INSTALLMENT_PAYMENT (5 rows)
+delete from installment_payment;--(delete first then insert below)--جديد
+
 INSERT INTO INSTALLMENT_PAYMENT VALUES (1, 1 ,'2026-09-01');
 INSERT INTO INSTALLMENT_PAYMENT VALUES (1, 2 ,'2026-09-02');
 INSERT INTO INSTALLMENT_PAYMENT VALUES (2, 1 ,'2026-09-03');
 INSERT INTO INSTALLMENT_PAYMENT VALUES (3, 1 ,'2026-09-04');
 INSERT INTO INSTALLMENT_PAYMENT VALUES (4, 1 ,'2026-09-05');
---INSERT INTO INSTALLMENT_PAYMENT VALUES (1, 1);
+--INSERT INTO INSTALLMENT_PAYMENT VALUES (1, 1);--old inserts
 --INSERT INTO INSTALLMENT_PAYMENT VALUES (1, 2);
 --INSERT INTO INSTALLMENT_PAYMENT VALUES (2, 1);
 --INSERT INTO INSTALLMENT_PAYMENT VALUES (3, 1);
 --INSERT INTO INSTALLMENT_PAYMENT VALUES (4, 1);
-delete from installment_payment where installment_id = 1;--جديد
-delete from installment_payment where installment_id = 2;--جديد
-delete from installment_payment where installment_id = 3;--جديد
-delete from installment_payment where installment_id = 4;--جديد
 
 
 -- DELIVERY_ORDER (5 rows)
@@ -371,15 +372,14 @@ INSERT INTO DELIVERY_ORDER VALUES (DEFAULT, 4);
 INSERT INTO DELIVERY_ORDER VALUES (DEFAULT, 5);
 
 -- EMPLOYEE (5 rows)
-INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Tariq', 'Ali', 'Nassar', 'Nablus', 'Rafidia', 10, 'tariq.nassar@showroom.com', '1992-04-12', '2023-01-15', '0598101010', 160, 25, );
+INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Tariq', 'Ali', 'Nassar', 'Nablus', 'Rafidia', 10, 'tariq.nassar@showroom.com', '1992-04-12', '2023-01-15', '0598101010', 160, 25);
 INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Dana', 'Hasan', 'Odeh', 'Nablus', 'Al_Makhfieh', 4, 'dana.odeh@showroom.com', '1995-08-22', '2024-02-01', '0598202020', 150, 22);
 INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Samir', 'Fadi', 'Khoury', 'Ramallah', 'Al_Tireh', 8, 'samir.khoury@showroom.com', '1989-11-05', '2022-06-10', '0598303030', 170, 30);
 INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Rania', 'Zaid', 'Bitar', 'Jenin', 'Nazareth_St', 19, 'rania.bitar@showroom.com', '1997-01-30', '2025-01-20', '0598404040', 140, 20);
 INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Mahmoud', 'Sami', 'Jaber', 'Hebron', 'Ein_Sara', 3, 'mahmoud.jaber@showroom.com', '1991-07-18', '2023-09-01', '0598505050', 165, 24);
-UPDATE EMPLOYEE SET username = NULL, password = NULL;
-UPDATE EMPLOYEE SET username = 'purchasing', password = '1234' WHERE employee_id = 1;--جديد
-UPDATE EMPLOYEE SET username = 'sales',      password = '1234' WHERE employee_id = 2;--جديد
-UPDATE EMPLOYEE SET username = 'manager',    password = '1234' WHERE employee_id = 3;--جديد
+UPDATE EMPLOYEE SET username = 'sales', password = '1234' WHERE employee_id = 1;--جديد
+UPDATE EMPLOYEE SET username = 'purchasing', password = '1234' WHERE employee_id = 2;--جديد
+UPDATE EMPLOYEE SET username = 'manager', password = '1234' WHERE employee_id = 3;--جديد
 
 
 -- DELIVERY_STAFF (5 rows)
@@ -423,5 +423,3 @@ INSERT INTO MANAGER VALUES (DEFAULT, 102, 2);
 INSERT INTO MANAGER VALUES (DEFAULT, 103, 3);
 INSERT INTO MANAGER VALUES (DEFAULT, 104, 4);
 INSERT INTO MANAGER VALUES (DEFAULT, 105, 5);
-
-select * from employee order by employee_id;

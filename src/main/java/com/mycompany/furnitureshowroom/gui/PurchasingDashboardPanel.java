@@ -147,10 +147,7 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         pagesContainer.setBackground(BACKGROUND);
         pagesContainer.add(new SupplierPanel(), "suppliers");
         pagesContainer.add(new SupplymentPanel(), "supplyments");
-        
-        JPanel inventoryPlaceholder = new JPanel();
-        inventoryPlaceholder.setBackground(BACKGROUND);
-        pagesContainer.add(inventoryPlaceholder, "inventory");
+        pagesContainer.add(new InventoryPanel(), "inventory");
         
         contentarea.add(pagesContainer, BorderLayout.CENTER);
         
