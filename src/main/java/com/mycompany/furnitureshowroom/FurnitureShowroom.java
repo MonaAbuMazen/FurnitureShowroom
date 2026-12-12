@@ -12,7 +12,7 @@ package com.mycompany.furnitureshowroom;
 import com.mycompany.furnitureshowroom.gui.PurchasingDashboardPanel;
 import com.mycompany.furnitureshowroom.db_access.SupplierDB;
 import com.mycompany.furnitureshowroom.classes.SupplierClass;
-import com.mycompany.furnitureshowroom.gui.OrdersDashboardFrame;
+import com.mycompany.furnitureshowroom.gui.OrdersDashboardPanel;
 import com.mycompany.furnitureshowroom.gui.UITheme;
 
 
