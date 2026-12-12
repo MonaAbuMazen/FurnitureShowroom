@@ -281,6 +281,9 @@ ALTER TABLE EMPLOYEE ADD COLUMN password VARCHAR(50);--جديد
 ALTER TABLE INVENTORY ADD UNIQUE (furniture_id, warehouse_id, inventory_color, inventory_size);--NEW
 ALTER TABLE FURNITURE DROP COLUMN furniture_size;--جديد
 ALTER TABLE FURNITURE DROP COLUMN furniture_color;--جديد
+ALTER TABLE INVENTORY DROP CONSTRAINT IF EXISTS uq_inventory;--new
+ALTER TABLE INVENTORY ADD CONSTRAINT uq_inventory UNIQUE (furniture_id, inventory_color, inventory_size);--new
+
 
 --insert statements
 

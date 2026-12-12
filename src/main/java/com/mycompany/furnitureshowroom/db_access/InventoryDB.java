@@ -10,4 +10,10 @@ package com.mycompany.furnitureshowroom.db_access;
  */
 public class InventoryDB {
     
+    /*public int sumOfSuppliedQuantity(int furniture_id, String color, String size){
+        
+        
+        
+    }*/
+    
 }
