@@ -4,17 +4,19 @@
  */
 package com.mycompany.furnitureshowroom.classes;
 
+import java.sql.SQLException;
+
 /**
  *
  * @author Home
  */
 public class Validator {
     
-    public static void checkLength(String value, int max, String name){
-        
+     public static void checkLength(String value, int max, String name){
+
         if(value.length() > max)
-            throw new IllegalArgumentException(name + " must be at most " + max + " characters");
-        
+            throw new IllegalArgumentException(name + " is too long (maximum " + max + " characters)");
+
     }
     
 }

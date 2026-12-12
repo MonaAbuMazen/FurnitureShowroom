@@ -91,7 +91,9 @@ public class SupplierPanel extends javax.swing.JPanel {
                 
         supplier_buttons_panel.setBackground(UITheme.BACKGROUND);
         supplier_buttons_panel.setOpaque(false);
+        UITheme.stylePanel(supplier_buttons_panel);
         supplier_buttons_panel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        
         jScrollPane1.setBackground(UITheme.FIELD_BACKGROUND);
         jScrollPane1.getViewport().setBackground(UITheme.FIELD_BACKGROUND);
         jScrollPane1.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
@@ -139,7 +141,6 @@ public class SupplierPanel extends javax.swing.JPanel {
         // ===== الأزرار =====
         supplier_buttons_panel.removeAll();
         supplier_buttons_panel.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 0));
-        supplier_buttons_panel.setOpaque(false);
         supplier_buttons_panel.add(supplier_add_button);
         supplier_buttons_panel.add(supplier_show_all_button);
         supplier_buttons_panel.add(supplier_search_button);

@@ -45,11 +45,11 @@ public class FurnitureClass {
         
         if(furniture_category == null || furniture_category.isEmpty())
             throw new IllegalArgumentException("Category is required");
-        
-        Validator.checkLength(furniture_category, 15, "Category");
-        
+                
         if(!furniture_category.matches("[\\p{L} .'-]+"))
             throw new IllegalArgumentException("Category must not contain digits or symbols");
+        
+        Validator.checkLength(furniture_category, 15, "Category");
         
         this.furniture_category = furniture_category;
         

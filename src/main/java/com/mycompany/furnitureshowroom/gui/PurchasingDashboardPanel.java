@@ -32,6 +32,7 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
     private JButton suppliersButton;
     private JButton supplymentsButton;
     private JButton inventoryButton;
+    private JButton furnitureButton;
     private JButton activeButton;
     
     
@@ -77,6 +78,7 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         suppliersButton = createMenuButton("Suppliers");
         supplymentsButton = createMenuButton("Supplyments");
         inventoryButton = createMenuButton("Inventory");
+        furnitureButton = createMenuButton("Furniture");
         
         sidebar.add(suppliersButton);
         sidebar.add(Box.createVerticalStrut(10));
@@ -84,11 +86,16 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         sidebar.add(supplymentsButton);
         sidebar.add(Box.createVerticalStrut(10));
         
-        sidebar.add(inventoryButton);        
+        sidebar.add(inventoryButton);
+        
+        
+        sidebar.add(furnitureButton);
+        sidebar.add(Box.createVerticalStrut(10));
         
         suppliersButton.addActionListener(e -> showCard("suppliers", "Suppliers"));
         supplymentsButton.addActionListener(e -> showCard("supplyments", "Supplyments"));
         inventoryButton.addActionListener(e -> showCard("inventory", "Inventory"));
+        furnitureButton.addActionListener(e -> showCard("furniture", "Furniture"));
         
         setActiveButton(suppliersButton);
         
@@ -148,6 +155,7 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         pagesContainer.add(new SupplierPanel(), "suppliers");
         pagesContainer.add(new SupplymentPanel(), "supplyments");
         pagesContainer.add(new InventoryPanel(), "inventory");
+        pagesContainer.add(new FurniturePanel(), "furniture");
         
         contentarea.add(pagesContainer, BorderLayout.CENTER);
         
@@ -168,6 +176,9 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         
         else if(cardname.equals("inventory"))
             setActiveButton(inventoryButton);
+        
+        else if(cardname.equals("furniture"))
+            setActiveButton(furnitureButton);
         
     }
     

@@ -93,10 +93,11 @@ public class SupplymentPanel extends javax.swing.JPanel {
                 
         supplyment_buttons_panel.setBackground(UITheme.BACKGROUND);
         supplyment_buttons_panel.setOpaque(false);
+        UITheme.stylePanel(supplyment_buttons_panel);
         supplyment_buttons_panel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        
         jScrollPane1.setBackground(UITheme.BACKGROUND);
         jScrollPane1.getViewport().setBackground(UITheme.FIELD_BACKGROUND);
-        
         jScrollPane1.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         jScrollPane1.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         jScrollPane1.setBorder(BorderFactory.createLineBorder(UITheme.LIGHT_BEIGE, 2, true));

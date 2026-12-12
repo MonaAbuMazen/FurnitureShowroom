@@ -4,18 +4,27 @@
  */
 package com.mycompany.furnitureshowroom.gui;
 
-import com.mycompany.furnitureshowroom.classes.FurnitureClass;
-import com.mycompany.furnitureshowroom.db_access.FurnitureDB;
-import java.awt.BorderLayout;
-import java.sql.SQLException;
-import java.util.List;
-import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
-
 /**
  *
  * @author Home
  */
+
+import com.mycompany.furnitureshowroom.classes.FurnitureClass;
+import com.mycompany.furnitureshowroom.db_access.FurnitureDB;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.table.DefaultTableModel;
+
+
 public class FurniturePanel extends javax.swing.JPanel {
 
     /**
@@ -25,14 +34,17 @@ public class FurniturePanel extends javax.swing.JPanel {
     private FurnitureDB fdb;
     
     public FurniturePanel() {
-        initComponents();
         
+        initComponents();
         buildCreativeLayout();   
         setBorder(null);
         setPreferredSize(null);
         applyTheme();
         
-        int[] widths = {60, 150, 120, 220, 110, 150, 130};
+        fdb = new FurnitureDB();
+        fillTable();
+        
+        int[] widths = {60, 200, 200};
         for(int i = 0; i < furniture_show_table.getColumnCount(); i++)
             furniture_show_table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
         
@@ -45,13 +57,69 @@ public class FurniturePanel extends javax.swing.JPanel {
         removeAll();
         setLayout(new BorderLayout(0, 15));
         
-        //JPanel card = new JPanel
+        JPanel card = new JPanel(new GridBagLayout());
+        UITheme.styleCard(card);
+        
+        GridBagConstraints g = new GridBagConstraints();
+        g.insets = new Insets(6, 8, 6, 8);
+        g.fill = GridBagConstraints.HORIZONTAL;
+        g.anchor = GridBagConstraints.WEST;
+        g.weightx = 1;
+        
+        g.gridx = 0; 
+        g.gridy = 0;
+        card.add(furniture_category_label, g);
+        g.gridx = 1;
+        card.add(furniture_section_label, g);
+        g.gridx = 0;
+        g.gridy = 1;
+        card.add(furniture_category_textfield, g);
+        g.gridx = 1;
+        card.add(furniture_section_textfield, g);
+        
+        furniture_button_panel.removeAll();
+        furniture_button_panel.setLayout(new FlowLayout(FlowLayout.LEFT, 10 ,0));
+        furniture_button_panel.add(furniture_add_button);
+        g.gridx = 0;
+        g.gridy = 2;
+        g.gridwidth = 2;
+        g.weightx = 1;
+        g.fill = GridBagConstraints.HORIZONTAL;
+        g.insets = new Insets(15, 8, 0, 8);
+        card.add(furniture_button_panel, g);
+        
+        jScrollPane1.setPreferredSize(null);
+        
+        add(card, BorderLayout.NORTH);
+        add(jScrollPane1, BorderLayout.CENTER);
+        
+        revalidate();
+        repaint();
         
     }
     
     public void applyTheme(){
-
-
+        
+        UITheme.stylePanel(this);
+        
+        UITheme.styleLabel(furniture_category_label);
+        UITheme.styleLabel(furniture_section_label);
+        
+        UITheme.styleTextField(furniture_category_textfield);
+        UITheme.styleTextField(furniture_section_textfield);
+        
+        UITheme.styleButton(furniture_add_button);
+        
+        furniture_button_panel.setBackground(UITheme.BACKGROUND);
+        furniture_button_panel.setOpaque(false);
+        UITheme.stylePanel(furniture_button_panel);
+        furniture_button_panel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        
+        jScrollPane1.setBackground(UITheme.FIELD_BACKGROUND);
+        jScrollPane1.getViewport().setBackground(UITheme.FIELD_BACKGROUND);
+        jScrollPane1.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        jScrollPane1.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(UITheme.LIGHT_BEIGE, 2, true));
 
     }
 
@@ -64,22 +132,22 @@ public class FurniturePanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        furniture_category_lebel = new javax.swing.JLabel();
-        furniture_section_label = new javax.swing.JLabel();
+        furniture_category_label = new javax.swing.JLabel();
         furniture_category_textfield = new javax.swing.JTextField();
+        furniture_section_label = new javax.swing.JLabel();
         furniture_section_textfield = new javax.swing.JTextField();
-        jPanel1 = new javax.swing.JPanel();
+        furniture_button_panel = new javax.swing.JPanel();
         furniture_add_button = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         furniture_show_table = new javax.swing.JTable();
 
-        furniture_category_lebel.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        furniture_category_lebel.setText("Category");
+        furniture_category_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        furniture_category_label.setText("Category");
+
+        furniture_category_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
 
         furniture_section_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         furniture_section_label.setText("Section");
-
-        furniture_category_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
 
         furniture_section_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
 
@@ -87,18 +155,18 @@ public class FurniturePanel extends javax.swing.JPanel {
         furniture_add_button.setText("add");
         furniture_add_button.addActionListener(this::furniture_add_buttonActionPerformed);
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        javax.swing.GroupLayout furniture_button_panelLayout = new javax.swing.GroupLayout(furniture_button_panel);
+        furniture_button_panel.setLayout(furniture_button_panelLayout);
+        furniture_button_panelLayout.setHorizontalGroup(
+            furniture_button_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(furniture_button_panelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(furniture_add_button)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        furniture_button_panelLayout.setVerticalGroup(
+            furniture_button_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(furniture_button_panelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(furniture_add_button)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -137,41 +205,40 @@ public class FurniturePanel extends javax.swing.JPanel {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(37, 37, 37)
+                .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(19, 19, 19)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(furniture_button_panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(furniture_category_lebel)
-                        .addGap(18, 18, 18)
-                        .addComponent(furniture_category_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 114, Short.MAX_VALUE)
-                        .addComponent(furniture_section_label)
-                        .addGap(18, 18, 18)
-                        .addComponent(furniture_section_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(61, 61, 61))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(furniture_category_label)
+                                .addGap(18, 18, 18)
+                                .addComponent(furniture_category_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(furniture_section_label)
+                                .addGap(18, 18, 18)
+                                .addComponent(furniture_section_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(137, 137, 137))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(50, 50, 50)
+                .addGap(55, 55, 55)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(furniture_category_lebel)
-                    .addComponent(furniture_section_label)
+                    .addComponent(furniture_category_label)
                     .addComponent(furniture_category_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(furniture_section_label)
                     .addComponent(furniture_section_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 77, Short.MAX_VALUE)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(35, 35, 35))))
+                .addGap(18, 18, 18)
+                .addComponent(furniture_button_panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(65, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -183,8 +250,13 @@ public class FurniturePanel extends javax.swing.JPanel {
         
         try{
             
+            if(category.isEmpty() && section.isEmpty()){
+                
+                JOptionPane.showMessageDialog(this, "Category & Section are required", "Failure", JOptionPane.PLAIN_MESSAGE);
+                return;
+            
+            }
             FurnitureClass f = new FurnitureClass(category, section);
-            fdb = new FurnitureDB();
             fdb.addFurniture(f);
             JOptionPane.showMessageDialog(this, "Furniture added successfully", "Success", JOptionPane.PLAIN_MESSAGE);
             furniture_category_textfield.setText("");
@@ -203,6 +275,9 @@ public class FurniturePanel extends javax.swing.JPanel {
             
             if("23505".equals(ex.getSQLState()))
                 JOptionPane.showMessageDialog(this, "This furniture already exists", "Failure", JOptionPane.ERROR_MESSAGE);   
+            
+            else if ("22001".equals(ex.getSQLState()))
+                JOptionPane.showMessageDialog(this, "A value is too long", "Failure", JOptionPane.ERROR_MESSAGE);
             
             else
                 JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);   
@@ -226,7 +301,7 @@ public class FurniturePanel extends javax.swing.JPanel {
         try{
         
             for(FurnitureClass f : fdb.getAllFurniture())
-            m.addColumn(new Object[] {f.getFurnitureId(), f.getFurnitureCategory(), f.getFurnitureSection()});
+            m.addRow(new Object[] {f.getFurnitureId(), f.getFurnitureCategory(), f.getFurnitureSection()});
         
         }
         
@@ -238,14 +313,16 @@ public class FurniturePanel extends javax.swing.JPanel {
         
     }    
     
+
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton furniture_add_button;
-    private javax.swing.JLabel furniture_category_lebel;
+    private javax.swing.JPanel furniture_button_panel;
+    private javax.swing.JLabel furniture_category_label;
     private javax.swing.JTextField furniture_category_textfield;
     private javax.swing.JLabel furniture_section_label;
     private javax.swing.JTextField furniture_section_textfield;
     private javax.swing.JTable furniture_show_table;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }
