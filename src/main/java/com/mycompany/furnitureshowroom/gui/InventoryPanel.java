@@ -62,7 +62,7 @@ public class InventoryPanel extends javax.swing.JPanel {
         inventory_show_table = new javax.swing.JTable();
         inventory_to_home_button = new javax.swing.JButton();
 
-        setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Inventory", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Castellar", 1, 18))); // NOI18N
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
         inventory_id_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         inventory_id_label.setText("Inventory ID");
@@ -197,7 +197,7 @@ public class InventoryPanel extends javax.swing.JPanel {
                             .addComponent(inventory_selling_price_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1099, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(9, Short.MAX_VALUE))
+                .addContainerGap(17, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
