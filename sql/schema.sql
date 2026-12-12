@@ -283,7 +283,7 @@ ALTER TABLE FURNITURE DROP COLUMN furniture_size;--جديد
 ALTER TABLE FURNITURE DROP COLUMN furniture_color;--جديد
 ALTER TABLE INVENTORY DROP CONSTRAINT IF EXISTS uq_inventory;--new
 ALTER TABLE INVENTORY ADD CONSTRAINT uq_inventory UNIQUE (furniture_id, inventory_color, inventory_size);--new
-
+ALTER TABLE FURNITURE ADD CONSTRAINT uq_furniture UNIQUE (furniture_category, furniture_section);
 
 --insert statements
 
