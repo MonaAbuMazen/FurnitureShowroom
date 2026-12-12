@@ -17,6 +17,11 @@ public class Validator {
         if(value.length() > max)
             throw new IllegalArgumentException(name + " is too long (maximum " + max + " characters)");
 
+        // بنستعديه بالسيتر بعد ما فحص النل والماتشينغ وطبعا بالبانل تمسكه كاتش وممكن نضيف في كاتش الاس كيو ال انه 
+        // if ("22001".equals(ex.getSQLState()))
+                //JOptionPane.showMessageDialog(this, "A value is too long", "Failure", JOptionPane.ERROR_MESSAGE);
+            
+        
     }
     
 }
