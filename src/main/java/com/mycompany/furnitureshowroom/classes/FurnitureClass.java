@@ -81,4 +81,11 @@ public class FurnitureClass {
         
     }
     
+    @Override
+    public String toString(){
+        
+        return furniture_id + " - " + furniture_category + " (" + furniture_section + ")";
+        
+    }
+    
 }

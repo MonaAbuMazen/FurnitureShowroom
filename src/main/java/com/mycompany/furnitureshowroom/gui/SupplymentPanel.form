@@ -24,38 +24,47 @@
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="1" attributes="0">
-              <EmptySpace pref="27" max="32767" attributes="0"/>
+              <EmptySpace pref="25" max="32767" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="supplyment_id_label" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="supplier_id_label" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="furniture_id_label" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="supplied_size_label" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="supplied_quantity_label" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="supplied_color_label" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="furniture_purchase_price_label" min="-2" pref="213" max="-2" attributes="0"/>
-                  <Component id="request_date_label" min="-2" max="-2" attributes="0"/>
-                  <Component id="supply_date_label" min="-2" pref="118" max="-2" attributes="0"/>
+                  <Group type="102" alignment="1" attributes="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="supplyment_id_label" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_id_label" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="furniture_id_label" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplied_size_label" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplied_quantity_label" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplied_color_label" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="request_date_label" min="-2" max="-2" attributes="0"/>
+                          <Component id="supply_date_label" min="-2" pref="118" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="79" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="1" attributes="0">
+                      <Component id="furniture_purchase_price_label" min="-2" pref="213" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                  </Group>
               </Group>
-              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="supplyment_buttons_panel" alignment="0" min="-2" max="-2" attributes="0"/>
                   <Group type="102" alignment="0" attributes="0">
-                      <Group type="103" groupAlignment="1" attributes="0">
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="supplyment_id_textfield" alignment="0" min="-2" pref="200" max="-2" attributes="0"/>
-                              <Component id="supplier_id_textfield" alignment="0" min="-2" pref="200" max="-2" attributes="0"/>
-                              <Component id="furniture_id_textfield" alignment="0" min="-2" pref="200" max="-2" attributes="0"/>
-                              <Component id="supply_date_chooser" alignment="1" min="-2" pref="200" max="-2" attributes="0"/>
-                              <Component id="supplied_color_textfield" alignment="0" max="32767" attributes="0"/>
-                              <Component id="supplied_size_textfield" alignment="0" max="32767" attributes="0"/>
-                              <Component id="supplied_quantity_textfield" alignment="0" max="32767" attributes="0"/>
-                              <Component id="furniture_purchase_price_textfield" alignment="0" max="32767" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="103" groupAlignment="1" attributes="0">
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Component id="supplyment_id_textfield" alignment="0" min="-2" pref="200" max="-2" attributes="0"/>
+                                  <Component id="supply_date_chooser" alignment="1" min="-2" pref="200" max="-2" attributes="0"/>
+                                  <Component id="furniture_purchase_price_textfield" alignment="0" max="32767" attributes="0"/>
+                              </Group>
+                              <Component id="request_date_chooser" min="-2" pref="200" max="-2" attributes="0"/>
+                              <Component id="supplied_color_combo" alignment="0" min="-2" pref="200" max="-2" attributes="0"/>
                           </Group>
-                          <Component id="request_date_chooser" min="-2" pref="200" max="-2" attributes="0"/>
+                          <Component id="supplied_size_combo" min="-2" pref="200" max="-2" attributes="0"/>
+                          <Component id="furniture_combo" min="-2" pref="200" max="-2" attributes="0"/>
+                          <Component id="supplier_combo" min="-2" pref="200" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="jScrollPane1" min="-2" pref="700" max="-2" attributes="0"/>
                   </Group>
+                  <Component id="supplied_quantity_textfield" min="-2" pref="200" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="1058" max="-2" attributes="0"/>
           </Group>
@@ -75,12 +84,12 @@
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="supplier_id_label" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="supplier_id_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplier_combo" alignment="3" min="-2" pref="29" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="furniture_id_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="furniture_id_label" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="furniture_combo" alignment="3" min="-2" pref="29" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
@@ -95,28 +104,28 @@
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="supplied_color_label" min="-2" max="-2" attributes="0"/>
-                          <Component id="supplied_color_textfield" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplied_color_combo" min="-2" pref="29" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="supplied_size_label" min="-2" max="-2" attributes="0"/>
-                          <Component id="supplied_size_textfield" min="-2" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="supplied_size_combo" alignment="3" min="-2" pref="29" max="-2" attributes="0"/>
+                          <Component id="supplied_size_label" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
               </Group>
-              <EmptySpace max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="supplied_quantity_label" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="supplied_quantity_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="supplied_quantity_label" min="-2" max="-2" attributes="0"/>
+                  <Component id="supplied_quantity_textfield" alignment="0" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace type="separate" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="furniture_purchase_price_label" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="furniture_purchase_price_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="42" max="-2" attributes="0"/>
               <Component id="supplyment_buttons_panel" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="72" max="32767" attributes="0"/>
+              <EmptySpace pref="88" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -135,17 +144,10 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Times New Roman" size="18" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Supplier ID"/>
+        <Property name="text" type="java.lang.String" value="Supplier "/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="supplyment_id_textfield">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Calibri" size="18" style="1"/>
-        </Property>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JTextField" name="supplier_id_textfield">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Calibri" size="18" style="1"/>
@@ -157,14 +159,7 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Times New Roman" size="18" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Furniture ID"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JTextField" name="furniture_id_textfield">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Calibri" size="18" style="1"/>
-        </Property>
+        <Property name="text" type="java.lang.String" value="Furniture "/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="request_date_label">
@@ -213,20 +208,6 @@
           <Font name="Times New Roman" size="18" style="1"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Furniture Purchase Price"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JTextField" name="supplied_color_textfield">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Calibri" size="18" style="1"/>
-        </Property>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JTextField" name="supplied_size_textfield">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Calibri" size="18" style="1"/>
-        </Property>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="supplied_quantity_textfield">
@@ -386,5 +367,45 @@
         </Component>
       </SubComponents>
     </Container>
+    <Component class="javax.swing.JComboBox" name="supplied_color_combo">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="0"/>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="supplied_size_combo">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="0"/>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="furniture_combo">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="0"/>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;FurnitureClass&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="supplier_combo">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="0"/>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;SupplierClass&gt;"/>
+      </AuxValues>
+    </Component>
   </SubComponents>
 </Form>

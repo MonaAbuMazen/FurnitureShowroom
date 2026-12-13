@@ -22,6 +22,7 @@ import javax.swing.table.JTableHeader;
 import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.Component;
 import java.awt.Dimension;
+import javax.swing.JComboBox;
 import javax.swing.SwingConstants;
 
 public class UITheme {
@@ -59,8 +60,16 @@ public class UITheme {
         field.setBackground(FIELD_BACKGROUND);
         field.setForeground(TEXT_COLOR);
         field.setFont(FIELD_FONT);
-        field.setMargin(new java.awt.Insets(8, 10, 8, 10));          // يكبّر الحقل    
+        field.setMargin(new java.awt.Insets(8, 10, 8, 10));          
 
+    }
+    
+    public static void styleComboBox(JComboBox combo){
+        
+        combo.setBackground(FIELD_BACKGROUND);
+        combo.setForeground(TEXT_COLOR);
+        combo.setFont(FIELD_FONT);
+        
     }
     
     public static void styleButton(JButton button){

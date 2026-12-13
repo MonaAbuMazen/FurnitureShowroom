@@ -20,4 +20,10 @@ public class InventoryClass {
     private int inventory_current_quantity;
     private BigDecimal furniture_selling_price;
     
+    public InventoryClass(){
+        
+        //this.furniture_id = 
+        
+    }
+    
 }

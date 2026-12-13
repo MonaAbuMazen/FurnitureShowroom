@@ -41,6 +41,8 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
     
     private JLabel pageTitle;
     
+    private SupplymentPanel supplymentPanel;
+    
     /**
      * Creates new form MainFrame
      */
@@ -87,7 +89,7 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         sidebar.add(Box.createVerticalStrut(10));
         
         sidebar.add(inventoryButton);
-        
+        sidebar.add(Box.createVerticalStrut(10));
         
         sidebar.add(furnitureButton);
         sidebar.add(Box.createVerticalStrut(10));
@@ -153,7 +155,8 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         
         pagesContainer.setBackground(BACKGROUND);
         pagesContainer.add(new SupplierPanel(), "suppliers");
-        pagesContainer.add(new SupplymentPanel(), "supplyments");
+        supplymentPanel = new SupplymentPanel();
+        pagesContainer.add(supplymentPanel, "supplyments");
         pagesContainer.add(new InventoryPanel(), "inventory");
         pagesContainer.add(new FurniturePanel(), "furniture");
         
@@ -167,12 +170,16 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         
         cards.show(pagesContainer, cardname);
         pageTitle.setText(title);
-        
+                
         if(cardname.equals("suppliers"))
             setActiveButton(suppliersButton);
         
-        else if(cardname.equals("supplyments"))
+        else if(cardname.equals("supplyments")){
+        
             setActiveButton(supplymentsButton);
+            supplymentPanel.refreshCombos();
+        
+        }
         
         else if(cardname.equals("inventory"))
             setActiveButton(inventoryButton);
