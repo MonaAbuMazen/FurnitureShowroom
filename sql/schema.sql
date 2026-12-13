@@ -283,7 +283,10 @@ ALTER TABLE FURNITURE DROP COLUMN furniture_size;--جديد
 ALTER TABLE FURNITURE DROP COLUMN furniture_color;--جديد
 ALTER TABLE INVENTORY DROP CONSTRAINT IF EXISTS uq_inventory;--new
 ALTER TABLE INVENTORY ADD CONSTRAINT uq_inventory UNIQUE (furniture_id, inventory_color, inventory_size);--new
-ALTER TABLE FURNITURE ADD CONSTRAINT uq_furniture UNIQUE (furniture_category, furniture_section);
+ALTER TABLE FURNITURE ADD CONSTRAINT uq_furniture UNIQUE (furniture_category, furniture_section);--جديد
+
+ALTER TABLE INVENTORY DROP CONSTRAINT IF EXISTS uq_inventory;--جديد اذا ما نفذتي سطر 284 ما تنفذي هاد 
+ALTER TABLE INVENTORY ADD CONSTRAINT uq_inventory UNIQUE (furniture_id, inventory_color, inventory_size);--جديد
 
 --insert statements
 
@@ -295,7 +298,7 @@ INSERT INTO SUPPLIER VALUES (DEFAULT, 'carpentry_workshop', '0598334455', 'carpe
 INSERT INTO SUPPLIER VALUES (DEFAULT, 'woodshop', '0598377755', 'woodshop.@gmail.com', 'Qalqilya', 'City_Center_street', '440002211');
 
 -- FURNITURE (5 rows)
---TRUNCATE FURNITURE RESTART IDENTITY CASCADE;(نفذي هاد اول رح يحذف بيانات الفيرنيتشر والسلبلايمنت و الانفينتوري والاوردر ديتيلز)
+TRUNCATE FURNITURE RESTART IDENTITY CASCADE;--(نفذي هاد اول رح يحذف بيانات الفيرنيتشر والسلبلايمنت و الانفينتوري والاوردر ديتيلز)جديد
 --عشان هيك عيدي تنفيذ الانسيرت للفيرنيتشر بعدها السبلايمنت بعدها الانفينتوري بعدها الاوردر ديتيلز
 INSERT INTO FURNITURE VALUES (DEFAULT, 'Kids Bed', 'Bedroom');
 INSERT INTO FURNITURE VALUES (DEFAULT, 'Coffee Table', 'Living Room');
