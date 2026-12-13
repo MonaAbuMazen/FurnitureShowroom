@@ -16,24 +16,33 @@ public class MainFrame extends JFrame {
         setLocationRelativeTo(null);
 
         loginPanel = new LoginPanel(this::handleLogin);
+
         container.add(loginPanel, "login");
         container.add(new PurchasingDashboardPanel(), "purchasing");
-        // container.add(new OrdersDashboardPanel(), "sales");   // لما زميلتك تحوّلها
+        container.add(new OrdersDashboardPanel(), "sales");
 
         setContentPane(container);
         cards.show(container, "login");
     }
 
     private void handleLogin(String username, String password) {
-        // مؤقتاً (قبل جدول الموظفين): أسماء ثابتة للتجربة
-        /*if (username.equals("purchasing") && password.equals("1234")) {
+
+        if (username.equals("purchasing") && password.equals("1234")) {
+
             cards.show(container, "purchasing");
+
+        } else if (username.equals("sales") && password.equals("1234")) {
+
+            cards.show(container, "sales");
+
         } else {
-            JOptionPane.showMessageDialog(this, "Invalid username or password",
-                    "Login Failed", JOptionPane.ERROR_MESSAGE);
-        }*/
-         
-       
-        
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Invalid username or password",
+                    "Login Failed",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
 }

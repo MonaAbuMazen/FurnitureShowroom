@@ -1,13 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package com.mycompany.furnitureshowroom.gui;
 
-/**
- *
- * @author Home
- */
+package com.mycompany.furnitureshowroom.gui;
 
 import java.awt.Color;
 import java.awt.Cursor;
@@ -61,6 +53,7 @@ public class UITheme {
         field.setForeground(TEXT_COLOR);
         field.setFont(FIELD_FONT);
         field.setMargin(new java.awt.Insets(8, 10, 8, 10));          
+        field.setMargin(new java.awt.Insets(8, 10, 8, 10));          //لا تلتصق الكتابة بحواف الفيلد بل تكون هناك مساحة صغيرة
 
     }
     
@@ -81,7 +74,7 @@ public class UITheme {
         button.setFont(BUTTON_FONT);
         button.setFocusPainted(false);
         button.setBorderPainted(false);
-        button.setOpaque(true);
+        button.setOpaque(true); //يصبح الزر معتم أي لا يظهر ما خلفه
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
         button.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override public void mouseEntered(java.awt.event.MouseEvent e) { button.setBackground(ACTIVE_BROWN); }
