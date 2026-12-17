@@ -45,7 +45,6 @@
                   </Group>
               </Group>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="supplyment_buttons_panel" alignment="0" min="-2" max="-2" attributes="0"/>
                   <Group type="102" alignment="0" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="103" groupAlignment="1" attributes="0">
@@ -65,6 +64,7 @@
                       <Component id="jScrollPane1" min="-2" pref="700" max="-2" attributes="0"/>
                   </Group>
                   <Component id="supplied_quantity_textfield" min="-2" pref="200" max="-2" attributes="0"/>
+                  <Component id="supplyment_buttons_panel" alignment="0" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="1058" max="-2" attributes="0"/>
           </Group>
@@ -287,6 +287,8 @@
                   <Component id="supplyment_update_button" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="supplyment_delete_button" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                  <Component id="supplyment_clear_button" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="32767" attributes="0"/>
               </Group>
           </Group>
@@ -301,6 +303,7 @@
                           <Component id="supplyment_search_button" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="supplyment_update_button" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="supplyment_delete_button" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="supplyment_clear_button" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <Component id="supplyment_add_button" min="-2" max="-2" attributes="0"/>
                   </Group>
@@ -363,6 +366,17 @@
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplyment_delete_buttonActionPerformed"/>
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="supplyment_clear_button">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Times New Roman" size="18" style="1"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="clear"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplyment_clear_buttonActionPerformed"/>
           </Events>
         </Component>
       </SubComponents>

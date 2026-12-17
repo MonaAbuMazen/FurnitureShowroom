@@ -97,7 +97,7 @@ public class SupplymentPanel extends javax.swing.JPanel {
             UITheme.styleComboBox(combo);
         
         JButton[] buttons = {supplyment_add_button, supplyment_show_all_button, supplyment_search_button
-                , supplyment_update_button, supplyment_delete_button};
+                , supplyment_update_button, supplyment_delete_button, supplyment_clear_button};
      
         for(JButton button : buttons)
             UITheme.styleButton(button);
@@ -171,6 +171,7 @@ public class SupplymentPanel extends javax.swing.JPanel {
         supplyment_buttons_panel.add(supplyment_search_button);
         supplyment_buttons_panel.add(supplyment_update_button);
         supplyment_buttons_panel.add(supplyment_delete_button);
+        supplyment_buttons_panel.add(supplyment_clear_button);
 
         g.gridx = 0;
         g.gridy = 4;
@@ -269,13 +270,13 @@ public class SupplymentPanel extends javax.swing.JPanel {
     
     private int selectedSupplierId(){
 
-    SupplierClass s = (SupplierClass) supplier_combo.getSelectedItem();
-    if(s == null)
-        throw new IllegalArgumentException("Supplier is required");
+        SupplierClass s = (SupplierClass) supplier_combo.getSelectedItem();
+        if(s == null)
+            throw new IllegalArgumentException("Supplier is required");
 
-    return s.getSupplierId();
+        return s.getSupplierId();
 
-}
+    }   
 
     private void selectSupplierById(int id){
 
@@ -320,6 +321,7 @@ public class SupplymentPanel extends javax.swing.JPanel {
         supplyment_search_button = new javax.swing.JButton();
         supplyment_update_button = new javax.swing.JButton();
         supplyment_delete_button = new javax.swing.JButton();
+        supplyment_clear_button = new javax.swing.JButton();
         supplied_color_combo = new javax.swing.JComboBox<>();
         supplied_size_combo = new javax.swing.JComboBox<>();
         furniture_combo = new javax.swing.JComboBox<>();
@@ -423,6 +425,10 @@ public class SupplymentPanel extends javax.swing.JPanel {
         supplyment_delete_button.setText("delete");
         supplyment_delete_button.addActionListener(this::supplyment_delete_buttonActionPerformed);
 
+        supplyment_clear_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        supplyment_clear_button.setText("clear");
+        supplyment_clear_button.addActionListener(this::supplyment_clear_buttonActionPerformed);
+
         javax.swing.GroupLayout supplyment_buttons_panelLayout = new javax.swing.GroupLayout(supplyment_buttons_panel);
         supplyment_buttons_panel.setLayout(supplyment_buttons_panelLayout);
         supplyment_buttons_panelLayout.setHorizontalGroup(
@@ -438,6 +444,8 @@ public class SupplymentPanel extends javax.swing.JPanel {
                 .addComponent(supplyment_update_button)
                 .addGap(18, 18, 18)
                 .addComponent(supplyment_delete_button)
+                .addGap(18, 18, 18)
+                .addComponent(supplyment_clear_button)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         supplyment_buttons_panelLayout.setVerticalGroup(
@@ -449,7 +457,8 @@ public class SupplymentPanel extends javax.swing.JPanel {
                         .addComponent(supplyment_show_all_button)
                         .addComponent(supplyment_search_button)
                         .addComponent(supplyment_update_button)
-                        .addComponent(supplyment_delete_button))
+                        .addComponent(supplyment_delete_button)
+                        .addComponent(supplyment_clear_button))
                     .addComponent(supplyment_add_button))
                 .addGap(15, 15, 15))
         );
@@ -476,7 +485,6 @@ public class SupplymentPanel extends javax.swing.JPanel {
                         .addComponent(furniture_purchase_price_label, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(supplyment_buttons_panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -491,7 +499,8 @@ public class SupplymentPanel extends javax.swing.JPanel {
                             .addComponent(supplier_combo, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 700, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(supplied_quantity_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(supplied_quantity_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(supplyment_buttons_panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(1058, 1058, 1058))
         );
         layout.setVerticalGroup(
@@ -551,7 +560,7 @@ public class SupplymentPanel extends javax.swing.JPanel {
         SupplierClass s = (SupplierClass) supplier_combo.getSelectedItem();
         
         int supplyment_id = parseIntField(supplyment_id_textfield, "Supplyment ID");
-        int supplier_id = f == null ? 0 : s.getSupplierId();
+        int supplier_id = s == null ? 0 : s.getSupplierId();
         int furniture_id = f == null ? 0 : f.getFurnitureId();
         int supplied_quantity = parseIntField(supplied_quantity_textfield, "Quantity");
         BigDecimal price = parsePriceField();
@@ -812,6 +821,13 @@ public class SupplymentPanel extends javax.swing.JPanel {
 
     }//GEN-LAST:event_supplyment_add_buttonActionPerformed
 
+    private void supplyment_clear_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplyment_clear_buttonActionPerformed
+        // TODO add your handling code here:
+        
+        clearFields();
+        
+    }//GEN-LAST:event_supplyment_clear_buttonActionPerformed
+
     public void clearFields(){
         
         supplyment_id_textfield.setText("");
@@ -894,6 +910,7 @@ public class SupplymentPanel extends javax.swing.JPanel {
     private javax.swing.JLabel supply_date_label;
     private javax.swing.JButton supplyment_add_button;
     private javax.swing.JPanel supplyment_buttons_panel;
+    private javax.swing.JButton supplyment_clear_button;
     private javax.swing.JButton supplyment_delete_button;
     private javax.swing.JLabel supplyment_id_label;
     private javax.swing.JTextField supplyment_id_textfield;

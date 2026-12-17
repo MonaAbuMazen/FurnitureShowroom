@@ -53,9 +53,9 @@
               <Component id="jScrollPane1" min="-2" pref="445" max="-2" attributes="0"/>
               <EmptySpace max="32767" attributes="0"/>
           </Group>
-          <Group type="102" alignment="1" attributes="0">
-              <Component id="supplier_buttons_panel" max="32767" attributes="0"/>
-              <EmptySpace min="-2" pref="185" max="-2" attributes="0"/>
+          <Group type="102" alignment="0" attributes="0">
+              <Component id="supplier_buttons_panel" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -316,7 +316,9 @@
                   <Component id="supplier_update_button" min="-2" pref="100" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="supplier_delete_button" min="-2" pref="100" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                  <Component id="supplier_clear_button" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace max="-2" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -330,6 +332,7 @@
                       <Component id="supplier_search_button" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="supplier_update_button" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="supplier_delete_button" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="supplier_clear_button" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="32767" attributes="0"/>
               </Group>
@@ -390,6 +393,17 @@
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_delete_buttonActionPerformed"/>
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="supplier_clear_button">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Times New Roman" size="18" style="1"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="clear"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="supplier_clear_buttonActionPerformed"/>
           </Events>
         </Component>
       </SubComponents>

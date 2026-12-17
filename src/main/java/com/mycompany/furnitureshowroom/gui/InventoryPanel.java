@@ -53,11 +53,9 @@ public class InventoryPanel extends javax.swing.JPanel {
         inventory_size_textfield = new javax.swing.JTextField();
         inventory_current_quantity_textfield = new javax.swing.JTextField();
         inventory_selling_price_textfield = new javax.swing.JTextField();
-        inventory_add_button = new javax.swing.JButton();
         inventory_show_all_button = new javax.swing.JButton();
         inventory_search_button = new javax.swing.JButton();
         inventory_update_button = new javax.swing.JButton();
-        inventory_delete_button = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         inventory_show_table = new javax.swing.JTable();
         inventory_to_home_button = new javax.swing.JButton();
@@ -106,10 +104,6 @@ public class InventoryPanel extends javax.swing.JPanel {
         inventory_selling_price_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         inventory_selling_price_textfield.addActionListener(this::inventory_selling_price_textfieldActionPerformed);
 
-        inventory_add_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        inventory_add_button.setText("add");
-        inventory_add_button.addActionListener(this::inventory_add_buttonActionPerformed);
-
         inventory_show_all_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         inventory_show_all_button.setText("show all");
         inventory_show_all_button.addActionListener(this::inventory_show_all_buttonActionPerformed);
@@ -121,10 +115,6 @@ public class InventoryPanel extends javax.swing.JPanel {
         inventory_update_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         inventory_update_button.setText("update");
         inventory_update_button.addActionListener(this::inventory_update_buttonActionPerformed);
-
-        inventory_delete_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        inventory_delete_button.setText("delete");
-        inventory_delete_button.addActionListener(this::inventory_delete_buttonActionPerformed);
 
         inventory_show_table.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         inventory_show_table.setModel(new javax.swing.table.DefaultTableModel(
@@ -165,16 +155,12 @@ public class InventoryPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(473, 473, 473)
-                        .addComponent(inventory_add_button)
-                        .addGap(18, 18, 18)
+                        .addGap(563, 563, 563)
                         .addComponent(inventory_show_all_button)
                         .addGap(18, 18, 18)
                         .addComponent(inventory_search_button)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(inventory_update_button)
-                        .addGap(18, 18, 18)
-                        .addComponent(inventory_delete_button))
+                        .addComponent(inventory_update_button))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(20, 20, 20)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -206,11 +192,9 @@ public class InventoryPanel extends javax.swing.JPanel {
                 .addComponent(inventory_to_home_button)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(inventory_add_button)
                     .addComponent(inventory_show_all_button)
                     .addComponent(inventory_search_button)
-                    .addComponent(inventory_update_button)
-                    .addComponent(inventory_delete_button))
+                    .addComponent(inventory_update_button))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -286,14 +270,6 @@ public class InventoryPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_inventory_update_buttonActionPerformed
 
-    private void inventory_delete_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_inventory_delete_buttonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_inventory_delete_buttonActionPerformed
-
-    private void inventory_add_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_inventory_add_buttonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_inventory_add_buttonActionPerformed
-
     private void inventory_show_tableAncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_inventory_show_tableAncestorAdded
         // TODO add your handling code here:
     }//GEN-LAST:event_inventory_show_tableAncestorAdded
@@ -303,11 +279,9 @@ public class InventoryPanel extends javax.swing.JPanel {
     private javax.swing.JLabel furniture_id_label;
     private javax.swing.JTextField furniture_id_textfield;
     private javax.swing.JTextField invenotory_color_textfield;
-    private javax.swing.JButton inventory_add_button;
     private javax.swing.JLabel inventory_color_label;
     private javax.swing.JLabel inventory_current_quantity_label;
     private javax.swing.JTextField inventory_current_quantity_textfield;
-    private javax.swing.JButton inventory_delete_button;
     private javax.swing.JLabel inventory_id_label;
     private javax.swing.JTextField inventory_id_textfield;
     private javax.swing.JButton inventory_search_button;

@@ -26,7 +26,7 @@ CREATE TABLE FURNITURE (
 furniture_id  SERIAL PRIMARY KEY,
 furniture_color VARCHAR(15) NOT NULL,
 furniture_size VARCHAR(30) NOT NULL,
-furniture_category VARCHAR(15) NOT NULL,
+furniture_category VARCHAR(30) NOT NULL,
 furniture_section VARCHAR(15) NOT NULL
 
 );
@@ -228,13 +228,13 @@ ALTER TABLE SUPPLIER ALTER COLUMN supplier_city TYPE address_type;
 ALTER TABLE SUPPLIER ALTER COLUMN supplier_street TYPE address_type;
 ALTER TABLE FURNITURE ALTER COLUMN furniture_color TYPE color_type;
 ALTER TABLE FURNITURE ALTER COLUMN furniture_size TYPE size_type;
-ALTER TABLE FURNITURE ADD CHECK((furniture_section = 'Bedroom' AND furniture_category IN ('Kids Bed', 'Adult Bed', 'Wardrobe', 'NightStand'))
+ALTER TABLE FURNITURE ADD CHECK((furniture_section = 'Bedroom' AND furniture_category IN ('Kids Bed', 'Adult Bed', 'Wardrobe', 'Nightstand'))
 OR (furniture_section = 'Dining Room' AND furniture_category IN ('Dining Table', 'Dining Chairs', 'Dining Set', 'Kitchen Cabinet Set'))
 OR (furniture_section = 'Living Room' AND furniture_category IN ('Sofa Set', 'Coffee Table')));
 ALTER TABLE FURNITURE ADD CHECK ((furniture_category IN ('Kids Bed', 'Adult Bed') AND furniture_size IN('Single', 'Double', 'Queen', 'King'))
 OR (furniture_category = 'Wardrobe' AND furniture_size IN ('2-Door', '3-Door', '4-Door'))
 OR (furniture_category IN ('Sofa Set', 'Dining Set', 'Dining Table') AND furniture_size IN ('4-Seater', '6-Seater', '7-Seater', '8-Seater', 'L-Shape'))
-OR (furniture_category IN ('NightStand', 'Dining Chairs', 'Kitchen Cabinet Set', 'Coffee Table') AND furniture_size IN ('Small', 'Medium', 'Large', 'Standard'))); 
+OR (furniture_category IN ('Nightstand', 'Dining Chairs', 'Kitchen Cabinet Set', 'Coffee Table') AND furniture_size IN ('Small', 'Medium', 'Large', 'Standard'))); 
 ALTER TABLE SUPPLYMENT RENAME COLUMN supplyment_color TO supplied_color;
 ALTER TABLE SUPPLYMENT RENAME COLUMN supplyment_date TO supply_date;
 ALTER TABLE SUPPLYMENT ALTER COLUMN supplied_color TYPE color_type;
@@ -433,3 +433,22 @@ INSERT INTO MANAGER VALUES (DEFAULT, 102, 2);
 INSERT INTO MANAGER VALUES (DEFAULT, 103, 3);
 INSERT INTO MANAGER VALUES (DEFAULT, 104, 4);
 INSERT INTO MANAGER VALUES (DEFAULT, 105, 5);
+
+-- 12/17/2026جديد
+ALTER TABLE FURNITURE DROP CONSTRAINT IF EXISTS furniture_check;
+ALTER TABLE FURNITURE ADD CONSTRAINT furniture_check CHECK (
+    (furniture_section = 'Bedroom' AND furniture_category IN ('Kids Bed', 'Adult Bed', 'Wardrobe', 'NightStand'))
+    OR (furniture_section = 'Dining Room' AND furniture_category IN ('Dining Table', 'Dining Chairs', 'Dining Set', 'Kitchen Cabinet Set'))
+    OR (furniture_section = 'Living Room' AND furniture_category IN ('Sofa Set', 'Coffee Table'))
+);
+
+ALTER TABLE FURNITURE DROP CONSTRAINT IF EXISTS furniture_check1;
+
+ALTER TABLE FURNITURE ALTER COLUMN furniture_category TYPE VARCHAR(30);
+
+INSERT INTO FURNITURE VALUES (DEFAULT, 'Adult Bed', 'Bedroom');
+INSERT INTO FURNITURE VALUES (DEFAULT, 'Dining Table', 'Dining Room');
+INSERT INTO FURNITURE VALUES (DEFAULT, 'NightStand', 'Bedroom');
+INSERT INTO FURNITURE VALUES (DEFAULT, 'Dining Chairs', 'Dining Room');
+INSERT INTO FURNITURE VALUES (DEFAULT, 'Kitchen Cabinet Set', 'Dining Room');
+--لهون

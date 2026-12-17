@@ -84,7 +84,7 @@ public class SupplierPanel extends javax.swing.JPanel {
             UITheme.styleTextField(field);
         
         JButton[] buttons = {supplier_add_button, supplier_show_all_button, supplier_search_button
-                , supplier_update_button, supplier_delete_button};
+                , supplier_update_button, supplier_delete_button, supplier_clear_button};
      
         for(JButton button : buttons)
             UITheme.styleButton(button);
@@ -146,6 +146,7 @@ public class SupplierPanel extends javax.swing.JPanel {
         supplier_buttons_panel.add(supplier_search_button);
         supplier_buttons_panel.add(supplier_update_button);
         supplier_buttons_panel.add(supplier_delete_button);
+        supplier_buttons_panel.add(supplier_clear_button);
 
         g.gridx = 0;
         g.gridy = 4;
@@ -199,6 +200,7 @@ public class SupplierPanel extends javax.swing.JPanel {
         supplier_search_button = new javax.swing.JButton();
         supplier_update_button = new javax.swing.JButton();
         supplier_delete_button = new javax.swing.JButton();
+        supplier_clear_button = new javax.swing.JButton();
 
         setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         setPreferredSize(new java.awt.Dimension(700, 500));
@@ -301,6 +303,10 @@ public class SupplierPanel extends javax.swing.JPanel {
         supplier_delete_button.setText("delete");
         supplier_delete_button.addActionListener(this::supplier_delete_buttonActionPerformed);
 
+        supplier_clear_button.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        supplier_clear_button.setText("clear");
+        supplier_clear_button.addActionListener(this::supplier_clear_buttonActionPerformed);
+
         javax.swing.GroupLayout supplier_buttons_panelLayout = new javax.swing.GroupLayout(supplier_buttons_panel);
         supplier_buttons_panel.setLayout(supplier_buttons_panelLayout);
         supplier_buttons_panelLayout.setHorizontalGroup(
@@ -315,7 +321,9 @@ public class SupplierPanel extends javax.swing.JPanel {
                 .addComponent(supplier_update_button, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(supplier_delete_button, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(16, 16, 16))
+                .addGap(18, 18, 18)
+                .addComponent(supplier_clear_button)
+                .addContainerGap())
         );
         supplier_buttons_panelLayout.setVerticalGroup(
             supplier_buttons_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -326,7 +334,8 @@ public class SupplierPanel extends javax.swing.JPanel {
                     .addComponent(supplier_show_all_button)
                     .addComponent(supplier_search_button)
                     .addComponent(supplier_update_button)
-                    .addComponent(supplier_delete_button))
+                    .addComponent(supplier_delete_button)
+                    .addComponent(supplier_clear_button))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -357,9 +366,9 @@ public class SupplierPanel extends javax.swing.JPanel {
                 .addGap(99, 99, 99)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 445, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addComponent(supplier_buttons_panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(185, 185, 185))
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(supplier_buttons_panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -767,6 +776,13 @@ public class SupplierPanel extends javax.swing.JPanel {
 
     }//GEN-LAST:event_supplier_show_tableMouseClicked
 
+    private void supplier_clear_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_supplier_clear_buttonActionPerformed
+        // TODO add your handling code here:
+        
+        clearFields();
+        
+    }//GEN-LAST:event_supplier_clear_buttonActionPerformed
+
     public void clearFields(){
         
         supplier_id_textfield.setText("");
@@ -808,6 +824,7 @@ public class SupplierPanel extends javax.swing.JPanel {
     private javax.swing.JPanel supplier_buttons_panel;
     private javax.swing.JLabel supplier_city_label;
     private javax.swing.JTextField supplier_city_textfield;
+    private javax.swing.JButton supplier_clear_button;
     private javax.swing.JButton supplier_delete_button;
     private javax.swing.JLabel supplier_email_address_label;
     private javax.swing.JTextField supplier_email_address_textfield;
