@@ -452,3 +452,52 @@ INSERT INTO FURNITURE VALUES (DEFAULT, 'NightStand', 'Bedroom');
 INSERT INTO FURNITURE VALUES (DEFAULT, 'Dining Chairs', 'Dining Room');
 INSERT INTO FURNITURE VALUES (DEFAULT, 'Kitchen Cabinet Set', 'Dining Room');
 --لهون
+
+--جديد 12/18/2026
+
+DELETE FROM ORDER_DETAILS;
+DELETE FROM SUPPLYMENT;
+DELETE FROM INVENTORY;
+
+-- إذا العمود موجود من المحاولة السابقة، بتتجاهل
+ALTER TABLE SUPPLYMENT ADD COLUMN IF NOT EXISTS warehouse_id INT REFERENCES WAREHOUSE(warehouse_id);
+ALTER TABLE ORDER_DETAILS ADD COLUMN IF NOT EXISTS warehouse_id INT REFERENCES WAREHOUSE(warehouse_id);
+
+ALTER TABLE SUPPLYMENT ALTER COLUMN warehouse_id SET NOT NULL;
+ALTER TABLE ORDER_DETAILS ALTER COLUMN warehouse_id SET NOT NULL;
+
+ALTER TABLE INVENTORY DROP CONSTRAINT IF EXISTS uq_inventory;
+ALTER TABLE INVENTORY ADD CONSTRAINT uq_inventory UNIQUE (furniture_id, warehouse_id, inventory_color, inventory_size);
+
+-- 5) التريغر (يستخدم مخزن السبلايمنت)
+CREATE OR REPLACE FUNCTION add_inventory_row() RETURNS trigger AS $$
+BEGIN
+  INSERT INTO INVENTORY (furniture_id, warehouse_id, inventory_color, inventory_size, inventory_selling_price)
+  VALUES (NEW.furniture_id, NEW.warehouse_id, NEW.supplied_color, NEW.supplied_size, CEIL(NEW.furniture_purchase_price * 1.3))
+  ON CONFLICT (furniture_id, warehouse_id, inventory_color, inventory_size) DO NOTHING;
+  RETURN NEW;
+END; $$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_add_inventory ON SUPPLYMENT;
+CREATE TRIGGER trg_add_inventory AFTER INSERT ON SUPPLYMENT
+FOR EACH ROW EXECUTE FUNCTION add_inventory_row();
+
+-- (ثم الـ ALTERs والتريغر)
+
+INSERT INTO SUPPLYMENT (supplier_id, furniture_id, warehouse_id, request_date, supply_date, supplied_color, supplied_size, supplied_quantity, furniture_purchase_price) VALUES
+(1, 1, 1, '2026-02-08', '2026-02-15', 'brown', 'Single',   50, 10000.00),
+(1, 1, 2, '2026-02-10', '2026-02-18', 'brown', 'Single',   20, 10200.00),
+(2, 2, 2, '2026-02-18', '2026-02-20', 'black', 'Medium',   10,  7000.00),
+(2, 3, 1, '2026-03-03', '2026-03-15', 'brown', '7-Seater', 22,  8500.00),
+(4, 4, 3, '2026-07-17', '2026-08-15', 'white', '3-Door',   35,  3000.00),
+(3, 5, 4, '2026-08-08', '2026-09-20', 'white', '6-Seater', 10, 25000.00);
+
+-- بعدها الأوردر ديتيلز (بعد ما صار الإنفنتوري)
+INSERT INTO ORDER_DETAILS (furniture_id, order_id, ordered_color, ordered_size, ordered_quantity, warehouse_id) VALUES
+(1, 1, 'brown', 'Single',   1, 1),
+(2, 2, 'black', 'Medium',   2, 2),
+(3, 3, 'brown', '7-Seater', 1, 1),
+(4, 4, 'white', '3-Door',   4, 3),
+(5, 5, 'white', '6-Seater', 1, 4);
+
+--لهون
