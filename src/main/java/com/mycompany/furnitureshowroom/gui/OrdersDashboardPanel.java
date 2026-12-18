@@ -22,6 +22,8 @@ private static final Color TEXT_COLOR = UITheme.TEXT_COLOR;
 // CardLayout for dashboard navigation
 private final CardLayout cardLayout = new CardLayout();  //final cuz we need only one cardlayout in our dashboard.
 private final JPanel pagesContainer = new JPanel(cardLayout); //which contains the 3 panels./It's final cuz we need the same one for everything.
+private OrdersPanel ordersPanel;
+private OrderFormPanel orderFormPanel;
 
 // Page title
 private final JLabel pageTitle = new JLabel("Orders");
@@ -32,16 +34,15 @@ private JButton installmentsButton;
 private JButton deliveriesButton;
 private JButton activeButton;
 
-   public OrdersDashboardPanel() {
+  public OrdersDashboardPanel() {
 
     setLayout(new BorderLayout());
     setBackground(BACKGROUND);
 
     add(createSideBar(), BorderLayout.WEST);
     add(createContentArea(), BorderLayout.CENTER);
-
 }
-   
+  
 private JPanel createSideBar() {
 
     JPanel sidebar = new JPanel();
@@ -163,7 +164,21 @@ private JPanel createContentArea() {
     // Pages container
     pagesContainer.setBackground(BACKGROUND);
 
-    pagesContainer.add(new OrdersPanel(), "orders");
+    // Create the Orders page
+    ordersPanel = new OrdersPanel(
+            () -> showCard("newOrder", "New Order")
+    );
+
+    // Create the New Order page
+    orderFormPanel = new OrderFormPanel(
+            OrderFormPanel.Mode.ADD,
+            null,
+            () -> showCard("orders", "Orders")
+    );
+
+    // Register pages in CardLayout
+    pagesContainer.add(ordersPanel, "orders");
+    pagesContainer.add(orderFormPanel, "newOrder");
 
     pagesContainer.add(
         createPlaceholderPage("Installments page"),

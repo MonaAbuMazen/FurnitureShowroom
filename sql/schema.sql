@@ -283,9 +283,8 @@ ALTER TABLE FURNITURE DROP COLUMN furniture_color;
 ALTER TABLE INVENTORY DROP CONSTRAINT IF EXISTS uq_inventory;
 ALTER TABLE INVENTORY ADD CONSTRAINT uq_inventory UNIQUE (furniture_id, inventory_color, inventory_size);
 ALTER TABLE FURNITURE ADD CONSTRAINT uq_furniture UNIQUE (furniture_category, furniture_section);
-ALTER TABLE INVENTORY DROP CONSTRAINT IF EXISTS uq_inventory;--جديد اذا ما نفذتي سطر 284 ما تنفذي هاد 
+ALTER TABLE INVENTORY DROP CONSTRAINT IF EXISTS uq_inventory;
 
---جديد:تريغر
 CREATE OR REPLACE FUNCTION add_inventory_row() RETURNS trigger AS $$
 BEGIN
   INSERT INTO INVENTORY (furniture_id, warehouse_id, inventory_color, inventory_size, inventory_selling_price)
@@ -297,7 +296,6 @@ END; $$ LANGUAGE plpgsql;
 DROP TRIGGER IF EXISTS trg_add_inventory ON SUPPLYMENT;
 CREATE TRIGGER trg_add_inventory AFTER INSERT ON SUPPLYMENT
 FOR EACH ROW EXECUTE FUNCTION add_inventory_row();
--- لهون التريغر 
 
 --insert statements
 
@@ -434,7 +432,6 @@ INSERT INTO MANAGER VALUES (DEFAULT, 103, 3);
 INSERT INTO MANAGER VALUES (DEFAULT, 104, 4);
 INSERT INTO MANAGER VALUES (DEFAULT, 105, 5);
 
--- 12/17/2026جديد
 ALTER TABLE FURNITURE DROP CONSTRAINT IF EXISTS furniture_check;
 ALTER TABLE FURNITURE ADD CONSTRAINT furniture_check CHECK (
     (furniture_section = 'Bedroom' AND furniture_category IN ('Kids Bed', 'Adult Bed', 'Wardrobe', 'NightStand'))
@@ -451,4 +448,5 @@ INSERT INTO FURNITURE VALUES (DEFAULT, 'Dining Table', 'Dining Room');
 INSERT INTO FURNITURE VALUES (DEFAULT, 'NightStand', 'Bedroom');
 INSERT INTO FURNITURE VALUES (DEFAULT, 'Dining Chairs', 'Dining Room');
 INSERT INTO FURNITURE VALUES (DEFAULT, 'Kitchen Cabinet Set', 'Dining Room');
---لهون
+
+--تم أخذ التحديثات :) 
