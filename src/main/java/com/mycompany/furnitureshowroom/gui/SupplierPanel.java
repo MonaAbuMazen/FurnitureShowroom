@@ -46,11 +46,16 @@ public class SupplierPanel extends javax.swing.JPanel {
      */
     
     private String oldname, oldphone, oldemail, oldcity, oldstreet, oldtaxnumber;
+    private JLabel[] labels;
+
+    private JTextField[] fields;
     
     
     public SupplierPanel() {
         
         initComponents();
+        this.fields = new JTextField[]{supplier_id_textfield, supplier_name_textfield, supplier_phone_textfield, supplier_email_address_textfield, supplier_city_textfield, supplier_street_textfield, supplier_tax_number_textfield};
+        this.labels = new JLabel[]{supplier_id_label, supplier_name_label, supplier_phone_label, supplier_email_address_label, supplier_city_label, supplier_street_label, supplier_tax_number_label};
         buildCreativeLayout();   
         setBorder(null);
         setPreferredSize(null);
@@ -71,14 +76,8 @@ public class SupplierPanel extends javax.swing.JPanel {
         
         UITheme.stylePanel(this);
         
-        JLabel[] labels = {supplier_id_label, supplier_name_label, supplier_phone_label
-                , supplier_email_address_label, supplier_city_label, supplier_street_label, supplier_tax_number_label};
-        
         for(JLabel label: labels)
             UITheme.styleLabel(label);
-        
-        JTextField[] fields = {supplier_id_textfield, supplier_name_textfield, supplier_phone_textfield, supplier_email_address_textfield
-                , supplier_city_textfield, supplier_street_textfield, supplier_tax_number_textfield};
         
         for(JTextField field: fields)
             UITheme.styleTextField(field);
@@ -110,14 +109,6 @@ public class SupplierPanel extends javax.swing.JPanel {
         // ===== بطاقة الحقول =====
         JPanel card = new JPanel(new GridBagLayout());
         UITheme.styleCard(card);
-
-        JLabel[] labels = {supplier_id_label, supplier_name_label, supplier_phone_label,
-            supplier_email_address_label, supplier_city_label, supplier_street_label,
-            supplier_tax_number_label};
-
-        JTextField[] fields = {supplier_id_textfield, supplier_name_textfield, supplier_phone_textfield,
-            supplier_email_address_textfield, supplier_city_textfield, supplier_street_textfield,
-            supplier_tax_number_textfield};
 
         GridBagConstraints g = new GridBagConstraints();
         g.insets = new Insets(6, 8, 6, 8);
@@ -423,8 +414,12 @@ public class SupplierPanel extends javax.swing.JPanel {
     street = supplier_street_textfield.getText().trim();
     taxNumber = supplier_tax_number_textfield.getText().trim();
     
-    if(name.isEmpty() && phone.isEmpty() && email.isEmpty() && city.isEmpty() && street.isEmpty() && taxNumber.isEmpty())
+    if(name.isEmpty() && phone.isEmpty() && email.isEmpty() && city.isEmpty() && street.isEmpty() && taxNumber.isEmpty()){
+        
         JOptionPane.showMessageDialog(this, "Fields are requiered");
+        return;
+        
+    }
         
     try{
         
@@ -444,15 +439,23 @@ public class SupplierPanel extends javax.swing.JPanel {
     }
     
     catch(SQLException ex){
-        
-        if("23505".equals(ex.getSQLState()))
-        JOptionPane.showMessageDialog(this, "Tax Number already Exists", "Inserting Failure", JOptionPane.ERROR_MESSAGE);
 
-        else
-        JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);            
-        
+        if("23505".equals(ex.getSQLState())){
+
+            String msg = ex.getMessage();
+
+            if(msg.contains("uq_supplier_phone"))
+                JOptionPane.showMessageDialog(this, "This phone number already belongs to another supplier", "Failure", JOptionPane.ERROR_MESSAGE);
+            else if(msg.contains("tax_number"))   
+                JOptionPane.showMessageDialog(this, "This tax number already exists", "Failure", JOptionPane.ERROR_MESSAGE);
+            else
+                JOptionPane.showMessageDialog(this, "This record already exists", "Failure", JOptionPane.ERROR_MESSAGE);
+
+            return;
+        }
+
+        JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);
         return;
-        
     }
     
     catch(Exception ex){
@@ -660,15 +663,23 @@ public class SupplierPanel extends javax.swing.JPanel {
         }
         
         catch(SQLException ex){
-        
-            if("23505".equals(ex.getSQLState()))
-            JOptionPane.showMessageDialog(this, "Tax Number already Exists", "Updating Failure", JOptionPane.ERROR_MESSAGE);
 
-            else
-            JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);            
+            if("23505".equals(ex.getSQLState())){
 
+                String msg = ex.getMessage();
+
+                if(msg.contains("uq_supplier_phone"))
+                    JOptionPane.showMessageDialog(this, "This phone number already belongs to another supplier", "Failure", JOptionPane.ERROR_MESSAGE);
+                else if(msg.contains("tax_number"))      
+                    JOptionPane.showMessageDialog(this, "This tax number already exists", "Failure", JOptionPane.ERROR_MESSAGE);
+                else
+                    JOptionPane.showMessageDialog(this, "This record already exists", "Failure", JOptionPane.ERROR_MESSAGE);
+
+                return;
+            }
+
+            JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);
             return;
-        
         }
         
         catch(Exception ex){

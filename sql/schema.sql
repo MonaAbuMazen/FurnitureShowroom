@@ -13,7 +13,7 @@ supplier_id SERIAL PRIMARY KEY,
 supplier_first VARCHAR (30),
 supplier_middle VARCHAR (30),
 supplier_last VARCHAR (30),
-supplier_phone VARCHAR (15) NOT NULL,
+supplier_phone VARCHAR (15) NOT NULL UNIQUE,
 supplier_email_address VARCHAR (50),
 supplier_city VARCHAR (30) NOT NULL,
 supplier_street VARCHAR(30) NOT NULL,
@@ -53,7 +53,7 @@ warehouse_id SERIAL PRIMARY KEY,
 warehouse_city VARCHAR(30) NOT NULL,
 warehouse_street VARCHAR(30) NOT NULL,
 warehouse_building_No INT NOT NULL,
-warehouse_phone VARCHAR(15) NOT NULL
+warehouse_phone VARCHAR(15) NOT NULL UNIQUE
 
 );
 
@@ -501,3 +501,15 @@ INSERT INTO ORDER_DETAILS (furniture_id, order_id, ordered_color, ordered_size, 
 (5, 5, 'white', '6-Seater', 1, 4);
 
 --لهون
+
+--جديد 12/18/2026
+UPDATE WAREHOUSE SET warehouse_phone = '0568888881' WHERE warehouse_id = 1;
+UPDATE WAREHOUSE SET warehouse_phone = '0568888882' WHERE warehouse_id = 2;
+UPDATE WAREHOUSE SET warehouse_phone = '0568888883' WHERE warehouse_id = 3;
+UPDATE WAREHOUSE SET warehouse_phone = '0568888884' WHERE warehouse_id = 4;
+UPDATE WAREHOUSE SET warehouse_phone = '0568888885' WHERE warehouse_id = 5;
+
+ALTER TABLE SUPPLIER  ADD CONSTRAINT uq_supplier_phone  UNIQUE (supplier_phone);
+ALTER TABLE WAREHOUSE ADD CONSTRAINT uq_warehouse_phone UNIQUE (warehouse_phone);
+--لهون
+
