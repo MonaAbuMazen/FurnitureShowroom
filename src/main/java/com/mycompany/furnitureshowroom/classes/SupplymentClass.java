@@ -18,6 +18,7 @@ public class SupplymentClass {
     private int supplyment_id;
     private int supplier_id;
     private int furniture_id;
+    private int warehouse_id;
     private LocalDate request_date;
     private LocalDate supply_date;
     private String supplied_color;
@@ -29,12 +30,13 @@ public class SupplymentClass {
         
     }
 
-    public SupplymentClass(int supplyment_id, int supplier_id, int furniture_id, LocalDate request_date, LocalDate supply_date
-                       , String supplied_color, String supplied_size, int supplied_quantity, BigDecimal furniture_purchase_price){
-        
+    public SupplymentClass(int supplyment_id, int supplier_id, int furniture_id, int warehouse_id, LocalDate request_date, LocalDate supply_date
+                   , String supplied_color, String supplied_size, int supplied_quantity, BigDecimal furniture_purchase_price){
+
         this.supplyment_id = supplyment_id;
         this.supplier_id = supplier_id;
         this.furniture_id = furniture_id;
+        this.warehouse_id = warehouse_id;
         this.request_date = request_date;
         this.supply_date = supply_date;
         this.supplied_color = supplied_color;
@@ -42,14 +44,14 @@ public class SupplymentClass {
         this.supplied_quantity = supplied_quantity;
         this.furniture_purchase_price = furniture_purchase_price;
         
-        
     }
-    
-    public SupplymentClass(int supplier_id, int furniture_id, LocalDate request_date, LocalDate supply_date
+
+    public SupplymentClass(int supplier_id, int furniture_id, int warehouse_id, LocalDate request_date, LocalDate supply_date
                        , String supplied_color, String supplied_size, int supplied_quantity, BigDecimal furniture_purchase_price){
-        
+
         setSupplierId(supplier_id);
         setFurnitureId(furniture_id);
+        setWarehouseId(warehouse_id);
         setRequestDate(request_date);
         setSupplyDate(supply_date);
         setSuppliedColor(supplied_color);
@@ -112,6 +114,22 @@ public class SupplymentClass {
         
     }
     
+    public void setWarehouseId(int warehouse_id){
+        
+        if(warehouse_id == 0)
+            throw new IllegalArgumentException("Warehouse is required");
+        if(warehouse_id < 0)
+            throw new IllegalArgumentException("Warehouse ID must not be negative");
+        this.warehouse_id = warehouse_id;
+    
+    }
+
+    public int getWarehouseId(){
+        
+        return warehouse_id;
+    
+    }
+    
     public void setRequestDate(LocalDate request_date){
        
         if(request_date != null)
@@ -129,10 +147,10 @@ public class SupplymentClass {
     }
 
     public void setSupplyDate(LocalDate supply_date){
-        
-        if(supply_date != null && supply_date.isBefore(request_date))
-            throw new IllegalArgumentException("Supply Date cannot be before request date");           
-
+    
+        if(supply_date != null && request_date != null && supply_date.isBefore(request_date))
+        throw new IllegalArgumentException("Supply Date cannot be before request date");
+    
         this.supply_date = supply_date;
 
     }

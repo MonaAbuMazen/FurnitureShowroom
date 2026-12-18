@@ -47,13 +47,13 @@
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="inventory_size_textfield" min="-2" pref="150" max="-2" attributes="0"/>
-                          <Component id="inventory_current_quantity_textfield" min="-2" pref="150" max="-2" attributes="0"/>
-                          <Component id="invenotory_color_textfield" alignment="0" min="-2" pref="150" max="-2" attributes="0"/>
-                          <Component id="warehouse_id_textfield" alignment="0" min="-2" pref="150" max="-2" attributes="0"/>
-                          <Component id="furniture_id_textfield" alignment="0" min="-2" pref="150" max="-2" attributes="0"/>
-                          <Component id="inventory_id_textfield" alignment="0" min="-2" pref="150" max="-2" attributes="0"/>
-                          <Component id="inventory_selling_price_textfield" min="-2" pref="150" max="-2" attributes="0"/>
+                          <Component id="inventory_current_quantity_textfield" min="-2" pref="200" max="-2" attributes="0"/>
+                          <Component id="inventory_id_textfield" alignment="0" min="-2" pref="200" max="-2" attributes="0"/>
+                          <Component id="inventory_selling_price_textfield" min="-2" pref="200" max="-2" attributes="0"/>
+                          <Component id="furniture_combo" min="-2" pref="200" max="-2" attributes="0"/>
+                          <Component id="warehouse_combo" min="-2" pref="200" max="-2" attributes="0"/>
+                          <Component id="color_combo" min="-2" pref="200" max="-2" attributes="0"/>
+                          <Component id="size_combo" min="-2" pref="200" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="jScrollPane1" min="-2" pref="1099" max="-2" attributes="0"/>
@@ -79,42 +79,42 @@
                   <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="inventory_id_label" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="inventory_id_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="inventory_id_textfield" alignment="3" min="-2" pref="29" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="furniture_id_label" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="furniture_id_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="furniture_combo" alignment="3" min="-2" pref="29" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="warehouse_id_label" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="warehouse_id_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="warehouse_combo" alignment="3" min="-2" pref="29" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="inventory_color_label" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="invenotory_color_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="color_combo" alignment="3" min="-2" pref="29" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="inventory_size_label" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="inventory_size_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="size_combo" alignment="3" min="-2" pref="29" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="inventory_current_quantity_label" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="inventory_current_quantity_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="inventory_current_quantity_textfield" alignment="3" min="-2" pref="29" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="inventory_selling_price" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="inventory_selling_price_textfield" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="inventory_selling_price_textfield" alignment="3" min="-2" pref="29" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                   <Component id="jScrollPane1" alignment="1" min="-2" pref="290" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace max="32767" attributes="0"/>
+              <EmptySpace pref="56" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -133,7 +133,7 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Times New Roman" size="18" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Furniture ID"/>
+        <Property name="text" type="java.lang.String" value="Furniture"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="warehouse_id_label">
@@ -141,7 +141,7 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Times New Roman" size="18" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Warehouse ID"/>
+        <Property name="text" type="java.lang.String" value="Warehouse"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="inventory_color_label">
@@ -173,7 +173,7 @@
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Times New Roman" size="18" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Furniture Selling Price"/>
+        <Property name="text" type="java.lang.String" value="Inventory Price"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="inventory_id_textfield">
@@ -184,46 +184,6 @@
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="inventory_id_textfieldActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="javax.swing.JTextField" name="furniture_id_textfield">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Calibri" size="14" style="1"/>
-        </Property>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="furniture_id_textfieldActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="javax.swing.JTextField" name="warehouse_id_textfield">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Calibri" size="14" style="1"/>
-        </Property>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="warehouse_id_textfieldActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="javax.swing.JTextField" name="invenotory_color_textfield">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Calibri" size="14" style="1"/>
-        </Property>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="invenotory_color_textfieldActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="javax.swing.JTextField" name="inventory_size_textfield">
-      <Properties>
-        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="Calibri" size="14" style="1"/>
-        </Property>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="inventory_size_textfieldActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="inventory_current_quantity_textfield">
@@ -293,13 +253,13 @@
             </Property>
             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
               <Table columnCount="7" rowCount="5">
-                <Column editable="true" title="Inventory ID" type="java.lang.String"/>
-                <Column editable="true" title="Furniture ID" type="java.lang.String"/>
-                <Column editable="true" title="Warehouse ID" type="java.lang.String"/>
-                <Column editable="true" title="Inventory Color" type="java.lang.String"/>
-                <Column editable="true" title="Inventory Size" type="java.lang.String"/>
-                <Column editable="true" title="Inventory Current Quantity" type="java.lang.Integer"/>
-                <Column editable="true" title="Furniture Selling Price" type="java.lang.Integer"/>
+                <Column editable="false" title="Inventory ID" type="java.lang.String"/>
+                <Column editable="false" title="Furniture" type="java.lang.Object"/>
+                <Column editable="false" title="Warehouse" type="java.lang.String"/>
+                <Column editable="false" title="Color" type="java.lang.String"/>
+                <Column editable="false" title="Size" type="java.lang.String"/>
+                <Column editable="false" title="Current Quantity" type="java.lang.Integer"/>
+                <Column editable="false" title="Price" type="java.lang.Integer"/>
               </Table>
             </Property>
           </Properties>
@@ -310,6 +270,58 @@
       </SubComponents>
     </Container>
     <Component class="javax.swing.JButton" name="inventory_to_home_button">
+    </Component>
+    <Component class="javax.swing.JComboBox" name="furniture_combo">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="0"/>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="warehouse_combo">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="0"/>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="color_combo">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="0"/>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="size_combo">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Times New Roman" size="18" style="1"/>
+        </Property>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="0"/>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
     </Component>
   </SubComponents>
 </Form>
