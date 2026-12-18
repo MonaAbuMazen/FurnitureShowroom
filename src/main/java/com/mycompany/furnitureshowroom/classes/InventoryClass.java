@@ -16,9 +16,10 @@ public class InventoryClass {
     private int furniture_id;
     private int warehouse_id;
     private String inventory_color;
-    private String inventoy_size;
-    private int inventory_current_quantity;
-    private BigDecimal furniture_selling_price;
+   private String inventory_size;
+    //private int inventory_current_quantity;   --> is not exist now 18/12
+   // private BigDecimal furniture_selling_price;
+    private BigDecimal inventorySellingPrice;
     
     public InventoryClass(){
         

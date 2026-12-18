@@ -70,7 +70,7 @@ public class SupplierClass {
             throw new IllegalArgumentException("Supplier Name is required");
 
         if(!supplier_name.matches("[\\p{L}\\d _.'&-]+"))
-            throw new IllegalArgumentException("Supplier Name must not contain digits or symbals");
+            throw new IllegalArgumentException("Supplier Name must not contain digits or symbols");
 
         this.supplier_name = supplier_name;
 
@@ -126,7 +126,7 @@ public class SupplierClass {
             throw new IllegalArgumentException("Supplier City is required");
 
         if(!supplier_city.matches("[\\p{L} .'-]+"))
-            throw new IllegalArgumentException("Supplier City must not contain digits or symbals");
+            throw new IllegalArgumentException("Supplier City must not contain digits or symbols");
 
         this.supplier_city = supplier_city;
 
@@ -144,7 +144,7 @@ public class SupplierClass {
             throw new IllegalArgumentException("Supplier street is required");
 
         if(!supplier_street.matches("[\\p{L}\\d _.,'/-]+"))
-            throw new IllegalArgumentException("Supplier street must not contain digits or symbals");
+            throw new IllegalArgumentException("Supplier street must not contain digits or symbols");
 
         this.supplier_street = supplier_street;
 

@@ -7,19 +7,21 @@ public class OrderDetailsClass {
     private String orderedColor;
     private String orderedSize;
     private int orderedQuantity;
+    private int warehouseId;
 
     public OrderDetailsClass() {
     }
 
     public OrderDetailsClass(int furnitureId, int orderId,
             String orderedColor, String orderedSize,
-            int orderedQuantity) {
+            int orderedQuantity,int warehouseId) {
 
         this.furnitureId = furnitureId;
         this.orderId = orderId;
         this.orderedColor = orderedColor;
         this.orderedSize = orderedSize;
         this.orderedQuantity = orderedQuantity;
+        this.warehouseId = warehouseId;
     }
 
     public int getFurnitureId() {
@@ -61,4 +63,13 @@ public class OrderDetailsClass {
     public void setOrderedQuantity(int orderedQuantity) {
         this.orderedQuantity = orderedQuantity;
     }
+    
+    public int getWarehouseId() {
+    return warehouseId;
+}
+
+public void setWarehouseId(int warehouseId) {
+    this.warehouseId = warehouseId;
+}
+
 }

@@ -181,14 +181,14 @@ private JPanel createContentArea() {
     pagesContainer.add(orderFormPanel, "newOrder");
 
     pagesContainer.add(
-        createPlaceholderPage("Installments page"),
+        new InstallmentsPanel(),
         "installments"
-    );
+);
 
     pagesContainer.add(
-        createPlaceholderPage("Deliveries page"),
-        "deliveries"
-    );
+    new DeliveriesPanel(),
+    "deliveries"
+);
 
     contentArea.add(pagesContainer, BorderLayout.CENTER);
 
