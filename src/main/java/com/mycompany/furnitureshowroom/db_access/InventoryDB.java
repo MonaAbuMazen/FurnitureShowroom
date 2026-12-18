@@ -47,13 +47,10 @@ public class InventoryDB {
     
     }
 
-    public List<InventoryClass> searchInventory(int supplymentId, int furnitureId, int warehouseId,
-                                                String color, String size) throws Exception, SQLException {
+    public List<InventoryClass> searchInventory(int furnitureId, int warehouseId,
+                                            String color, String size) throws Exception, SQLException {
 
         String sql = BASE + "WHERE "
-            + "(? = 0 OR EXISTS (SELECT 1 FROM SUPPLYMENT sp WHERE sp.supplyment_id = ? "
-            + "                  AND sp.furniture_id = i.furniture_id AND sp.warehouse_id = i.warehouse_id "
-            + "                  AND sp.supplied_color = i.inventory_color AND sp.supplied_size = i.inventory_size)) AND "
             + "(? = 0 OR i.furniture_id = ?) AND "
             + "(? = 0 OR i.warehouse_id = ?) AND "
             + "(? = '' OR i.inventory_color = ?) AND "
@@ -65,27 +62,23 @@ public class InventoryDB {
         try(Connection c = new JDBConnection().getConnection();
             PreparedStatement ps = c.prepareStatement(sql)){
 
-            ps.setInt(1, supplymentId);
-            ps.setInt(2, supplymentId);
-            ps.setInt(3, furnitureId);
-            ps.setInt(4, furnitureId);
-            ps.setInt(5, warehouseId);
-            ps.setInt(6, warehouseId);
-            ps.setString(7, color);
-            ps.setString(8, color);
-            ps.setString(9, size);
-            ps.setString(10, size);
+            ps.setInt(1, furnitureId);
+            ps.setInt(2, furnitureId);
+            ps.setInt(3, warehouseId);
+            ps.setInt(4, warehouseId);
+            ps.setString(5, color);
+            ps.setString(6, color);
+            ps.setString(7, size);
+            ps.setString(8, size);
 
             try(ResultSet r = ps.executeQuery()){
-                
                 while(r.next())
                     list.add(map(r));
-            
             }
         }
         
         return list;
-    
+  
     }
 
     public int updateSellingPrice(int inventoryId, int price) throws Exception, SQLException {
