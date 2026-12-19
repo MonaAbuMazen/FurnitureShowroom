@@ -76,7 +76,6 @@ public class InventoryDB {
                     list.add(map(r));
             }
         }
-        
         return list;
   
     }
