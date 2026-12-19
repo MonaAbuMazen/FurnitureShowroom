@@ -400,6 +400,9 @@ public class WarehousePanel extends javax.swing.JPanel {
     
     catch(SQLException ex){
         
+        if ("22001".equals(ex.getSQLState()))
+                JOptionPane.showMessageDialog(this, "A value is too long", "Failure", JOptionPane.ERROR_MESSAGE);
+
         JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);            
         return;
         
@@ -591,7 +594,10 @@ public class WarehousePanel extends javax.swing.JPanel {
                 if(msg.contains("uq_warehouse_phone"))
                     JOptionPane.showMessageDialog(this, "This phone number already belongs to another warehouse", "Failure", JOptionPane.ERROR_MESSAGE);DefaultTableModel table = (DefaultTableModel) warehouse_show_table.getModel();
             
-            }             
+            } 
+
+            else if ("22001".equals(ex.getSQLState()))
+                JOptionPane.showMessageDialog(this, "A value is too long", "Failure", JOptionPane.ERROR_MESSAGE);            
             
             return;
         

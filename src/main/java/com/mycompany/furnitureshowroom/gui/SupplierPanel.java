@@ -453,6 +453,9 @@ public class SupplierPanel extends javax.swing.JPanel {
 
             return;
         }
+        
+        else if ("22001".equals(ex.getSQLState()))
+                JOptionPane.showMessageDialog(this, "A value is too long", "Failure", JOptionPane.ERROR_MESSAGE);
 
         JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);
         return;
@@ -677,6 +680,10 @@ public class SupplierPanel extends javax.swing.JPanel {
 
                 return;
             }
+            
+            else if ("22001".equals(ex.getSQLState()))
+                JOptionPane.showMessageDialog(this, "A value is too long", "Failure", JOptionPane.ERROR_MESSAGE);
+            
 
             JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);
             return;

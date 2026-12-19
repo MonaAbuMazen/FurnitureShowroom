@@ -64,6 +64,8 @@ public class WarehouseClass {
         if(!warehouse_city.matches("[\\p{L}\\d _.'&-]+"))
             throw new IllegalArgumentException("City must not contain digits or symbols");
 
+        Validator.checkLength(warehouse_city, 30, "Warehouse city");
+
        this.warehouse_city = warehouse_city;
        
    }
@@ -81,6 +83,8 @@ public class WarehouseClass {
 
         if(!warehouse_street.matches("[\\p{L}\\d _.'&-]+"))
             throw new IllegalArgumentException("Street must not contain digits or symbols");
+
+        Validator.checkLength(warehouse_street, 30, "Warehouse street");
 
        this.warehouse_street = warehouse_street;
        

@@ -124,6 +124,8 @@ public class EmployeeClass {
 
     public void setEmployeeFirstName(String name){
         
+        Validator.checkLength(name, 30, "First name");
+
         this.employee_first_name = checkName(name, "First name");
     
     }
@@ -136,6 +138,8 @@ public class EmployeeClass {
 
     public void setEmployeeMiddleName(String name){
         
+        Validator.checkLength(name, 30, "Middle name");
+
         this.employee_middle_name = checkName(name, "Middle name");
     
     }
@@ -148,6 +152,8 @@ public class EmployeeClass {
 
     public void setEmployeeLastName(String name){
         
+        Validator.checkLength(name, 30, "Last name");
+
         this.employee_last_name = checkName(name, "Last name");
     
     }
@@ -178,6 +184,8 @@ public class EmployeeClass {
         if(!city.matches("[\\p{L}\\d _.'&-]+"))
             throw new IllegalArgumentException("City must not contain symbols");
         
+        Validator.checkLength(city, 30, "City");
+
         this.employee_city = city;
     
     }
@@ -195,6 +203,8 @@ public class EmployeeClass {
         if(!street.matches("[\\p{L}\\d _.'&-]+"))
             throw new IllegalArgumentException("Street must not contain symbols");
         
+        Validator.checkLength(street, 30, "Street");
+
         this.employee_street = street;
     
     }
@@ -231,6 +241,8 @@ public class EmployeeClass {
         if(!email.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$"))
             throw new IllegalArgumentException("Email format is not valid");
         
+        Validator.checkLength(email, 50, "Email");
+
         this.employee_email_address = email;
     
     }

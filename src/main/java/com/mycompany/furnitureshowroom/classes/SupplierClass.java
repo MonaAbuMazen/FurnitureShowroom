@@ -72,6 +72,8 @@ public class SupplierClass {
         if(!supplier_name.matches("[\\p{L}\\d _.'&-]+"))
             throw new IllegalArgumentException("Supplier Name must not contain digits or symbols");
 
+        Validator.checkLength(supplier_name, 30, "Supplier name");
+
         this.supplier_name = supplier_name;
 
     }
@@ -110,6 +112,8 @@ public class SupplierClass {
         if(!supplier_email_address.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$"))
             throw new IllegalArgumentException("Invalid Email Address");
 
+        Validator.checkLength(supplier_email_address, 50, "Supplier email");
+        
         this.supplier_email_address = supplier_email_address;
 
 }
@@ -127,6 +131,8 @@ public class SupplierClass {
 
         if(!supplier_city.matches("[\\p{L} .'-]+"))
             throw new IllegalArgumentException("Supplier City must not contain digits or symbols");
+
+        Validator.checkLength(supplier_city, 30, "Supplier city");
 
         this.supplier_city = supplier_city;
 
@@ -146,6 +152,8 @@ public class SupplierClass {
         if(!supplier_street.matches("[\\p{L}\\d _.,'/-]+"))
             throw new IllegalArgumentException("Supplier street must not contain digits or symbols");
 
+        Validator.checkLength(supplier_street, 30, "Supplier street");
+                
         this.supplier_street = supplier_street;
 
     }

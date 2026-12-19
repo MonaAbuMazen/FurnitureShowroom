@@ -118,8 +118,10 @@ public class SupplymentClass {
         
         if(warehouse_id == 0)
             throw new IllegalArgumentException("Warehouse is required");
+        
         if(warehouse_id < 0)
             throw new IllegalArgumentException("Warehouse ID must not be negative");
+        
         this.warehouse_id = warehouse_id;
     
     }
@@ -169,6 +171,8 @@ public class SupplymentClass {
         if(!supplied_color.matches("[\\p{L} ]+"))
             throw new IllegalArgumentException("Supplier color cannot contain digits or symbols");
 
+        Validator.checkLength(supplied_color, 30, "Color");
+
         this.supplied_color = supplied_color;
 
     }
@@ -184,8 +188,10 @@ public class SupplymentClass {
         if(supplied_size == null || supplied_size.isEmpty())
             throw new IllegalArgumentException("Supplier Size is required");
         
-         if(!supplied_size.matches("[\\p{L}\\d x.×-]+"))
+        if(!supplied_size.matches("[\\p{L}\\d x.×-]+"))
             throw new IllegalArgumentException("Supplier Size cannot contain symbols");
+
+        Validator.checkLength(supplied_size, 30, "Size");
 
         this.supplied_size = supplied_size;
 

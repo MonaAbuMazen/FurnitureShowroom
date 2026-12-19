@@ -706,6 +706,10 @@ public class SupplymentPanel extends javax.swing.JPanel {
     catch (SQLException ex) {
         if ("23503".equals(ex.getSQLState()))
             JOptionPane.showMessageDialog(this, "Supplier ID or Furniture ID does not exist", "Failure", JOptionPane.ERROR_MESSAGE);
+        
+        else if ("22001".equals(ex.getSQLState()))
+                JOptionPane.showMessageDialog(this, "A value is too long", "Failure", JOptionPane.ERROR_MESSAGE);
+            
         else
             JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);
     }
@@ -850,6 +854,11 @@ public class SupplymentPanel extends javax.swing.JPanel {
     catch (SQLException ex) {
         if ("23503".equals(ex.getSQLState()))
             JOptionPane.showMessageDialog(this, "Supplier ID or Furniture ID does not exist", "Failure", JOptionPane.ERROR_MESSAGE);
+        
+        else if ("22001".equals(ex.getSQLState()))
+                JOptionPane.showMessageDialog(this, "A value is too long", "Failure", JOptionPane.ERROR_MESSAGE);
+            
+        
         else
             JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);
     }
