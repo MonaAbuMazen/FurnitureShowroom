@@ -512,3 +512,7 @@ CREATE TRIGGER trg_add_inventory AFTER INSERT OR UPDATE ON SUPPLYMENT
 FOR EACH ROW EXECUTE FUNCTION add_inventory_row();
 --لهون
 
+--جديد 12/19/2026
+TRUNCATE INVENTORY RESTART IDENTITY;
+UPDATE SUPPLYMENT SET supplied_color = supplied_color;
+--لهون
