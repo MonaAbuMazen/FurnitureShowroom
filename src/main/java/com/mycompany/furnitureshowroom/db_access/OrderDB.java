@@ -10,54 +10,71 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.sql.Types;
 import java.util.ArrayList;
+import java.sql.SQLException;
 
 public class OrderDB {
 
-    public int insertOrder(OrderClass order) {
+   
+// Standalone insertion method (kept for existing uses).
+public int insertOrder(OrderClass order) {
 
-        String qry = "INSERT INTO ORDERS "
-                + "(customer_id, order_date, order_payment_type, "
-                + "order_receiving_type, discount_rate) "
-                + "VALUES (?, ?, ?, ?, ?)";
+    try (Connection con = JDBConnection.getConnection()) {
+        return insertOrder(con, order);
 
-        try (Connection con = JDBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(
-                     qry, Statement.RETURN_GENERATED_KEYS)) {
-
-            ps.setInt(1, order.getCustomerId());
-
-            if (order.getOrderDate() == null) {
-                ps.setNull(2, Types.DATE);
-            } else {
-                ps.setDate(2, java.sql.Date.valueOf(order.getOrderDate()));   //getOrderDate():returns a date of type local date,
-            }                                                                 //but in postegresql we should insert java.sql.Date type,
-                                                                              //so we convert the local type into java.sql.Date type.
-            ps.setString(3, order.getOrderPaymentType());                     // <in the order class we have the date type of localDate type>.
-            ps.setString(4, order.getOrderReceivingType());
-            ps.setBigDecimal(5, order.getDiscountRate());
-
-            int rowsAffected = ps.executeUpdate();        
-
-            if (rowsAffected == 1) {    //we wanna return the order ID to use it later.
-
-                try (ResultSet rs = ps.getGeneratedKeys()) {   //getGeneratedKeys() -> it returns a resultSet type containing 
-                                                               //the keys generated for the used prepared statement (here for ps). 
-                    if (rs.next()) {
-                        int generatedOrderId = rs.getInt(1);
-
-                        order.setOrderId(generatedOrderId);
-
-                        return generatedOrderId;
-                    }
-                }
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
+    } catch (Exception e) {
+        e.printStackTrace();
         return -1;
     }
+}
+
+
+// Transaction-aware insertion method.
+// Uses the connection supplied by the caller without closing it.
+public int insertOrder(Connection con, OrderClass order)
+        throws SQLException {
+
+    String qry = "INSERT INTO ORDERS "
+            + "(customer_id, order_date, order_payment_type, "
+            + "order_receiving_type, discount_rate) "
+            + "VALUES (?, ?, ?, ?, ?)";
+
+    try (PreparedStatement ps = con.prepareStatement(
+            qry, Statement.RETURN_GENERATED_KEYS)) {
+
+        ps.setInt(1, order.getCustomerId());
+
+        if (order.getOrderDate() == null) {
+            ps.setNull(2, Types.DATE);
+        } else {
+            ps.setDate(2, java.sql.Date.valueOf(order.getOrderDate()));
+        }
+
+        ps.setString(3, order.getOrderPaymentType());
+        ps.setString(4, order.getOrderReceivingType());
+        ps.setBigDecimal(5, order.getDiscountRate());
+
+        int rowsAffected = ps.executeUpdate();
+
+        if (rowsAffected != 1) {
+            throw new SQLException("Failed to insert order.");
+        }
+
+        try (ResultSet rs = ps.getGeneratedKeys()) {
+
+            if (rs.next()) {
+
+                int generatedOrderId = rs.getInt(1);
+
+                order.setOrderId(generatedOrderId);
+
+                return generatedOrderId;
+            }
+        }
+
+        throw new SQLException("Failed to retrieve generated order ID.");
+    }
+}
+
     
     
 public OrderClass getOrderById(int orderId) {

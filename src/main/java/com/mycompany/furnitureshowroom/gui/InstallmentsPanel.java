@@ -1,4 +1,3 @@
-
 package com.mycompany.furnitureshowroom.gui;
 
 import java.awt.BorderLayout;
@@ -12,17 +11,28 @@ import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import java.awt.Component;
 
+import java.util.ArrayList;
+import java.time.LocalDate;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
 import com.toedter.calendar.JDateChooser;
 
+import com.mycompany.furnitureshowroom.classes.InstallmentPaymentClass;
+import com.mycompany.furnitureshowroom.db_access.InstallmentDB;
+import com.mycompany.furnitureshowroom.db_access.InstallmentPaymentDB;
+
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+
+
 public class InstallmentsPanel extends JPanel {
 
-    // Shared project colors.
+    private String selectedStatusFilter = null;
+
     private static final Color TEXT_COLOR = UITheme.TEXT_COLOR;
 
-    // Main sections.
     private final JPanel plansSection =
             new JPanel(new BorderLayout(8, 8));
 
@@ -59,9 +69,9 @@ public class InstallmentsPanel extends JPanel {
             new JTextField(10);
 
 
-    // Plan action buttons.
-    private final JButton addInstallmentButton =
-            new JButton("Add Installment");
+    // =========================================
+    // PLAN ACTION BUTTONS
+    // =========================================
 
     private final JButton updateInstallmentButton =
             new JButton("Update");
@@ -153,15 +163,11 @@ public class InstallmentsPanel extends JPanel {
             new JTextField(10);
 
 
-    // Payment action buttons.
+    // Only adding a payment is allowed.
+    // Recorded payments cannot be edited or deleted.
+
     private final JButton addPaymentButton =
             new JButton("Add Payment");
-
-    private final JButton updatePaymentButton =
-            new JButton("Update");
-
-    private final JButton deletePaymentButton =
-            new JButton("Delete");
 
 
     // =========================================
@@ -190,62 +196,82 @@ public class InstallmentsPanel extends JPanel {
     // CONSTRUCTOR
     // =========================================
 
-  
-public InstallmentsPanel() {
+    public InstallmentsPanel() {
 
-    setLayout(new BorderLayout());
-    setBackground(UITheme.BACKGROUND);
+        setLayout(new BorderLayout());
+        setBackground(UITheme.BACKGROUND);
 
-    // Build both sections.
-    buildPlansSection();
-    buildPaymentsSection();
+        buildPlansSection();
+        buildPaymentsSection();
 
-    // Main content holds both sections vertically.
-    JPanel pageContent = new JPanel();
+        JPanel pageContent = new JPanel();
 
-    pageContent.setLayout(
-            new BoxLayout(pageContent, BoxLayout.Y_AXIS)
-    );
+        pageContent.setLayout(
+                new BoxLayout(pageContent, BoxLayout.Y_AXIS)
+        );
 
-    pageContent.setBackground(UITheme.BACKGROUND);
+        pageContent.setBackground(UITheme.BACKGROUND);
 
-    pageContent.setBorder(
-            BorderFactory.createEmptyBorder(8, 8, 8, 8)
-    );
+        pageContent.setBorder(
+                BorderFactory.createEmptyBorder(8, 8, 8, 8)
+        );
 
-    // Keep both sections aligned and displayed.
-    plansSection.setAlignmentX(Component.LEFT_ALIGNMENT);
-    paymentsSection.setAlignmentX(Component.LEFT_ALIGNMENT);
+        plansSection.setAlignmentX(Component.LEFT_ALIGNMENT);
+        paymentsSection.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    pageContent.add(plansSection);
-    pageContent.add(Box.createVerticalStrut(12));
-    pageContent.add(paymentsSection);
+        pageContent.add(plansSection);
+        pageContent.add(Box.createVerticalStrut(12));
+        pageContent.add(paymentsSection);
 
-    // The entire page gets its own vertical scrollbar.
-    JScrollPane pageScrollPane = new JScrollPane(pageContent);
+        JScrollPane pageScrollPane =
+                new JScrollPane(pageContent);
 
-    pageScrollPane.setVerticalScrollBarPolicy(
-            ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED
-    );
+        pageScrollPane.setVerticalScrollBarPolicy(
+                ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED
+        );
 
-    pageScrollPane.setHorizontalScrollBarPolicy(
-            ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
-    );
+        pageScrollPane.setHorizontalScrollBarPolicy(
+                ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER
+        );
 
-    pageScrollPane.setBorder(null);
+        pageScrollPane.setBorder(null);
 
-    pageScrollPane.getViewport().setBackground(
-            UITheme.BACKGROUND
-    );
+        pageScrollPane.getViewport().setBackground(
+                UITheme.BACKGROUND
+        );
 
-    pageScrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        pageScrollPane.getVerticalScrollBar().setUnitIncrement(16);
 
-    add(pageScrollPane, BorderLayout.CENTER);
+        add(pageScrollPane, BorderLayout.CENTER);
 
-    // Payment controls are disabled until a plan is selected.
-    // The payment section and its table remain visible.
-    setPaymentControlsEnabled(false);
-}
+        setPaymentControlsEnabled(false);
+
+        configurePlanTableLoading();
+
+        // Add payment listener.
+        addPaymentButton.addActionListener(
+                e -> addPayment()
+        );
+
+        // Update installment plan listener.
+        updateInstallmentButton.addActionListener(
+                e -> updateSelectedInstallment()
+        );
+
+        // Delete installment plan listener.
+        deleteInstallmentButton.addActionListener(
+                e -> deleteSelectedInstallment()
+        );
+
+        // Refresh installment data whenever the page is shown again.
+        addComponentListener(new ComponentAdapter() {
+
+            @Override
+            public void componentShown(ComponentEvent e) {
+                refreshInstallments();
+            }
+        });
+    }
 
 
     // =========================================
@@ -265,7 +291,6 @@ public InstallmentsPanel() {
 
         UITheme.styleLabel(sectionTitle);
 
-        // Groups the form, buttons, search and filters together.
         JPanel topPanel = new JPanel(
                 new BorderLayout(0, 8)
         );
@@ -303,7 +328,6 @@ public InstallmentsPanel() {
                 BorderLayout.NORTH
         );
 
-        // The table fills the remaining height of this section.
         plansSection.add(
                 createPlansTable(),
                 BorderLayout.CENTER
@@ -315,99 +339,102 @@ public InstallmentsPanel() {
     // INSTALLMENT PLAN FORM
     // =========================================
 
-   private JPanel createPlanForm() {
+    private JPanel createPlanForm() {
 
-    JPanel fieldsPanel = new JPanel(new GridBagLayout());
-    fieldsPanel.setOpaque(false);
+        JPanel fieldsPanel =
+                new JPanel(new GridBagLayout());
 
-    // Automatically generated or calculated fields.
-    installmentIdField.setEditable(false);
-    customerNameField.setEditable(false);
-    monthlyPaymentField.setEditable(false);
-    installmentStatusField.setEditable(false);
+        fieldsPanel.setOpaque(false);
 
-    // Control the preferred widths of text fields.
-    installmentIdField.setColumns(6);
-    customerNameField.setColumns(18);
-    totalInstallmentsField.setColumns(6);
-    downPaymentField.setColumns(8);
-    monthlyPaymentField.setColumns(9);
-    installmentStatusField.setColumns(8);
+        installmentIdField.setEditable(false);
+        customerNameField.setEditable(false);
+        monthlyPaymentField.setEditable(false);
+        installmentStatusField.setEditable(false);
 
-    UITheme.styleTextField(installmentIdField);
-    UITheme.styleTextField(customerNameField);
-    UITheme.styleTextField(totalInstallmentsField);
-    UITheme.styleTextField(downPaymentField);
-    UITheme.styleTextField(monthlyPaymentField);
-    UITheme.styleTextField(installmentStatusField);
+        installmentIdField.setColumns(6);
+        customerNameField.setColumns(18);
+        totalInstallmentsField.setColumns(6);
+        downPaymentField.setColumns(8);
+        monthlyPaymentField.setColumns(9);
+        installmentStatusField.setColumns(8);
 
-    UITheme.styleComboBox(orderIdComboBox);
+        UITheme.styleTextField(installmentIdField);
+        UITheme.styleTextField(customerNameField);
+        UITheme.styleTextField(totalInstallmentsField);
+        UITheme.styleTextField(downPaymentField);
+        UITheme.styleTextField(monthlyPaymentField);
+        UITheme.styleTextField(installmentStatusField);
 
-    // Controls the initial width of the Order ID combo box.
-    orderIdComboBox.setPrototypeDisplayValue("000000");
+        UITheme.styleComboBox(orderIdComboBox);
 
-    finalDateDueChooser.setDateFormatString("dd/MM/yyyy");
-    finalDateDueChooser.setPreferredSize(
-            new Dimension(140, 36)
-    );
+        orderIdComboBox.setPrototypeDisplayValue("000000");
 
-    String[][] labels = {
-        {
-            "Installment ID",
-            "Order ID",
-            "Customer Name",
-            "Total Installments (Months)"
-        },
-        {
-            "Down Payment",
-            "Monthly Payment (Calculated)",
-            "Final Date Due",
-            "Installment Status"
+        // Order ID is displayed from the selected plan.
+        orderIdComboBox.setEnabled(false);
+
+        styleDateChooser(finalDateDueChooser);
+
+        String[][] labels = {
+            {
+                "Installment ID",
+                "Order ID",
+                "Customer Name",
+                "Total Installments (Months)"
+            },
+            {
+                "Down Payment",
+                "Monthly Payment (Calculated)",
+                "Final Date Due",
+                "Installment Status"
+            }
+        };
+
+        JComponent[][] inputs = {
+            {
+                installmentIdField,
+                orderIdComboBox,
+                customerNameField,
+                totalInstallmentsField
+            },
+            {
+                downPaymentField,
+                monthlyPaymentField,
+                finalDateDueChooser,
+                installmentStatusField
+            }
+        };
+
+        double[] columnWeights = {0.7, 0.85, 1.65, 1.0};
+
+        GridBagConstraints gbc =
+                new GridBagConstraints();
+
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.NORTHWEST;
+        gbc.insets = new Insets(0, 0, 10, 12);
+        gbc.weighty = 0;
+
+        for (int row = 0; row < 2; row++) {
+
+            for (int col = 0; col < 4; col++) {
+
+                gbc.gridx = col;
+                gbc.gridy = row;
+                gbc.weightx = columnWeights[col];
+
+                fieldsPanel.add(
+                        createFieldGroup(
+                                labels[row][col],
+                                inputs[row][col]
+                        ),
+                        gbc
+                );
+            }
         }
-    };
 
-    JComponent[][] inputs = {
-        {
-            installmentIdField,
-            orderIdComboBox,
-            customerNameField,
-            totalInstallmentsField
-        },
-        {
-            downPaymentField,
-            monthlyPaymentField,
-            finalDateDueChooser,
-            installmentStatusField
-        }
-    };
-
-    // Customer Name gets more width than ID and number fields.
-    double[] columnWeights = {0.7, 0.85, 1.65, 1.0};
-
-    GridBagConstraints gbc = new GridBagConstraints();
-
-    gbc.fill = GridBagConstraints.HORIZONTAL;
-    gbc.anchor = GridBagConstraints.NORTHWEST;
-    gbc.insets = new Insets(0, 0, 10, 12);
-    gbc.weighty = 0;
-
-    for (int row = 0; row < 2; row++) {
-
-        for (int col = 0; col < 4; col++) {
-
-            gbc.gridx = col;
-            gbc.gridy = row;
-            gbc.weightx = columnWeights[col];
-
-            fieldsPanel.add(
-                    createFieldGroup(labels[row][col], inputs[row][col]),
-                    gbc
-            );
-        }
+        return fieldsPanel;
     }
 
-    return fieldsPanel;
-}
 
     // =========================================
     // PLAN ACTION BUTTONS
@@ -421,15 +448,12 @@ public InstallmentsPanel() {
 
         panel.setOpaque(false);
 
-        styleActionButton(addInstallmentButton);
         styleActionButton(updateInstallmentButton);
         styleActionButton(deleteInstallmentButton);
 
-        // Update and Delete require an existing selected plan.
         updateInstallmentButton.setEnabled(false);
         deleteInstallmentButton.setEnabled(false);
 
-        panel.add(addInstallmentButton);
         panel.add(updateInstallmentButton);
         panel.add(deleteInstallmentButton);
 
@@ -482,9 +506,6 @@ public InstallmentsPanel() {
                 e -> setActiveFilter(overdueButton)
         );
 
-        // No All button is needed.
-        // All plans will be displayed automatically at startup.
-
         panel.add(
                 searchField,
                 BorderLayout.CENTER
@@ -519,6 +540,14 @@ public InstallmentsPanel() {
                 ListSelectionModel.SINGLE_SELECTION
         );
 
+        plansTable.getSelectionModel()
+                .addListSelectionListener(e -> {
+
+            if (!e.getValueIsAdjusting()) {
+                loadSelectedPlan();
+            }
+        });
+
         JScrollPane scrollPane =
                 new JScrollPane(plansTable);
 
@@ -540,10 +569,10 @@ public InstallmentsPanel() {
                 UITheme.FIELD_BACKGROUND
         );
 
-        // This preferred size belongs only to the plans table.
-      scrollPane.setPreferredSize(
-        new Dimension(1, 100)
-);
+        scrollPane.setPreferredSize(
+                new Dimension(1, 100)
+        );
+
         panel.add(
                 scrollPane,
                 BorderLayout.CENTER
@@ -565,7 +594,6 @@ public InstallmentsPanel() {
                 new BorderLayout(8, 8)
         );
 
-        // Section heading.
         JPanel headingPanel = new JPanel(
                 new BorderLayout(0, 3)
         );
@@ -603,8 +631,6 @@ public InstallmentsPanel() {
                 BorderLayout.CENTER
         );
 
-
-        // Payment information and action controls.
         JPanel controlsPanel = new JPanel();
 
         controlsPanel.setLayout(
@@ -621,8 +647,6 @@ public InstallmentsPanel() {
 
         controlsPanel.add(createPaymentActionButtons());
 
-
-        // Keeps the payment controls above the history table.
         JPanel topPanel = new JPanel(
                 new BorderLayout(0, 6)
         );
@@ -644,8 +668,6 @@ public InstallmentsPanel() {
                 BorderLayout.NORTH
         );
 
-        // The payments table is ALWAYS displayed.
-        // Only its data changes when another plan is selected.
         paymentsSection.add(
                 createPaymentsTable(),
                 BorderLayout.CENTER
@@ -697,7 +719,6 @@ public InstallmentsPanel() {
     }
 
 
-    // Creates one summary card.
     private JPanel createSummaryCard(
             String title,
             JLabel valueLabel) {
@@ -736,59 +757,62 @@ public InstallmentsPanel() {
 
     private JPanel createPaymentForm() {
 
-    JPanel panel = new JPanel(new GridBagLayout());
-    panel.setOpaque(false);
-
-    // These values are generated or calculated automatically.
-    paymentNumberField.setEditable(false);
-    paymentAmountField.setEditable(false);
-
-    paymentNumberField.setColumns(6);
-    paymentAmountField.setColumns(8);
-
-    UITheme.styleTextField(paymentNumberField);
-    UITheme.styleTextField(paymentAmountField);
-
-    paymentDateChooser.setDateFormatString("dd/MM/yyyy");
-    paymentDateChooser.setPreferredSize(
-            new Dimension(145, 36)
-    );
-
-    String[] labels = {
-        "Payment Number (Automatic)",
-        "Payment Date",
-        "Payment Amount (Fixed)"
-    };
-
-    JComponent[] inputs = {
-        paymentNumberField,
-        paymentDateChooser,
-        paymentAmountField
-    };
-
-    // Give the date field slightly more space.
-    double[] columnWeights = {0.8, 1.2, 0.9};
-
-    GridBagConstraints gbc = new GridBagConstraints();
-
-    gbc.fill = GridBagConstraints.HORIZONTAL;
-    gbc.anchor = GridBagConstraints.NORTHWEST;
-    gbc.insets = new Insets(0, 0, 0, 12);
-    gbc.gridy = 0;
-
-    for (int col = 0; col < 3; col++) {
-
-        gbc.gridx = col;
-        gbc.weightx = columnWeights[col];
-
-        panel.add(
-                createFieldGroup(labels[col], inputs[col]),
-                gbc
+        JPanel panel = new JPanel(
+                new GridBagLayout()
         );
+
+        panel.setOpaque(false);
+
+        paymentNumberField.setEditable(false);
+        paymentAmountField.setEditable(false);
+
+        paymentNumberField.setColumns(6);
+        paymentAmountField.setColumns(9);
+
+        UITheme.styleTextField(paymentNumberField);
+        UITheme.styleTextField(paymentAmountField);
+
+        styleDateChooser(paymentDateChooser);
+
+        String[] labels = {
+            "Payment Number (Automatic)",
+            "Payment Date",
+            "Payment Amount (Fixed)"
+        };
+
+        JComponent[] inputs = {
+            paymentNumberField,
+            paymentDateChooser,
+            paymentAmountField
+        };
+
+        double[] columnWeights = {0.8, 1.2, 0.9};
+
+        GridBagConstraints gbc =
+                new GridBagConstraints();
+
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.NORTHWEST;
+        gbc.insets = new Insets(0, 0, 0, 12);
+        gbc.gridy = 0;
+
+        for (int col = 0; col < 3; col++) {
+
+            gbc.gridx = col;
+            gbc.weightx = columnWeights[col];
+
+            panel.add(
+                    createFieldGroup(
+                            labels[col],
+                            inputs[col]
+                    ),
+                    gbc
+            );
+        }
+
+        return panel;
     }
 
-    return panel;
-}
 
     // =========================================
     // PAYMENT ACTION BUTTONS
@@ -803,15 +827,8 @@ public InstallmentsPanel() {
         panel.setOpaque(false);
 
         styleActionButton(addPaymentButton);
-        styleActionButton(updatePaymentButton);
-        styleActionButton(deletePaymentButton);
-
-        updatePaymentButton.setEnabled(false);
-        deletePaymentButton.setEnabled(false);
 
         panel.add(addPaymentButton);
-        panel.add(updatePaymentButton);
-        panel.add(deletePaymentButton);
 
         return panel;
     }
@@ -858,10 +875,9 @@ public InstallmentsPanel() {
                 UITheme.FIELD_BACKGROUND
         );
 
-        // This preferred size belongs only to the payments table.
-       scrollPane.setPreferredSize(
-        new Dimension(1, 85)
-);
+        scrollPane.setPreferredSize(
+                new Dimension(1, 85)
+        );
 
         panel.add(
                 scrollPane,
@@ -876,36 +892,33 @@ public InstallmentsPanel() {
     // SHARED UI HELPERS
     // =========================================
 
-    // Groups a label with its input component.
     private JPanel createFieldGroup(
-        String labelText,
-        JComponent input) {
+            String labelText,
+            JComponent input) {
 
-    JPanel panel = new JPanel();
+        JPanel panel = new JPanel();
 
-    panel.setLayout(
-            new BoxLayout(panel, BoxLayout.Y_AXIS)
-    );
+        panel.setLayout(
+                new BoxLayout(panel, BoxLayout.Y_AXIS)
+        );
 
-    panel.setOpaque(false);
+        panel.setOpaque(false);
 
-    JLabel label = new JLabel(labelText);
+        JLabel label = new JLabel(labelText);
 
-    UITheme.styleLabel(label);
+        UITheme.styleLabel(label);
 
-    // Align the label and input to the left.
-    label.setAlignmentX(Component.LEFT_ALIGNMENT);
-    input.setAlignmentX(Component.LEFT_ALIGNMENT);
+        label.setAlignmentX(Component.LEFT_ALIGNMENT);
+        input.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    panel.add(label);
-    panel.add(Box.createVerticalStrut(4));
-    panel.add(input);
+        panel.add(label);
+        panel.add(Box.createVerticalStrut(4));
+        panel.add(input);
 
-    return panel;
-}
+        return panel;
+    }
 
 
-    // Applies the shared theme to action buttons.
     private void styleActionButton(JButton button) {
 
         UITheme.styleButton(button);
@@ -921,7 +934,6 @@ public InstallmentsPanel() {
     }
 
 
-    // Styles the status filter buttons.
     private void styleFilterButton(JButton button) {
 
         button.setFont(UITheme.BUTTON_FONT);
@@ -947,7 +959,74 @@ public InstallmentsPanel() {
     }
 
 
-    // Highlights the selected status filter.
+    // =========================================
+    // LOAD INSTALLMENT PLANS
+    // =========================================
+
+    private void configurePlanTableLoading() {
+
+        searchField.getDocument().addDocumentListener(
+                new javax.swing.event.DocumentListener() {
+
+            @Override
+            public void insertUpdate(
+                    javax.swing.event.DocumentEvent e) {
+
+                loadInstallmentPlans();
+            }
+
+            @Override
+            public void removeUpdate(
+                    javax.swing.event.DocumentEvent e) {
+
+                loadInstallmentPlans();
+            }
+
+            @Override
+            public void changedUpdate(
+                    javax.swing.event.DocumentEvent e) {
+
+                loadInstallmentPlans();
+            }
+        });
+
+        refreshInstallments();
+    }
+
+
+    public void loadInstallmentPlans() {
+
+        planTableModel.setRowCount(0);
+
+        try {
+
+            ArrayList<Object[]> rows =
+                    new InstallmentDB().getInstallmentRows(
+                            selectedStatusFilter,
+                            searchField.getText()
+                    );
+
+            for (Object[] row : rows) {
+                planTableModel.addRow(row);
+            }
+
+        } catch (Exception ex) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Could not load installment plans:\n"
+                    + ex.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+
+    // =========================================
+    // STATUS FILTER
+    // =========================================
+
     private void setActiveFilter(JButton selectedButton) {
 
         if (activeFilterButton != null) {
@@ -956,9 +1035,7 @@ public InstallmentsPanel() {
                     UITheme.FIELD_BACKGROUND
             );
 
-            activeFilterButton.setForeground(
-                    TEXT_COLOR
-            );
+            activeFilterButton.setForeground(TEXT_COLOR);
         }
 
         activeFilterButton = selectedButton;
@@ -967,22 +1044,605 @@ public InstallmentsPanel() {
                 UITheme.ACTIVE_BROWN
         );
 
-        activeFilterButton.setForeground(
-                Color.WHITE
+        activeFilterButton.setForeground(Color.WHITE);
+
+        if (selectedButton == activeButton) {
+
+            selectedStatusFilter = "Active";
+
+        } else if (selectedButton == completedButton) {
+
+            selectedStatusFilter = "Completed";
+
+        } else if (selectedButton == overdueButton) {
+
+            selectedStatusFilter = "Overdue";
+        }
+
+        loadInstallmentPlans();
+    }
+
+
+    // =========================================
+    // ENABLE / DISABLE PAYMENT CONTROLS
+    // =========================================
+
+    private void setPaymentControlsEnabled(boolean enabled) {
+
+        // Keep the same visual appearance as Installment Details.
+        paymentNumberField.setEnabled(true);
+        paymentAmountField.setEnabled(true);
+        paymentDateChooser.setEnabled(true);
+
+        // Only the action depends on selecting a plan.
+        addPaymentButton.setEnabled(enabled);
+    }
+
+
+    // =========================================
+    // LOAD SELECTED INSTALLMENT PLAN
+    // =========================================
+
+    private void loadSelectedPlan() {
+
+        int viewRow = plansTable.getSelectedRow();
+
+        if (viewRow == -1) {
+
+            clearSelectedPlan();
+            return;
+        }
+
+        int modelRow =
+                plansTable.convertRowIndexToModel(viewRow);
+
+        int installmentId = Integer.parseInt(
+                planTableModel.getValueAt(modelRow, 0).toString()
+        );
+
+        int orderId = Integer.parseInt(
+                planTableModel.getValueAt(modelRow, 1).toString()
+        );
+
+        String customerName =
+                planTableModel.getValueAt(modelRow, 2).toString();
+
+        int totalMonths = Integer.parseInt(
+                planTableModel.getValueAt(modelRow, 3).toString()
+        );
+
+        String downPayment =
+                planTableModel.getValueAt(modelRow, 4).toString();
+
+        String monthlyPayment =
+                planTableModel.getValueAt(modelRow, 5).toString();
+
+        Object finalDate =
+                planTableModel.getValueAt(modelRow, 6);
+
+        String status =
+                planTableModel.getValueAt(modelRow, 7).toString();
+
+        installmentIdField.setText(
+                String.valueOf(installmentId)
+        );
+
+        orderIdComboBox.setSelectedItem(
+                String.valueOf(orderId)
+        );
+
+        customerNameField.setText(customerName);
+
+        totalInstallmentsField.setText(
+                String.valueOf(totalMonths)
+        );
+
+        downPaymentField.setText(downPayment);
+
+        monthlyPaymentField.setText(monthlyPayment);
+
+        installmentStatusField.setText(status);
+
+        finalDateDueChooser.setDate(null);
+
+        if (finalDate instanceof LocalDate) {
+
+            finalDateDueChooser.setDate(
+                    java.sql.Date.valueOf((LocalDate) finalDate)
+            );
+
+        } else if (finalDate instanceof java.util.Date) {
+
+            finalDateDueChooser.setDate(
+                    (java.util.Date) finalDate
+            );
+        }
+
+        selectedPlanLabel.setText(
+                "Selected Plan: #" + installmentId
+                + " | Order #" + orderId
+        );
+
+        setPaymentControlsEnabled(true);
+
+        loadPaymentsForSelectedPlan(
+                installmentId,
+                totalMonths,
+                monthlyPayment
+        );
+
+        updateInstallmentButton.setEnabled(true);
+        deleteInstallmentButton.setEnabled(true);
+    }
+
+
+    // =========================================
+    // LOAD PAYMENTS FOR SELECTED PLAN
+    // =========================================
+
+    private void loadPaymentsForSelectedPlan(
+            int installmentId,
+            int totalMonths,
+            String monthlyPayment) {
+
+        paymentTableModel.setRowCount(0);
+
+        ArrayList<InstallmentPaymentClass> payments =
+                new InstallmentPaymentDB()
+                        .getPaymentsByInstallmentId(installmentId);
+
+        java.time.format.DateTimeFormatter formatter =
+                java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        for (InstallmentPaymentClass payment : payments) {
+
+            int paymentNumber =
+                    payment.getInstallmentPaymentNumber();
+
+            LocalDate paymentDate =
+                    payment.getPaymentDate();
+
+            String formattedDate = paymentDate == null
+                    ? "—"
+                    : paymentDate.format(formatter);
+
+            paymentTableModel.addRow(new Object[]{
+                paymentNumber,
+                formattedDate
+            });
+        }
+
+        int paidCount = payments.size();
+
+        int remainingCount = Math.max(
+                0,
+                totalMonths - paidCount
+        );
+
+        totalMonthsValue.setText(
+                String.valueOf(totalMonths)
+        );
+
+        paidPaymentsValue.setText(
+                String.valueOf(paidCount)
+        );
+
+        remainingPaymentsValue.setText(
+                String.valueOf(remainingCount)
+        );
+
+        monthlyAmountValue.setText(monthlyPayment);
+
+        int nextPaymentNumber =
+                findNextAvailablePaymentNumber(totalMonths);
+
+        paymentNumberField.setText(
+                nextPaymentNumber == 0
+                        ? ""
+                        : String.valueOf(nextPaymentNumber)
+        );
+
+        paymentAmountField.setText(monthlyPayment);
+
+        paymentDateChooser.setDate(
+                new java.util.Date()
+        );
+
+        addPaymentButton.setEnabled(
+                remainingCount > 0 && nextPaymentNumber > 0
         );
     }
 
 
-    // Enables payment controls only after selecting a plan.
-    private void setPaymentControlsEnabled(boolean enabled) {
+    // =========================================
+    // FIND NEXT AVAILABLE PAYMENT NUMBER
+    // =========================================
 
-        paymentNumberField.setEnabled(enabled);
-        paymentDateChooser.setEnabled(enabled);
-        paymentAmountField.setEnabled(enabled);
+    private int findNextAvailablePaymentNumber(
+            int totalMonths) {
 
-        addPaymentButton.setEnabled(enabled);
+        boolean[] usedPaymentNumbers =
+                new boolean[totalMonths + 1];
 
-        updatePaymentButton.setEnabled(false);
-        deletePaymentButton.setEnabled(false);
+        for (int row = 0;
+                row < paymentTableModel.getRowCount();
+                row++) {
+
+            int paymentNumber = Integer.parseInt(
+                    paymentTableModel.getValueAt(row, 0).toString()
+            );
+
+            if (paymentNumber >= 1
+                    && paymentNumber <= totalMonths) {
+
+                usedPaymentNumbers[paymentNumber] = true;
+            }
+        }
+
+        for (int i = 1; i <= totalMonths; i++) {
+
+            if (!usedPaymentNumbers[i]) {
+                return i;
+            }
+        }
+
+        return 0;
     }
+
+
+    // =========================================
+    // CLEAR SELECTED PLAN
+    // =========================================
+
+    private void clearSelectedPlan() {
+
+        installmentIdField.setText("");
+
+        orderIdComboBox.setSelectedItem("Select Order...");
+
+        customerNameField.setText("");
+        totalInstallmentsField.setText("");
+        downPaymentField.setText("");
+        monthlyPaymentField.setText("");
+
+        finalDateDueChooser.setDate(null);
+
+        installmentStatusField.setText("");
+
+        paymentTableModel.setRowCount(0);
+
+        paymentNumberField.setText("");
+        paymentDateChooser.setDate(null);
+        paymentAmountField.setText("");
+
+        totalMonthsValue.setText("—");
+        paidPaymentsValue.setText("—");
+        remainingPaymentsValue.setText("—");
+        monthlyAmountValue.setText("—");
+
+        selectedPlanLabel.setText(
+                "Select an installment plan above to display its payments."
+        );
+
+        updateInstallmentButton.setEnabled(false);
+        deleteInstallmentButton.setEnabled(false);
+
+        setPaymentControlsEnabled(false);
+    }
+
+
+    // =========================================
+    // UPDATE SELECTED INSTALLMENT
+    // =========================================
+
+    private void updateSelectedInstallment() {
+
+        if (installmentIdField.getText().trim().isEmpty()) {
+            return;
+        }
+
+        int installmentId;
+        int totalMonths;
+        int downPayment;
+
+        try {
+
+            installmentId = Integer.parseInt(
+                    installmentIdField.getText().trim()
+            );
+
+            totalMonths = Integer.parseInt(
+                    totalInstallmentsField.getText().trim()
+            );
+
+            downPayment = Integer.parseInt(
+                    downPaymentField.getText().trim()
+            );
+
+        } catch (NumberFormatException ex) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter valid numeric values.",
+                    "Invalid Input",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            return;
+        }
+
+        java.util.Date selectedDate =
+                finalDateDueChooser.getDate();
+
+        if (totalMonths <= 0
+                || downPayment < 0
+                || selectedDate == null) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter valid installment information."
+            );
+
+            return;
+        }
+
+        LocalDate finalDateDue =
+                new java.sql.Date(
+                        selectedDate.getTime()
+                ).toLocalDate();
+
+        boolean updated =
+                new InstallmentDB().updateInstallment(
+                        installmentId,
+                        totalMonths,
+                        downPayment,
+                        finalDateDue
+                );
+
+        if (!updated) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Could not update the installment plan. "
+                    + "Make sure the total installments are not "
+                    + "less than the payments already recorded.",
+                    "Update Failed",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            return;
+        }
+
+        refreshInstallments();
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Installment plan updated successfully."
+        );
+    }
+
+
+    // =========================================
+    // DELETE SELECTED INSTALLMENT
+    // =========================================
+
+    private void deleteSelectedInstallment() {
+
+        if (installmentIdField.getText().trim().isEmpty()) {
+            return;
+        }
+
+        int installmentId;
+
+        try {
+
+            installmentId = Integer.parseInt(
+                    installmentIdField.getText().trim()
+            );
+
+        } catch (NumberFormatException ex) {
+
+            return;
+        }
+
+        int choice = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to delete this installment plan?",
+                "Confirm Delete",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+        );
+
+        if (choice != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        boolean deleted =
+                new InstallmentDB().deleteInstallment(installmentId);
+
+        if (!deleted) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Could not delete this installment plan. "
+                    + "A plan with recorded payments cannot be deleted.",
+                    "Delete Failed",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            return;
+        }
+
+        plansTable.clearSelection();
+
+        clearSelectedPlan();
+
+        refreshInstallments();
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Installment plan deleted successfully."
+        );
+    }
+
+
+    // =========================================
+    // ADD INSTALLMENT PAYMENT
+    // =========================================
+
+    private void addPayment() {
+
+        if (installmentIdField.getText().trim().isEmpty()) {
+            return;
+        }
+
+        int installmentId = Integer.parseInt(
+                installmentIdField.getText()
+        );
+
+        int totalMonths = Integer.parseInt(
+                totalInstallmentsField.getText()
+        );
+
+        int nextPaymentNumber =
+                findNextAvailablePaymentNumber(totalMonths);
+
+        if (nextPaymentNumber == 0) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "All installment payments have already been recorded."
+            );
+
+            return;
+        }
+
+        java.util.Date selectedDate =
+                paymentDateChooser.getDate();
+
+        if (selectedDate == null) {
+            selectedDate = new java.util.Date();
+        }
+
+        LocalDate paymentDate =
+                selectedDate.toInstant()
+                        .atZone(java.time.ZoneId.systemDefault())
+                        .toLocalDate();
+
+        InstallmentPaymentClass payment =
+                new InstallmentPaymentClass();
+
+        payment.setInstallmentId(installmentId);
+
+        payment.setInstallmentPaymentNumber(
+                nextPaymentNumber
+        );
+
+        payment.setPaymentDate(paymentDate);
+
+        boolean inserted =
+                new InstallmentPaymentDB()
+                        .insertInstallmentPayment(payment);
+
+        if (!inserted) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Could not add the installment payment.",
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            return;
+        }
+
+        refreshInstallments();
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Payment added successfully."
+        );
+    }
+
+
+    // =========================================
+    // REFRESH INSTALLMENT PLANS
+    // =========================================
+
+    public void refreshInstallments() {
+
+        int selectedInstallmentId = -1;
+
+        int selectedRow = plansTable.getSelectedRow();
+
+        if (selectedRow != -1) {
+
+            int modelRow =
+                    plansTable.convertRowIndexToModel(selectedRow);
+
+            selectedInstallmentId = Integer.parseInt(
+                    planTableModel.getValueAt(modelRow, 0).toString()
+            );
+        }
+
+        try {
+
+            new InstallmentDB().refreshInstallmentStatuses();
+
+        } catch (Exception ex) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Could not refresh installment statuses:\n"
+                    + ex.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            return;
+        }
+
+        loadInstallmentPlans();
+
+        // Restore the selected plan after reloading.
+        if (selectedInstallmentId != -1) {
+
+            for (int row = 0;
+                    row < planTableModel.getRowCount();
+                    row++) {
+
+                int currentId = Integer.parseInt(
+                        planTableModel.getValueAt(row, 0).toString()
+                );
+
+                if (currentId == selectedInstallmentId) {
+
+                    plansTable.setRowSelectionInterval(row, row);
+                    return;
+                }
+            }
+        }
+    }
+
+
+    // =========================================
+    // DATE CHOOSER STYLE
+    // =========================================
+
+    private void styleDateChooser(JDateChooser chooser) {
+
+        chooser.setDateFormatString("dd/MM/yyyy");
+
+        chooser.setPreferredSize(
+                new Dimension(140, 36)
+        );
+
+        Component editor =
+                chooser.getDateEditor().getUiComponent();
+
+        if (editor instanceof JTextField) {
+            UITheme.styleTextField((JTextField) editor);
+        }
+    }
+
 }

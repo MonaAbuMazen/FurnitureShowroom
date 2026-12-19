@@ -387,6 +387,8 @@ INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Dana', 'Hasan', 'Odeh', 'Nablus', 'Al_Mak
 INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Samir', 'Fadi', 'Khoury', 'Ramallah', 'Al_Tireh', 8, 'samir.khoury@showroom.com', '1989-11-05', '2022-06-10', '0598303030', 170, 30);
 INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Rania', 'Zaid', 'Bitar', 'Jenin', 'Nazareth_St', 19, 'rania.bitar@showroom.com', '1997-01-30', '2025-01-20', '0598404040', 140, 20);
 INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Mahmoud', 'Sami', 'Jaber', 'Hebron', 'Ein_Sara', 3, 'mahmoud.jaber@showroom.com', '1991-07-18', '2023-09-01', '0598505050', 165, 24);
+INSERT INTO EMPLOYEE VALUES (DEFAULT, 'Hadi', 'Ali', 'Hasan', 'Nablus', 'Rafidia', 5, 'hadi.hasan@showroom.com', '1993-04-12', '2023-01-15', '0598102010', 160, 25);--new
+
 UPDATE EMPLOYEE SET username = 'sales', password = '1234' WHERE employee_id = 1;
 UPDATE EMPLOYEE SET username = 'purchasing', password = '1234' WHERE employee_id = 2;
 UPDATE EMPLOYEE SET username = 'manager', password = '1234' WHERE employee_id = 3;
@@ -398,6 +400,7 @@ INSERT INTO DELIVERY_STAFF VALUES ('Driver', 2, 'VAN-102');
 INSERT INTO DELIVERY_STAFF VALUES ('Helper', 3, 'VAN-101');
 INSERT INTO DELIVERY_STAFF VALUES ('Driver', 4, 'VAN-103');
 INSERT INTO DELIVERY_STAFF VALUES ('Helper', 5, 'VAN-102');
+INSERT INTO DELIVERY_STAFF VALUES ('Helper', 6, 'VAN-101');--new
 
 -- DELIVERY (5 rows)
 INSERT INTO DELIVERY VALUES (1, 1, '2026-03-03', 'Nablus', 'Al_Quds', 12, 2, 'Delivered');
@@ -511,17 +514,21 @@ UPDATE WAREHOUSE SET warehouse_phone = '0568888885' WHERE warehouse_id = 5;
 
 ALTER TABLE SUPPLIER  ADD CONSTRAINT uq_supplier_phone  UNIQUE (supplier_phone);
 ALTER TABLE WAREHOUSE ADD CONSTRAINT uq_warehouse_phone UNIQUE (warehouse_phone);
+<<<<<<< HEAD
 --لهون
 
 --جديد 12/18/2026
+=======
+
+
+>>>>>>> 8a76096 (Dania's Part is Done.)
 DROP TRIGGER IF EXISTS trg_add_inventory ON SUPPLYMENT;
 CREATE TRIGGER trg_add_inventory AFTER INSERT OR UPDATE ON SUPPLYMENT
 FOR EACH ROW EXECUTE FUNCTION add_inventory_row();
---لهون
 
---جديد 12/19/2026
 TRUNCATE INVENTORY RESTART IDENTITY;
 UPDATE SUPPLYMENT SET supplied_color = supplied_color;
+<<<<<<< HEAD
 --لهون
 
 --12/18/2026 جديد
@@ -571,3 +578,9 @@ INSERT INTO SALES_ASSISTANT (sales_assistant_section, employee_id) VALUES ('Bedr
 INSERT INTO SALES_ASSISTANT (sales_assistant_section, employee_id) VALUES ('Living Room', 10);
 
 --لهون
+=======
+
+--new(Dania-19/12)
+ALTER TABLE DELIVERY_ORDER
+ADD CONSTRAINT uq_delivery_order_order UNIQUE (order_id);
+>>>>>>> 8a76096 (Dania's Part is Done.)
