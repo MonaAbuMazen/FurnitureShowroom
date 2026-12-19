@@ -12,6 +12,7 @@ package com.mycompany.furnitureshowroom;
 import com.mycompany.furnitureshowroom.gui.PurchasingDashboardPanel;
 import com.mycompany.furnitureshowroom.db_access.SupplierDB;
 import com.mycompany.furnitureshowroom.classes.SupplierClass;
+import com.mycompany.furnitureshowroom.gui.AppFrame;
 import com.mycompany.furnitureshowroom.gui.OrdersDashboardPanel;
 import com.mycompany.furnitureshowroom.gui.UITheme;
 
@@ -36,18 +37,7 @@ public class FurnitureShowroom {
         UIManager.put("Component.borderColor", UITheme.ACTIVE_BROWN);
 
         
-       javax.swing.SwingUtilities.invokeLater(() -> {
-            javax.swing.JFrame f = new javax.swing.JFrame("Furniture Showroom");
-            f.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
-            f.setContentPane(new PurchasingDashboardPanel());
-            f.setSize(1400, 800);
-            f.setLocationRelativeTo(null);
-            f.setVisible(true);
-        });
-        
-       javax.swing.SwingUtilities.invokeLater(() ->
-       new com.mycompany.furnitureshowroom.gui.MainFrame().setVisible(true)); // log in is available since it's not a comment in MainFrame
-
+       java.awt.EventQueue.invokeLater(() -> new AppFrame().setVisible(true));
         
     }
 }

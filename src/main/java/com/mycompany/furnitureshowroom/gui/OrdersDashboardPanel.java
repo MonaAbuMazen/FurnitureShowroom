@@ -28,6 +28,8 @@ private OrderFormPanel orderFormPanel;
 // Page title
 private final JLabel pageTitle = new JLabel("Orders");
 
+private Runnable onLogout;
+
 // Sidebar buttons
 private JButton ordersButton;  //we chose them not final cuz we wanna add them an a method later.
 private JButton installmentsButton;
@@ -86,6 +88,15 @@ private JPanel createSideBar() {
 
     sidebar.add(deliveriesButton);
 
+    sidebar.add(Box.createVerticalGlue());
+    
+    JButton logoutButton = createMenuButton("Log out");
+        logoutButton.addActionListener(e -> {
+            if (onLogout != null)
+                onLogout.run();
+        });
+        sidebar.add(logoutButton);
+    
     // Button actions
     ordersButton.addActionListener(e ->
         showCard("orders", "Orders")
@@ -226,7 +237,12 @@ private void showCard(String cardName, String title) {
     else if (cardName.equals("deliveries")) {
         setActiveButton(deliveriesButton);
     }
+    
+}
 
+public void setOnLogout(Runnable onLogout){
+        this.onLogout = onLogout;
+    
 }
 
 }

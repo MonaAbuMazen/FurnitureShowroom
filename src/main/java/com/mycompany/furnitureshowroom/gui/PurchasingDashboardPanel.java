@@ -44,6 +44,8 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
     
     private SupplymentPanel supplymentPanel;
     
+    private Runnable onLogout;
+    
     /**
      * Creates new form MainFrame
      */
@@ -81,8 +83,6 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         suppliersButton = createMenuButton("Suppliers");
         supplymentsButton = createMenuButton("Supplyments");
         inventoryButton = createMenuButton("Inventory");
-        warehouseButton = createMenuButton("Warehouse");
-        furnitureButton = createMenuButton("Furniture");
         
         sidebar.add(suppliersButton);
         sidebar.add(Box.createVerticalStrut(10));
@@ -93,17 +93,17 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         sidebar.add(inventoryButton);
         sidebar.add(Box.createVerticalStrut(10));
         
-        sidebar.add(warehouseButton);
-        sidebar.add(Box.createVerticalStrut(10));
-        
-        sidebar.add(furnitureButton);
-        sidebar.add(Box.createVerticalStrut(10));
-        
+        sidebar.add(Box.createVerticalGlue());
+        JButton logoutButton = createMenuButton("Log out");
+        logoutButton.addActionListener(e -> {
+            if (onLogout != null)
+                onLogout.run();
+        });
+        sidebar.add(logoutButton);
+
         suppliersButton.addActionListener(e -> showCard("suppliers", "Suppliers"));
         supplymentsButton.addActionListener(e -> showCard("supplyments", "Supplyments"));
         inventoryButton.addActionListener(e -> showCard("inventory", "Inventory"));
-        warehouseButton.addActionListener(e -> showCard("warehouse", "Warehouse"));
-        furnitureButton.addActionListener(e -> showCard("furniture", "Furniture"));
         
         setActiveButton(suppliersButton);
         
@@ -164,8 +164,6 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         supplymentPanel = new SupplymentPanel();
         pagesContainer.add(supplymentPanel, "supplyments");
         pagesContainer.add(new InventoryPanel(), "inventory");
-        pagesContainer.add(new WarehousePanel(), "warehouse");
-        pagesContainer.add(new FurniturePanel(), "furniture");
         
         contentarea.add(pagesContainer, BorderLayout.CENTER);
         
@@ -191,12 +189,10 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         else if(cardname.equals("inventory"))
             setActiveButton(inventoryButton);
         
-        else if(cardname.equals("warehouse"))
-            setActiveButton(warehouseButton);
-        
-        else if(cardname.equals("furniture"))
-            setActiveButton(furnitureButton);
-        
+    }
+    
+    public void setOnLogout(Runnable onLogout){
+        this.onLogout = onLogout;
     }
     
 }

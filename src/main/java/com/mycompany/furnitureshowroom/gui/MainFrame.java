@@ -4,10 +4,10 @@ import java.awt.CardLayout;
 import javax.swing.*;
 
 public class MainFrame extends JFrame {
-
+/*
     private final CardLayout cards = new CardLayout();
     private final JPanel container = new JPanel(cards);
-    private final LoginPanel loginPanel;
+    //private final LoginPanel loginPanel;
 
     public MainFrame() {
         setTitle("Furniture Showroom");
@@ -45,4 +45,6 @@ public class MainFrame extends JFrame {
             );
         }
     }
+    
+*/
 }

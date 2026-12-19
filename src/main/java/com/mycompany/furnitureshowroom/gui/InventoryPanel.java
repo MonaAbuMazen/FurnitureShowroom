@@ -195,7 +195,6 @@ public class InventoryPanel extends javax.swing.JPanel {
         return new java.math.BigDecimal(v.toString()).stripTrailingZeros().toPlainString();
     }
 
-    // يُستدعى من الداشبورد كل ما انفتحت الصفحة، وزر show all
     public void refreshAll(){
         
         loadCombos();

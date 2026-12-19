@@ -15,7 +15,7 @@ public class InventoryDB {
       + "i.inventory_color, i.inventory_size, i.inventory_selling_price, "
       + "COALESCE((SELECT SUM(s.supplied_quantity) FROM SUPPLYMENT s "
       + "           WHERE s.furniture_id = i.furniture_id AND s.warehouse_id = i.warehouse_id "
-      + "             AND s.supplied_color = i.inventory_color AND s.supplied_size = i.inventory_size), 0) "
+      + "             AND s.supplied_color = i.inventory_color AND s.supplied_size = i.inventory_size AND s.supply_date IS NOT NULL), 0) "
       + "- COALESCE((SELECT SUM(o.ordered_quantity) FROM ORDER_DETAILS o "
       + "           WHERE o.furniture_id = i.furniture_id AND o.warehouse_id = i.warehouse_id "
       + "             AND o.ordered_color = i.inventory_color AND o.ordered_size = i.inventory_size), 0) "
