@@ -9,12 +9,36 @@ package com.mycompany.furnitureshowroom.gui;
  * @author Home
  */
 
+import com.mycompany.furnitureshowroom.classes.FurnitureClass;
 import com.mycompany.furnitureshowroom.classes.InventoryClass;
+import com.mycompany.furnitureshowroom.classes.WarehouseClass;
+import com.mycompany.furnitureshowroom.db_access.FurnitureDB;
 import com.mycompany.furnitureshowroom.db_access.InventoryDB;
-import com.mycompany.furnitureshowroom.jdbc.JDBConnection;
+import com.mycompany.furnitureshowroom.db_access.WarehouseDB;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.Image;
-import javax.swing.ImageIcon;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableCellRenderer;
 
 public class InventoryPanel extends javax.swing.JPanel {
 
@@ -24,9 +48,7 @@ public class InventoryPanel extends javax.swing.JPanel {
     public InventoryPanel() {
         initComponents();
         inventory_show_table.getTableHeader().setFont(new Font("Times New Roman", Font.BOLD, 14));
-        ImageIcon homeicon = new ImageIcon(getClass().getResource("/images/Home.png"));
-        Image imgHome = homeicon.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
-        inventory_to_home_button.setIcon(new ImageIcon(imgHome));
+        
 
     }
 
@@ -47,10 +69,6 @@ public class InventoryPanel extends javax.swing.JPanel {
         inventory_current_quantity_label = new javax.swing.JLabel();
         inventory_selling_price = new javax.swing.JLabel();
         inventory_id_textfield = new javax.swing.JTextField();
-        furniture_id_textfield = new javax.swing.JTextField();
-        warehouse_id_textfield = new javax.swing.JTextField();
-        invenotory_color_textfield = new javax.swing.JTextField();
-        inventory_size_textfield = new javax.swing.JTextField();
         inventory_current_quantity_textfield = new javax.swing.JTextField();
         inventory_selling_price_textfield = new javax.swing.JTextField();
         inventory_show_all_button = new javax.swing.JButton();
@@ -59,6 +77,10 @@ public class InventoryPanel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         inventory_show_table = new javax.swing.JTable();
         inventory_to_home_button = new javax.swing.JButton();
+        furniture_combo = new javax.swing.JComboBox<>();
+        warehouse_combo = new javax.swing.JComboBox<>();
+        color_combo = new javax.swing.JComboBox<>();
+        size_combo = new javax.swing.JComboBox<>();
 
         setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
@@ -66,10 +88,10 @@ public class InventoryPanel extends javax.swing.JPanel {
         inventory_id_label.setText("Inventory ID");
 
         furniture_id_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        furniture_id_label.setText("Furniture ID");
+        furniture_id_label.setText("Furniture");
 
         warehouse_id_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        warehouse_id_label.setText("Warehouse ID");
+        warehouse_id_label.setText("Warehouse");
 
         inventory_color_label.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         inventory_color_label.setText("Inventory Color");
@@ -81,22 +103,10 @@ public class InventoryPanel extends javax.swing.JPanel {
         inventory_current_quantity_label.setText("Inventory Current Quantity");
 
         inventory_selling_price.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
-        inventory_selling_price.setText("Furniture Selling Price");
+        inventory_selling_price.setText("Inventory Price");
 
         inventory_id_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         inventory_id_textfield.addActionListener(this::inventory_id_textfieldActionPerformed);
-
-        furniture_id_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
-        furniture_id_textfield.addActionListener(this::furniture_id_textfieldActionPerformed);
-
-        warehouse_id_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
-        warehouse_id_textfield.addActionListener(this::warehouse_id_textfieldActionPerformed);
-
-        invenotory_color_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
-        invenotory_color_textfield.addActionListener(this::invenotory_color_textfieldActionPerformed);
-
-        inventory_size_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
-        inventory_size_textfield.addActionListener(this::inventory_size_textfieldActionPerformed);
 
         inventory_current_quantity_textfield.setFont(new java.awt.Font("Calibri", 1, 14)); // NOI18N
         inventory_current_quantity_textfield.addActionListener(this::inventory_current_quantity_textfieldActionPerformed);
@@ -126,15 +136,22 @@ public class InventoryPanel extends javax.swing.JPanel {
                 {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Inventory ID", "Furniture ID", "Warehouse ID", "Inventory Color", "Inventory Size", "Inventory Current Quantity", "Furniture Selling Price"
+                "Inventory ID", "Furniture", "Warehouse", "Color", "Size", "Current Quantity", "Price"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.Integer.class
+                java.lang.String.class, java.lang.Object.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.Integer.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
             }
         });
         inventory_show_table.addAncestorListener(new javax.swing.event.AncestorListener() {
@@ -147,6 +164,14 @@ public class InventoryPanel extends javax.swing.JPanel {
             }
         });
         jScrollPane1.setViewportView(inventory_show_table);
+
+        furniture_combo.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+
+        warehouse_combo.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+
+        color_combo.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+
+        size_combo.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -174,13 +199,13 @@ public class InventoryPanel extends javax.swing.JPanel {
                             .addComponent(inventory_to_home_button))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(inventory_size_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(inventory_current_quantity_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(invenotory_color_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(warehouse_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(furniture_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(inventory_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(inventory_selling_price_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(inventory_current_quantity_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(inventory_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(inventory_selling_price_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(furniture_combo, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(warehouse_combo, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(color_combo, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(size_combo, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1099, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(17, Short.MAX_VALUE))
@@ -200,55 +225,39 @@ public class InventoryPanel extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(inventory_id_label)
-                            .addComponent(inventory_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(inventory_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(furniture_id_label)
-                            .addComponent(furniture_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(furniture_combo, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(warehouse_id_label)
-                            .addComponent(warehouse_id_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(warehouse_combo, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(inventory_color_label)
-                            .addComponent(invenotory_color_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(21, 21, 21)
+                            .addComponent(color_combo, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(24, 24, 24)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(inventory_size_label)
-                            .addComponent(inventory_size_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(size_combo, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(inventory_current_quantity_label)
-                            .addComponent(inventory_current_quantity_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(inventory_current_quantity_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(inventory_selling_price)
-                            .addComponent(inventory_selling_price_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(inventory_selling_price_textfield, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(56, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void inventory_id_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_inventory_id_textfieldActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_inventory_id_textfieldActionPerformed
-
-    private void furniture_id_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_furniture_id_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_furniture_id_textfieldActionPerformed
-
-    private void warehouse_id_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_warehouse_id_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_warehouse_id_textfieldActionPerformed
-
-    private void inventory_size_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_inventory_size_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_inventory_size_textfieldActionPerformed
-
-    private void invenotory_color_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_invenotory_color_textfieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_invenotory_color_textfieldActionPerformed
 
     private void inventory_current_quantity_textfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_inventory_current_quantity_textfieldActionPerformed
         // TODO add your handling code here:
@@ -276,9 +285,9 @@ public class InventoryPanel extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> color_combo;
+    private javax.swing.JComboBox<String> furniture_combo;
     private javax.swing.JLabel furniture_id_label;
-    private javax.swing.JTextField furniture_id_textfield;
-    private javax.swing.JTextField invenotory_color_textfield;
     private javax.swing.JLabel inventory_color_label;
     private javax.swing.JLabel inventory_current_quantity_label;
     private javax.swing.JTextField inventory_current_quantity_textfield;
@@ -290,11 +299,11 @@ public class InventoryPanel extends javax.swing.JPanel {
     private javax.swing.JButton inventory_show_all_button;
     private javax.swing.JTable inventory_show_table;
     private javax.swing.JLabel inventory_size_label;
-    private javax.swing.JTextField inventory_size_textfield;
     private javax.swing.JButton inventory_to_home_button;
     private javax.swing.JButton inventory_update_button;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JComboBox<String> size_combo;
+    private javax.swing.JComboBox<String> warehouse_combo;
     private javax.swing.JLabel warehouse_id_label;
-    private javax.swing.JTextField warehouse_id_textfield;
     // End of variables declaration//GEN-END:variables
 }

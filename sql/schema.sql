@@ -506,3 +506,9 @@ ALTER TABLE WAREHOUSE ADD CONSTRAINT uq_warehouse_phone UNIQUE (warehouse_phone)
 
 
 
+--جديد 12/18/2026
+DROP TRIGGER IF EXISTS trg_add_inventory ON SUPPLYMENT;
+CREATE TRIGGER trg_add_inventory AFTER INSERT OR UPDATE ON SUPPLYMENT
+FOR EACH ROW EXECUTE FUNCTION add_inventory_row();
+--لهون
+

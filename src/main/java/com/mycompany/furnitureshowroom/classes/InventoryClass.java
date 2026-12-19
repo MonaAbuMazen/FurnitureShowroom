@@ -14,17 +14,82 @@ public class InventoryClass {
     
     private int inventory_id;
     private int furniture_id;
+    private String furniture_category;
+    private String furniture_section;
     private int warehouse_id;
     private String inventory_color;
-   private String inventory_size;
-    //private int inventory_current_quantity;   --> is not exist now 18/12
-   // private BigDecimal furniture_selling_price;
-    private BigDecimal inventorySellingPrice;
+private String inventory_size;
+private BigDecimal inventory_selling_price;
+private int inventory_current_quantity;
     
-    public InventoryClass(){
+    public InventoryClass(int inventory_id, int furniture_id, String furniture_category, String furniture_section
+                         , int warehouse_id, String inventory_color, String inventory_size, BigDecimal inventory_selling_price
+                         , int inventory_current_quantity){
         
-        //this.furniture_id = 
+        this.inventory_id = inventory_id;
+        this.furniture_id = furniture_id;
+        this.furniture_category = furniture_category;
+        this.furniture_section = furniture_section;
+        this.warehouse_id = warehouse_id;
+        this.inventory_color = inventory_color;
+        this.inventory_size = inventory_size;
+        this.inventory_selling_price = inventory_selling_price;
+        this.inventory_current_quantity = inventory_current_quantity;
         
+    }
+    
+    public int getInventoryId(){ 
+        
+        return inventory_id; 
+    
+    }
+    
+    public int getFurnitureId(){ 
+        
+        return furniture_id; 
+    
+    }
+    
+    public String getFurnitureCategory(){ 
+        
+        return furniture_category; 
+    
+    }
+
+    public String getFurnitureSection(){ 
+        
+        return furniture_section; 
+    
+    }
+    
+    public int getWarehouseId(){ 
+        
+        return warehouse_id; 
+    
+    }
+    
+    public String getInventoryColor(){ 
+        
+        return inventory_color; 
+    
+    }
+    
+    public String getInventorySize(){ 
+        
+        return inventory_size; 
+    
+    }
+    
+    public BigDecimal getInventorySellingPrice(){ 
+        
+        return inventory_selling_price; 
+    
+    }
+    
+    public int getInventoryCurrentQuantity(){ 
+        
+        return inventory_current_quantity; 
+    
     }
     
 }

@@ -37,7 +37,7 @@ public class WarehouseDB {
         }
     }
 
-    public List<WarehouseClass> getAllWarehouses() throws Exception, SQLException{
+    public List<WarehouseClass> getAllWarehouses() throws Exception{
 
         String sql = "SELECT * FROM WAREHOUSE ORDER BY warehouse_id";
         List<WarehouseClass> list = new ArrayList<>();

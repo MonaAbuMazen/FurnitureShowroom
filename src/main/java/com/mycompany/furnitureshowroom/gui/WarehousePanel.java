@@ -33,6 +33,7 @@ public class WarehousePanel extends javax.swing.JPanel {
     private int oldbuildingNo;
     JLabel[] labels;
     JTextField[] fields;
+    private WarehouseDB wdb;
 /**
      * Creates new form WarehousePanel
      */
@@ -48,7 +49,8 @@ public class WarehousePanel extends javax.swing.JPanel {
         applyTheme();
         
         DefaultTableModel table = (DefaultTableModel) warehouse_show_table.getModel();
-        table.setRowCount(0);
+        wdb = new WarehouseDB();
+        fillTable();
         
         int[] widths = {60, 150, 150, 60, 140};
         for(int i = 0; i < warehouse_show_table.getColumnCount(); i++)
@@ -377,10 +379,9 @@ public class WarehousePanel extends javax.swing.JPanel {
     try{
         
         WarehouseClass w = new WarehouseClass(city, street, building_No, phone);       
-        WarehouseDB wdb = new WarehouseDB();
         wdb.insertWarehouse(w);
         JOptionPane.showMessageDialog(this, "Warehouse add Successfully (ID is already serial generated)", "Success", JOptionPane.INFORMATION_MESSAGE);
-        fillTable(wdb.getAllWarehouses());
+        fillTable();
         clearFields();
         
     }
@@ -418,34 +419,7 @@ public class WarehousePanel extends javax.swing.JPanel {
     private void warehouse_show_all_buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_warehouse_show_all_buttonActionPerformed
         // TODO add your handling code here:
         
-        try{
-           
-          List<WarehouseClass> list = new WarehouseDB().getAllWarehouses();
-          
-          fillTable(list);
-        
-        }
-        
-        catch(SQLException ex){
-        
-            JOptionPane.showMessageDialog(this, "DataBase Error: " + ex.getMessage(), "DataBase Error", JOptionPane.ERROR_MESSAGE);
-            ex.printStackTrace();
-            DefaultTableModel table = (DefaultTableModel) warehouse_show_table.getModel();
-            table.setRowCount(0);            
-            return;
-        
-        }
-        
-        catch(Exception ex){
-        
-            JOptionPane.showMessageDialog(this, "Connection to DataBase Failed", "Connection Failure", JOptionPane.ERROR_MESSAGE);
-            ex.printStackTrace();
-            DefaultTableModel table = (DefaultTableModel) warehouse_show_table.getModel();
-            table.setRowCount(0);
-            return;
-        
-        }
-        
+        fillTable();
         
     }//GEN-LAST:event_warehouse_show_all_buttonActionPerformed
 
@@ -488,7 +462,6 @@ public class WarehousePanel extends javax.swing.JPanel {
 
             WarehouseClass w = new WarehouseClass(0, city, street, buildingNo, phone);
 
-            WarehouseDB wdb = new WarehouseDB();
             List<WarehouseClass> list = wdb.searchWarehouse(w);
 
             if(list.isEmpty())
@@ -496,7 +469,7 @@ public class WarehousePanel extends javax.swing.JPanel {
 
             else{
 
-                fillTable(list);
+                fillTable();
 
             }
                     
@@ -585,8 +558,7 @@ public class WarehousePanel extends javax.swing.JPanel {
             w.setWarehouseBuildingNo(buildingNo);
             w.setWarehousePhone(phone);
             
-            WarehouseDB sdb = new WarehouseDB();
-            int isfound = sdb.updateWarehouse(w);
+            int isfound = wdb.updateWarehouse(w);
             if(isfound == 0){
                 
                 JOptionPane.showMessageDialog(this, "Warehouse Not Found", "Failure", JOptionPane.ERROR_MESSAGE);
@@ -595,9 +567,9 @@ public class WarehousePanel extends javax.swing.JPanel {
             }
             JOptionPane.showMessageDialog(this, "Record is updated successfully", "Success", JOptionPane.INFORMATION_MESSAGE);
             
-            List<WarehouseClass> list = sdb.getAllWarehouses();
+            List<WarehouseClass> list = wdb.getAllWarehouses();
             
-            fillTable(list);
+            fillTable();
             
             clearFields();
             
@@ -655,7 +627,6 @@ public class WarehousePanel extends javax.swing.JPanel {
                 
         try{
             
-            WarehouseDB wdb = new WarehouseDB();
             int isfound = wdb.deleteWarehouse(id);  
             clearFields();
             if(isfound == 0){
@@ -666,7 +637,7 @@ public class WarehousePanel extends javax.swing.JPanel {
             }
             clearFields();
             JOptionPane.showMessageDialog(this, "Selected record deleted successfully", "Success", JOptionPane.PLAIN_MESSAGE);
-            fillTable(wdb.getAllWarehouses());
+            fillTable();
             
         }
         
@@ -755,13 +726,24 @@ public class WarehousePanel extends javax.swing.JPanel {
         
     }
     
-    private void fillTable(List<WarehouseClass> list) {
+    private void fillTable() {
         
         DefaultTableModel m = (DefaultTableModel) warehouse_show_table.getModel();
         m.setRowCount(0);
-        for (WarehouseClass w : list)
+        
+        try{
+        
+            for (WarehouseClass w : wdb.getAllWarehouses())
             m.addRow(new Object[]{w.getWarehouseId(), w.getWarehouseCity(), w.getWarehouseStreet(),
                     w.getWarehouseBuildingNo(), w.getWarehousePhone()});
+            
+        }
+        
+        catch(Exception ex){
+            
+            JOptionPane.showMessageDialog(this, "Connection to DataBase Failed", "Failure", JOptionPane.ERROR_MESSAGE);
+            
+        }
     
     }
     
