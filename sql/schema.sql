@@ -283,8 +283,9 @@ ALTER TABLE FURNITURE DROP COLUMN furniture_color;
 ALTER TABLE INVENTORY DROP CONSTRAINT IF EXISTS uq_inventory;
 ALTER TABLE INVENTORY ADD CONSTRAINT uq_inventory UNIQUE (furniture_id, inventory_color, inventory_size);
 ALTER TABLE FURNITURE ADD CONSTRAINT uq_furniture UNIQUE (furniture_category, furniture_section);
-ALTER TABLE INVENTORY DROP CONSTRAINT IF EXISTS uq_inventory;
+ALTER TABLE INVENTORY DROP CONSTRAINT IF EXISTS uq_inventory;--جديد اذا ما نفذتي سطر 284 ما تنفذي هاد 
 
+--جديد:تريغر
 CREATE OR REPLACE FUNCTION add_inventory_row() RETURNS trigger AS $$
 BEGIN
   INSERT INTO INVENTORY (furniture_id, warehouse_id, inventory_color, inventory_size, inventory_selling_price)
@@ -296,6 +297,7 @@ END; $$ LANGUAGE plpgsql;
 DROP TRIGGER IF EXISTS trg_add_inventory ON SUPPLYMENT;
 CREATE TRIGGER trg_add_inventory AFTER INSERT ON SUPPLYMENT
 FOR EACH ROW EXECUTE FUNCTION add_inventory_row();
+-- لهون التريغر 
 
 --insert statements
 
@@ -432,6 +434,7 @@ INSERT INTO MANAGER VALUES (DEFAULT, 103, 3);
 INSERT INTO MANAGER VALUES (DEFAULT, 104, 4);
 INSERT INTO MANAGER VALUES (DEFAULT, 105, 5);
 
+-- 12/17/2026جديد
 ALTER TABLE FURNITURE DROP CONSTRAINT IF EXISTS furniture_check;
 ALTER TABLE FURNITURE ADD CONSTRAINT furniture_check CHECK (
     (furniture_section = 'Bedroom' AND furniture_category IN ('Kids Bed', 'Adult Bed', 'Wardrobe', 'NightStand'))
@@ -448,6 +451,9 @@ INSERT INTO FURNITURE VALUES (DEFAULT, 'Dining Table', 'Dining Room');
 INSERT INTO FURNITURE VALUES (DEFAULT, 'NightStand', 'Bedroom');
 INSERT INTO FURNITURE VALUES (DEFAULT, 'Dining Chairs', 'Dining Room');
 INSERT INTO FURNITURE VALUES (DEFAULT, 'Kitchen Cabinet Set', 'Dining Room');
+--لهون
+
+--جديد 12/18/2026
 
 DELETE FROM ORDER_DETAILS;
 DELETE FROM SUPPLYMENT;
@@ -494,7 +500,9 @@ INSERT INTO ORDER_DETAILS (furniture_id, order_id, ordered_color, ordered_size, 
 (4, 4, 'white', '3-Door',   4, 3),
 (5, 5, 'white', '6-Seater', 1, 4);
 
+--لهون
 
+--جديد 12/18/2026
 UPDATE WAREHOUSE SET warehouse_phone = '0568888881' WHERE warehouse_id = 1;
 UPDATE WAREHOUSE SET warehouse_phone = '0568888882' WHERE warehouse_id = 2;
 UPDATE WAREHOUSE SET warehouse_phone = '0568888883' WHERE warehouse_id = 3;
@@ -503,8 +511,7 @@ UPDATE WAREHOUSE SET warehouse_phone = '0568888885' WHERE warehouse_id = 5;
 
 ALTER TABLE SUPPLIER  ADD CONSTRAINT uq_supplier_phone  UNIQUE (supplier_phone);
 ALTER TABLE WAREHOUSE ADD CONSTRAINT uq_warehouse_phone UNIQUE (warehouse_phone);
-
-
+--لهون
 
 --جديد 12/18/2026
 DROP TRIGGER IF EXISTS trg_add_inventory ON SUPPLYMENT;
@@ -515,4 +522,52 @@ FOR EACH ROW EXECUTE FUNCTION add_inventory_row();
 --جديد 12/19/2026
 TRUNCATE INVENTORY RESTART IDENTITY;
 UPDATE SUPPLYMENT SET supplied_color = supplied_color;
+--لهون
+
+--12/18/2026 جديد
+
+TRUNCATE EMPLOYEE RESTART IDENTITY CASCADE;
+
+-- EMPLOYEE (10 rows)
+INSERT INTO EMPLOYEE (employee_first_name, employee_middle_name, employee_last_name, employee_city, employee_street,
+    employee_building_No, employee_email_address, employee_birth_date, employee_hire_date, employee_phone,
+    employee_worked_hours, employee_hourly_rate, username, password) VALUES
+('Layla',  'Ahmad',  'Hamdan',  'Nablus',   'Al_Quds_Street',  12, 'layla.h@showroom.com',  '1995-03-14', '2022-01-10', '0591111101', 176, 25, 'sales',      '1234'),
+('Omar',   'Khaled', 'Saleh',   'Nablus',   'Rafidia',          7, 'omar.s@showroom.com',   '1992-07-21', '2021-05-03', '0591111102', 180, 26, 'purchasing', '1234'),
+('Huda',   'Yousef', 'Nasser',  'Ramallah', 'Al_Irsal',         3, 'huda.n@showroom.com',   '1988-11-02', '2019-09-01', '0591111103', 160, 40, 'manager',    '1234'),
+('Samer',  'Ali',    'Qasem',   'Jenin',    'Al_Aqsa_Street',   9, 'samer.q@showroom.com',  '1996-01-30', '2023-02-15', '0591111104', 190, 20, NULL, NULL),
+('Tareq',  'Omar',   'Zaid',    'Hebron',   'Ein_Sara',        15, 'tareq.z@showroom.com',  '1994-05-18', '2022-08-22', '0591111105', 185, 20, NULL, NULL),
+('Yazan',  'Majed',  'Odeh',    'Nablus',   'Al_Maajeen',       4, 'yazan.o@showroom.com',  '1999-09-09', '2024-03-01', '0591111106', 170, 18, NULL, NULL),
+('Khaled', 'Nabil',  'Haddad',  'Hebron',   'Al_Salam',        21, 'khaled.h@showroom.com', '1990-12-25', '2020-06-12', '0591111107', 176, 22, NULL, NULL),
+('Rami',   'Fadi',   'Mansour', 'Ramallah', 'Al_Masyoun',       6, 'rami.m@showroom.com',   '1993-04-04', '2021-11-30', '0591111108', 176, 22, NULL, NULL),
+('Dana',   'Sami',   'Barakat', 'Nablus',   'Al_Hayah',         8, 'dana.b@showroom.com',   '1997-08-16', '2023-07-05', '0591111109', 168, 23, NULL, NULL),
+('Nour',   'Adel',   'Khalil',  'Jenin',    'Al_Zaitoona',     14, 'nour.k@showroom.com',   '1998-02-27', '2024-01-20', '0591111110', 168, 23, NULL, NULL);
+
+-- ACCOUNTANT (employees 1, 2)
+INSERT INTO ACCOUNTANT (accountant_role, employee_id) VALUES ('Customer Accountant', 1);
+INSERT INTO ACCOUNTANT (accountant_role, employee_id) VALUES ('Supplyment Accountant', 2);
+
+-- MANAGER (employee 3)
+INSERT INTO MANAGER (manager_office_number, employee_id) VALUES (101, 3);
+
+-- DELIVERY_STAFF (employees 4, 5, 6)
+INSERT INTO DELIVERY_STAFF (delivery_staff_role, employee_id, delivery_van_license) VALUES ('Driver', 4, 'VAN-1001');
+INSERT INTO DELIVERY_STAFF (delivery_staff_role, employee_id, delivery_van_license) VALUES ('Driver', 5, 'VAN-1002');
+INSERT INTO DELIVERY_STAFF (delivery_staff_role, employee_id, delivery_van_license) VALUES ('Helper', 6, 'VAN-1003');
+
+-- DELIVERY (5 rows)
+INSERT INTO DELIVERY VALUES (1, 4, '2026-03-03', 'Nablus', 'Al_Quds', 12, 2, 'Delivered');
+INSERT INTO DELIVERY VALUES (2, 5, '2026-03-06', 'Nablus', 'Al_Salam', 7, 1, 'Delivered');
+INSERT INTO DELIVERY VALUES (3, 4, '2026-03-12', 'Ramallah', 'Rukab', 21, 4, 'On_Way');
+INSERT INTO DELIVERY VALUES (4, 6, '2026-03-15', 'Jenin', 'Cinema_St', 9, 3, 'Pending');
+INSERT INTO DELIVERY VALUES (5, 5, '2026-03-22', 'Hebron', 'Al_Shuhada', 15, 2, 'Pending');
+
+-- WAREHOUSE_KEEPER (employees 7, 8)
+INSERT INTO WAREHOUSE_KEEPER (employee_id) VALUES (7);
+INSERT INTO WAREHOUSE_KEEPER (employee_id) VALUES (8);
+
+-- SALES_ASSISTANT (employees 9, 10)
+INSERT INTO SALES_ASSISTANT (sales_assistant_section, employee_id) VALUES ('Bedroom', 9);
+INSERT INTO SALES_ASSISTANT (sales_assistant_section, employee_id) VALUES ('Living Room', 10);
+
 --لهون
