@@ -39,6 +39,8 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableCellRenderer;
+import com.mycompany.furnitureshowroom.classes.SizeandColorOptions;
+
 
 public class InventoryPanel extends javax.swing.JPanel {
 
@@ -48,6 +50,7 @@ public class InventoryPanel extends javax.swing.JPanel {
     
     private JLabel[] labels;
     private InventoryDB idb;
+    private String[] allSizes = new String[0];
     
     public InventoryPanel() {
         
@@ -178,6 +181,12 @@ public class InventoryPanel extends javax.swing.JPanel {
                 price_textfield.setText(plainPrice(inventory_show_table.getValueAt(row, 5)));
             }});
     
+        furniture_combo.addActionListener(e -> {
+            FurnitureClass f = (FurnitureClass) furniture_combo.getSelectedItem();
+            String[] sizes = f == null ? allSizes : SizeandColorOptions.sizesFor(f.getFurnitureCategory());
+            size_combo.setModel(new DefaultComboBoxModel<>(sizes));
+            size_combo.setSelectedIndex(-1);});
+        
     }
 
     // يحوّل 13000.00 إلى 13000
@@ -225,9 +234,13 @@ public class InventoryPanel extends javax.swing.JPanel {
             size_combo.setModel(new DefaultComboBoxModel<>(db.getSizes().toArray(new String[0])));
 
             furniture_combo.setSelectedIndex(-1);
+            furniture_combo.setSelectedIndex(-1);
             warehouse_combo.setSelectedIndex(-1);
             color_combo.setSelectedIndex(-1);
+            size_combo.setModel(new DefaultComboBoxModel<>(allSizes));
             size_combo.setSelectedIndex(-1);
+            allSizes = db.getSizes().toArray(new String[0]);
+            
         }
         catch (Exception ex) {
             ex.printStackTrace();
