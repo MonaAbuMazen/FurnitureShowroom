@@ -1,6 +1,5 @@
 package com.mycompany.furnitureshowroom.gui;
 
-import com.mycompany.furnitureshowroom.jdbc.JDBConnection;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -14,15 +13,6 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
-import java.io.InputStream;
-import java.sql.Connection;
-import java.util.HashMap;
-import java.util.Map;
-import javax.swing.JOptionPane;
-import javax.swing.SwingWorker;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.view.JasperViewer;
 
 public class ManagerDashboardPanel extends JPanel {
 
@@ -35,9 +25,6 @@ public class ManagerDashboardPanel extends JPanel {
     private JButton furnitureButton;
     private JButton warehouseButton;
     private JButton activeButton;
-    private JButton reportsButton;
-    private JButton supplymentReportButton;
-    
     private final CardLayout cards = new CardLayout();
     private final JPanel pagesContainer = new JPanel(cards);
     private JLabel pageTitle;
@@ -78,9 +65,6 @@ public class ManagerDashboardPanel extends JPanel {
     addEmployeeButton = createMenuButton("Add Employee");
     furnitureButton = createMenuButton("Furniture");
     warehouseButton = createMenuButton("Warehouse");
-    reportsButton = createMenuButton("Inventory Report");
-    supplymentReportButton = createMenuButton("Purchases Report");
-    
     sidebar.add(employeesButton);
     sidebar.add(Box.createVerticalStrut(10));
     sidebar.add(addEmployeeButton);
@@ -88,10 +72,6 @@ public class ManagerDashboardPanel extends JPanel {
     sidebar.add(furnitureButton);
     sidebar.add(Box.createVerticalStrut(10));
     sidebar.add(warehouseButton);
-    sidebar.add(Box.createVerticalStrut(10));
-    sidebar.add(reportsButton);
-    sidebar.add(Box.createVerticalStrut(10));
-    sidebar.add(supplymentReportButton);
 
     sidebar.add(Box.createVerticalGlue());
 
@@ -106,9 +86,6 @@ public class ManagerDashboardPanel extends JPanel {
     addEmployeeButton.addActionListener(e -> showCard("addemployee", "Add Employee"));
     furnitureButton.addActionListener(e -> showCard("furniture", "Furniture"));
     warehouseButton.addActionListener(e -> showCard("warehouse", "Warehouse"));
-    reportsButton.addActionListener(e -> showInventoryReport());
-    supplymentReportButton.addActionListener(e -> showSupplymentReport());
-    
     setActiveButton(employeesButton);
 
     return sidebar;
@@ -189,89 +166,5 @@ public class ManagerDashboardPanel extends JPanel {
             setActiveButton(warehouseButton);
         
     }
-    
-    private void showInventoryReport() {
-        setActiveButton(reportsButton);
-        reportsButton.setEnabled(false);
 
-        new SwingWorker<JasperPrint, Void>() {
-        @Override
-        protected JasperPrint doInBackground() throws Exception {
-            InputStream jrxmlStream = getClass().getResourceAsStream("/reports/inventory_report.jrxml");
-            if (jrxmlStream == null) {
-                throw new IllegalStateException("لم يتم العثور على /reports/inventory_report.jrxml");
-            }
-
-            net.sf.jasperreports.engine.JasperReport report =
-                    net.sf.jasperreports.engine.JasperCompileManager.compileReport(jrxmlStream);
-
-            try (Connection conn = new JDBConnection().getConnection()) {
-                Map<String, Object> params = new HashMap<>();
-                return JasperFillManager.fillReport(report, params, conn);
-            }
-        }
-
-            @Override
-            protected void done() {
-                reportsButton.setEnabled(true);
-                try {
-                    JasperPrint print = get();
-                    JasperViewer viewer = new JasperViewer(print, false);
-                    viewer.setTitle("Inventory Report");
-                    viewer.setVisible(true);
-                } catch (Exception ex) {
-                    ex.printStackTrace();
-                    JOptionPane.showMessageDialog(
-                            ManagerDashboardPanel.this,
-                            "Can't opent report\n" + ex.getMessage(),
-                            "Report Error",
-                            JOptionPane.ERROR_MESSAGE
-                    );
-                }
-            }
-        }.execute();
-    }
-    
-    private void showSupplymentReport() {
-        setActiveButton(supplymentReportButton);
-        supplymentReportButton.setEnabled(false);
-
-        new SwingWorker<JasperPrint, Void>() {
-            @Override
-            protected JasperPrint doInBackground() throws Exception {
-                InputStream jrxmlStream = getClass().getResourceAsStream("/reports/supplyment_report.jrxml");
-                if (jrxmlStream == null) {
-                    throw new IllegalStateException("لم يتم العثور على /reports/supplyment_report.jrxml");
-                }
-
-                net.sf.jasperreports.engine.JasperReport report =
-                        net.sf.jasperreports.engine.JasperCompileManager.compileReport(jrxmlStream);
-
-                try (Connection conn = com.mycompany.furnitureshowroom.jdbc.JDBConnection.getConnection()) {
-                    Map<String, Object> params = new HashMap<>();
-                    return JasperFillManager.fillReport(report, params, conn);
-                }
-            }
-
-            @Override
-            protected void done() {
-                supplymentReportButton.setEnabled(true);
-                try {
-                    JasperPrint print = get();
-                    JasperViewer viewer = new JasperViewer(print, false);
-                    viewer.setTitle("Suppliers Purchases Report");
-                    viewer.setVisible(true);
-                } catch (Exception ex) {
-                    ex.printStackTrace();
-                    JOptionPane.showMessageDialog(
-                            ManagerDashboardPanel.this,
-                            "تعذر فتح تقرير المشتريات:\n" + ex.getMessage(),
-                            "Report Error",
-                            JOptionPane.ERROR_MESSAGE
-                    );
-                }
-            }
-        }.execute();
-    }
-    
 }
