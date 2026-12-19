@@ -21,6 +21,10 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
+import com.mycompany.furnitureshowroom.db_access.DeliveryDB;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+
 
 public class DeliveriesPanel extends JPanel {
 
@@ -217,6 +221,17 @@ public class DeliveriesPanel extends JPanel {
                 pageScrollPane,
                 BorderLayout.CENTER
         );
+        // Load deliveries when the panel is first opened.
+refreshDeliveries();
+
+// Reload deliveries whenever the panel is shown again.
+addComponentListener(new ComponentAdapter() {
+
+    @Override
+    public void componentShown(ComponentEvent e) {
+        refreshDeliveries();
+    }
+});
     }
 
 
@@ -932,49 +947,81 @@ public class DeliveriesPanel extends JPanel {
     // UPDATE SELECTED DELIVERY STATUS
     // =========================================
 
-    private void updateSelectedDeliveryStatus() {
+    // =========================================
+// UPDATE SELECTED DELIVERY STATUS
+// =========================================
 
-        int viewRow = deliveriesTable.getSelectedRow();
+private void updateSelectedDeliveryStatus() {
 
-        if (viewRow == -1) {
-            return;
-        }
+    int viewRow = deliveriesTable.getSelectedRow();
 
-        int modelRow =
-                deliveriesTable.convertRowIndexToModel(viewRow);
-
-        String newStatus;
-
-        if (deliveredRadioButton.isSelected()) {
-
-            newStatus = "Delivered";
-
-        } else if (notDeliveredRadioButton.isSelected()) {
-
-            newStatus = "Not Delivered";
-
-        } else {
-
-            return;
-        }
-
-        // Update the displayed table model.
-        deliveryTableModel.setValueAt(
-                newStatus,
-                modelRow,
-                10
-        );
-
-        // Refresh search and status filters.
-        applyFilters();
-
-        selectedDeliveryLabel.setText(
-                "Selected Delivery: #" +
-                getCellValue(modelRow, 0)
-        );
+    if (viewRow == -1) {
+        return;
     }
 
+    int modelRow =
+            deliveriesTable.convertRowIndexToModel(viewRow);
 
+    int deliveryId = Integer.parseInt(
+            getCellValue(modelRow, 0)
+    );
+
+    String newStatus;
+    String databaseStatus;
+
+    if (deliveredRadioButton.isSelected()) {
+
+        newStatus = "Delivered";
+        databaseStatus = "Delivered";
+
+    } else if (notDeliveredRadioButton.isSelected()) {
+
+        newStatus = "Not Delivered";
+        databaseStatus = "Pending";
+
+    } else {
+
+        return;
+    }
+
+    // Update the database first.
+    boolean updated =
+            new DeliveryDB().updateDeliveryStatus(
+                    deliveryId,
+                    databaseStatus
+            );
+
+    if (!updated) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Failed to update delivery status.",
+                "Update Error",
+                JOptionPane.ERROR_MESSAGE
+        );
+
+        return;
+    }
+
+    // Update the displayed table after database success.
+    deliveryTableModel.setValueAt(
+            newStatus,
+            modelRow,
+            10
+    );
+
+    // Reapply search and status filters.
+    applyFilters();
+
+    selectedDeliveryLabel.setText(
+            "Selected Delivery: #" + deliveryId
+    );
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Delivery status updated successfully."
+    );
+}
     // =========================================
     // STATUS MAPPING
     // =========================================
@@ -1124,5 +1171,29 @@ public class DeliveriesPanel extends JPanel {
             }
         }
     }
+// =========================================
+// LOAD DELIVERIES FROM DATABASE
+// =========================================
 
+public void refreshDeliveries() {
+
+    // Clear the previous table data.
+    deliveryTableModel.setRowCount(0);
+
+    // Clear previously selected delivery details.
+    deliveriesTable.clearSelection();
+    clearDetails();
+
+    // Retrieve deliveries from the database.
+    ArrayList<Object[]> rows =
+            new DeliveryDB().getAllDeliveryRows();
+
+    // Add the retrieved rows to the table.
+    for (Object[] row : rows) {
+        deliveryTableModel.addRow(row);
+    }
+
+    // Reapply the current search and status filters.
+    applyFilters();
+}
 }

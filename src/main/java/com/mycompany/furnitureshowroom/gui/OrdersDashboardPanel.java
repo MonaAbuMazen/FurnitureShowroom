@@ -175,21 +175,19 @@ private JPanel createContentArea() {
     // Pages container
     pagesContainer.setBackground(BACKGROUND);
 
-    // Create the Orders page
-    ordersPanel = new OrdersPanel(
-            () -> showCard("newOrder", "New Order")
-    );
+  // Create the Orders page
+ordersPanel = new OrdersPanel(
+        () -> openOrderForm(OrderFormPanel.Mode.ADD, null),
 
-    // Create the New Order page
-    orderFormPanel = new OrderFormPanel(
-            OrderFormPanel.Mode.ADD,
-            null,
-            () -> showCard("orders", "Orders")
-    );
+        orderId -> openOrderForm(
+                OrderFormPanel.Mode.VIEW, orderId),
 
-    // Register pages in CardLayout
-    pagesContainer.add(ordersPanel, "orders");
-    pagesContainer.add(orderFormPanel, "newOrder");
+        orderId -> openOrderForm(
+                OrderFormPanel.Mode.EDIT, orderId)
+);
+
+// Register the Orders page
+pagesContainer.add(ordersPanel, "orders");
 
     pagesContainer.add(
         new InstallmentsPanel(),
@@ -204,6 +202,40 @@ private JPanel createContentArea() {
     contentArea.add(pagesContainer, BorderLayout.CENTER);
 
     return contentArea;
+}
+
+private void openOrderForm(
+        OrderFormPanel.Mode mode,
+        Integer selectedOrderId) {
+
+    if (orderFormPanel != null) {
+        pagesContainer.remove(orderFormPanel);
+    }
+
+    String title;
+
+    if (mode == OrderFormPanel.Mode.ADD) {
+        title = "New Order";
+
+    } else if (mode == OrderFormPanel.Mode.VIEW) {
+        title = "Order Details";
+
+    } else {
+        title = "Edit Order";
+    }
+
+    orderFormPanel = new OrderFormPanel(
+            mode,
+            selectedOrderId,
+            () -> showCard("orders", "Orders")
+    );
+
+    pagesContainer.add(orderFormPanel, "orderForm");
+
+    pagesContainer.revalidate();
+    pagesContainer.repaint();
+
+    showCard("orderForm", title);
 }
 
 private JPanel createPlaceholderPage(String pageName) {

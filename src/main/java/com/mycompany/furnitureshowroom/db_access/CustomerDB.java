@@ -6,6 +6,9 @@ import com.mycompany.furnitureshowroom.jdbc.JDBConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import java.sql.SQLException;
 
 public class CustomerDB {
 
@@ -36,6 +39,46 @@ public class CustomerDB {
         }
     }
     
+    // Transaction-aware insertion method.
+// Returns the generated customer ID without closing the shared connection.
+public int insertCustomer(Connection con, CustomerClass customer)
+        throws SQLException {
+
+    String qry = "INSERT INTO CUSTOMER "
+            + "(customer_first_name, customer_middle_name, "
+            + "customer_last_name, customer_primary_phone, "
+            + "customer_secondary_phone) "
+            + "VALUES (?, ?, ?, ?, ?)";
+
+    try (PreparedStatement ps = con.prepareStatement(
+            qry, Statement.RETURN_GENERATED_KEYS)) {
+
+        ps.setString(1, customer.getCustomerFirstName());
+        ps.setString(2, customer.getCustomerMiddleName());
+        ps.setString(3, customer.getCustomerLastName());
+        ps.setString(4, customer.getCustomerPrimaryPhone());
+        ps.setString(5, customer.getCustomerSecondaryPhone());
+
+        int rowsAffected = ps.executeUpdate();
+
+        if (rowsAffected != 1) {
+            throw new SQLException("Failed to insert customer.");
+        }
+
+        try (ResultSet rs = ps.getGeneratedKeys()) {
+
+            if (rs.next()) {
+                int customerId = rs.getInt(1);
+
+                customer.setCustomerId(customerId);
+
+                return customerId;
+            }
+        }
+
+        throw new SQLException("Failed to retrieve generated customer ID.");
+    }
+}
     
 public java.util.ArrayList<CustomerClass> getAllCustomers() {
 
