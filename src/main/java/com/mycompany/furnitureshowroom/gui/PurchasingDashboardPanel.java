@@ -15,6 +15,18 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
+import com.mycompany.furnitureshowroom.jdbc.JDBConnection;
+import java.io.InputStream;
+import java.sql.Connection;
+import java.util.HashMap;
+import java.util.Map;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.view.JasperViewer;
 
 
 /**
@@ -34,6 +46,8 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
     private JButton inventoryButton;
     private JButton warehouseButton;
     private JButton furnitureButton;
+    private JButton inventoryReportButton;
+    private JButton supplymentReportButton;
     private JButton activeButton;
     
     
@@ -83,6 +97,8 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         suppliersButton = createMenuButton("Suppliers");
         supplymentsButton = createMenuButton("Supplyments");
         inventoryButton = createMenuButton("Inventory");
+        inventoryReportButton = createMenuButton("Inventory Report");
+        supplymentReportButton = createMenuButton("Purchases Report");
         
         sidebar.add(suppliersButton);
         sidebar.add(Box.createVerticalStrut(10));
@@ -91,6 +107,12 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         sidebar.add(Box.createVerticalStrut(10));
         
         sidebar.add(inventoryButton);
+        sidebar.add(Box.createVerticalStrut(10));
+
+        sidebar.add(inventoryReportButton);
+        sidebar.add(Box.createVerticalStrut(10));
+
+        sidebar.add(supplymentReportButton);
         sidebar.add(Box.createVerticalStrut(10));
         
         sidebar.add(Box.createVerticalGlue());
@@ -104,6 +126,10 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         suppliersButton.addActionListener(e -> showCard("suppliers", "Suppliers"));
         supplymentsButton.addActionListener(e -> showCard("supplyments", "Supplyments"));
         inventoryButton.addActionListener(e -> showCard("inventory", "Inventory"));
+        inventoryReportButton.addActionListener(e ->
+                openReport(inventoryReportButton, "inventory_report.jrxml", "Inventory Report"));
+        supplymentReportButton.addActionListener(e ->
+                openReport(supplymentReportButton, "supplyment_report.jrxml", "Suppliers Purchases Report"));
         
         setActiveButton(suppliersButton);
         
@@ -191,6 +217,53 @@ public class PurchasingDashboardPanel extends javax.swing.JPanel {
         
     }
     
+    // يفتح تقرير Jasper بدون ما يعلّق الواجهة (التحميل بالخلفية)
+    private void openReport(JButton button, String file, String title) {
+
+        button.setEnabled(false);
+
+        new SwingWorker<JasperPrint, Void>() {
+
+            @Override
+            protected JasperPrint doInBackground() throws Exception {
+
+                try (InputStream in = getClass().getResourceAsStream("/reports/" + file)) {
+
+                    if (in == null)
+                        throw new IllegalStateException("Report file not found: /reports/" + file);
+
+                    JasperReport report = JasperCompileManager.compileReport(in);
+
+                    try (Connection conn = new JDBConnection().getConnection()) {
+                        Map<String, Object> params = new HashMap<>();
+                        return JasperFillManager.fillReport(report, params, conn);
+                    }
+                }
+            }
+
+            @Override
+            protected void done() {
+
+                button.setEnabled(true);
+
+                try {
+
+                    JasperViewer viewer = new JasperViewer(get(), false);
+                    viewer.setTitle(title);
+                    viewer.setVisible(true);
+
+                } catch (Exception ex) {
+
+                    ex.printStackTrace();
+                    JOptionPane.showMessageDialog(PurchasingDashboardPanel.this,
+                            "Could not open the report:\n" + ex.getMessage(),
+                            "Report Error", JOptionPane.ERROR_MESSAGE);
+
+                }
+            }
+        }.execute();
+    }
+
     public void setOnLogout(Runnable onLogout){
         this.onLogout = onLogout;
     }

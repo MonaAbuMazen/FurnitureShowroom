@@ -1,0 +1,8 @@
+Furniture Showroom Management System
+
+Full project on GitHub:
+https://github.com/MonaAbuMazen/FurnitureShowroom
+
+This ZIP is a reduced copy of the project (build output and large media removed).
+The full project, including all files and the README, is at the link above.
+Database script: sql/schema.sql

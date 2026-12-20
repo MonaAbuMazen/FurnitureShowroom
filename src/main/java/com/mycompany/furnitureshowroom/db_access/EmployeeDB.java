@@ -268,7 +268,7 @@ public class EmployeeDB {
 
         String sql;
 
-        if(e instanceof DeliveryStaffClass d){
+        if(e instanceof DeliveryStaffClass d) {
             sql = "INSERT INTO DELIVERY_STAFF (delivery_staff_role, employee_id, delivery_van_license) VALUES (?, ?, ?)";
             try(PreparedStatement ps = c.prepareStatement(sql)){
                 ps.setString(1, d.getDeliveryStaffRole());
@@ -276,8 +276,7 @@ public class EmployeeDB {
                 ps.setString(3, d.getDeliveryVanLicense());
                 ps.executeUpdate();
             }
-        }
-        else if(e instanceof WarehouseKeeperClass){
+        } else if(e instanceof WarehouseKeeperClass){
             sql = "INSERT INTO WAREHOUSE_KEEPER (employee_id) VALUES (?)";
             try(PreparedStatement ps = c.prepareStatement(sql)){
                 ps.setInt(1, id);

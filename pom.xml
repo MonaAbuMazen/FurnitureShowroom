@@ -10,32 +10,36 @@
         <maven.compiler.release>26</maven.compiler.release>
         <exec.mainClass>com.mycompany.furnitureshowroom.FurnitureShowroom</exec.mainClass>
     </properties>
-    
+
     <dependencies>
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <version>42.7.14</version>
         </dependency>
-        
+
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports</artifactId>
+            <version>6.21.2</version>
+        </dependency>
+
         <dependency>
             <groupId>net.imagej</groupId>
             <artifactId>ij</artifactId>
             <version>1.54p</version>
         </dependency>
-        
+
         <dependency>
             <groupId>com.toedter</groupId>
             <artifactId>jcalendar</artifactId>
             <version>1.4</version>
         </dependency>
-        
+
         <dependency>
             <groupId>com.formdev</groupId>
             <artifactId>flatlaf</artifactId>
             <version>3.5.4</version>
         </dependency>
-
-    </dependencies>    
-    
+    </dependencies>
 </project>

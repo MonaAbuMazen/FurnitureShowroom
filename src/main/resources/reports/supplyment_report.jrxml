@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="supplyment_report" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+              uuid="9a1b2c3d-1111-4444-8888-999900002222">
+
+    <queryString language="SQL"><![CDATA[
+        SELECT
+            s.supplyment_id,
+            s.supplier_id,
+            s.furniture_id,
+            f.furniture_category,
+            s.warehouse_id,
+            s.supply_date,
+            s.supplied_color,
+            s.supplied_size,
+            s.supplied_quantity,
+            s.furniture_purchase_price,
+            (s.supplied_quantity * s.furniture_purchase_price) AS line_total
+        FROM SUPPLYMENT s
+        LEFT JOIN FURNITURE f ON s.furniture_id = f.furniture_id
+        ORDER BY s.supplyment_id ASC
+    ]]></queryString>
+
+    <field name="supplyment_id" class="java.lang.Integer"/>
+    <field name="supplier_id" class="java.lang.Integer"/>
+    <field name="furniture_id" class="java.lang.Integer"/>
+    <field name="furniture_category" class="java.lang.String"/>
+    <field name="warehouse_id" class="java.lang.Integer"/>
+    <field name="supply_date" class="java.sql.Date"/>
+    <field name="supplied_color" class="java.lang.String"/>
+    <field name="supplied_size" class="java.lang.String"/>
+    <field name="supplied_quantity" class="java.lang.Integer"/>
+    <field name="furniture_purchase_price" class="java.math.BigDecimal"/>
+    <field name="line_total" class="java.math.BigDecimal"/>
+
+    <variable name="total_qty" class="java.lang.Integer" calculation="Sum">
+        <variableExpression><![CDATA[$F{supplied_quantity}]]></variableExpression>
+    </variable>
+    <variable name="total_cost" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{line_total}]]></variableExpression>
+    </variable>
+
+    <title>
+        <band height="55" splitType="Stretch">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="45" backcolor="#1F2937" uuid="11111111-1111-1111-1111-111111111101"/>
+                <graphicElement><pen lineWidth="0.0"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="15" y="8" width="360" height="30" forecolor="#FFFFFF" uuid="22222222-2222-2222-2222-222222222201"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Suppliers Purchases Report]]></text>
+            </staticText>
+            <textField pattern="yyyy-MM-dd">
+                <reportElement x="430" y="12" width="110" height="22" forecolor="#E5E7EB" uuid="33333333-3333-3333-3333-333333333301"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="28" splitType="Stretch">
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="0" width="45" height="28" backcolor="#E5E7EB" uuid="44444444-4444-4444-4444-444444444401"/>
+                <box><pen lineWidth="0.5" lineColor="#9CA3AF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="45" y="0" width="60" height="28" backcolor="#E5E7EB" uuid="44444444-4444-4444-4444-444444444402"/>
+                <box><pen lineWidth="0.5" lineColor="#9CA3AF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement>
+                <text><![CDATA[Supplier]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="105" y="0" width="105" height="28" backcolor="#E5E7EB" uuid="44444444-4444-4444-4444-444444444403"/>
+                <box><pen lineWidth="0.5" lineColor="#9CA3AF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement>
+                <text><![CDATA[Category]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="210" y="0" width="75" height="28" backcolor="#E5E7EB" uuid="44444444-4444-4444-4444-444444444404"/>
+                <box><pen lineWidth="0.5" lineColor="#9CA3AF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement>
+                <text><![CDATA[Date]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="285" y="0" width="70" height="28" backcolor="#E5E7EB" uuid="44444444-4444-4444-4444-444444444405"/>
+                <box><pen lineWidth="0.5" lineColor="#9CA3AF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement>
+                <text><![CDATA[Color/Size]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="355" y="0" width="50" height="28" backcolor="#E5E7EB" uuid="44444444-4444-4444-4444-444444444406"/>
+                <box><pen lineWidth="0.5" lineColor="#9CA3AF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement>
+                <text><![CDATA[Qty]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="405" y="0" width="70" height="28" backcolor="#E5E7EB" uuid="44444444-4444-4444-4444-444444444407"/>
+                <box><pen lineWidth="0.5" lineColor="#9CA3AF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement>
+                <text><![CDATA[Unit Price]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="475" y="0" width="80" height="28" backcolor="#E5E7EB" uuid="44444444-4444-4444-4444-444444444408"/>
+                <box><pen lineWidth="0.5" lineColor="#9CA3AF"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement>
+                <text><![CDATA[Total]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="24" splitType="Stretch">
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="0" width="45" height="24" uuid="55555555-5555-5555-5555-555555555501"/>
+                <box><pen lineWidth="0.4" lineColor="#D1D5DB"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{supplyment_id}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="45" y="0" width="60" height="24" uuid="55555555-5555-5555-5555-555555555502"/>
+                <box><pen lineWidth="0.4" lineColor="#D1D5DB"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{supplier_id}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="105" y="0" width="105" height="24" uuid="55555555-5555-5555-5555-555555555503"/>
+                <box leftPadding="3"><pen lineWidth="0.4" lineColor="#D1D5DB"/></box>
+                <textElement verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{furniture_category}]]></textFieldExpression>
+            </textField>
+            <textField pattern="yyyy-MM-dd" isBlankWhenNull="true">
+                <reportElement x="210" y="0" width="75" height="24" uuid="55555555-5555-5555-5555-555555555504"/>
+                <box><pen lineWidth="0.4" lineColor="#D1D5DB"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{supply_date}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="285" y="0" width="70" height="24" uuid="55555555-5555-5555-5555-555555555505"/>
+                <box leftPadding="3"><pen lineWidth="0.4" lineColor="#D1D5DB"/></box>
+                <textElement verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{supplied_color} + " / " + $F{supplied_size}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="355" y="0" width="50" height="24" uuid="55555555-5555-5555-5555-555555555506"/>
+                <box><pen lineWidth="0.4" lineColor="#D1D5DB"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{supplied_quantity}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00" isBlankWhenNull="true">
+                <reportElement x="405" y="0" width="70" height="24" uuid="55555555-5555-5555-5555-555555555507"/>
+                <box rightPadding="4"><pen lineWidth="0.4" lineColor="#D1D5DB"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{furniture_purchase_price}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00" isBlankWhenNull="true">
+                <reportElement x="475" y="0" width="80" height="24" uuid="55555555-5555-5555-5555-555555555508"/>
+                <box rightPadding="4"><pen lineWidth="0.4" lineColor="#D1D5DB"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{line_total}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="34" splitType="Stretch">
+            <textField isBlankWhenNull="true">
+                <reportElement x="280" y="6" width="125" height="22" uuid="66666666-6666-6666-6666-666666666601"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font isBold="true" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Total Qty: " + ($V{total_qty} == null ? 0 : $V{total_qty})]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00" isBlankWhenNull="true">
+                <reportElement x="410" y="6" width="145" height="22" uuid="66666666-6666-6666-6666-666666666602"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font isBold="true" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Total Cost: " + ($V{total_cost} == null ? java.math.BigDecimal.ZERO : $V{total_cost})]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

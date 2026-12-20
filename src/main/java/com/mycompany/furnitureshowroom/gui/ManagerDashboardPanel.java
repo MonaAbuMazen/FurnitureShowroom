@@ -25,7 +25,6 @@ public class ManagerDashboardPanel extends JPanel {
     private JButton furnitureButton;
     private JButton warehouseButton;
     private JButton activeButton;
-
     private final CardLayout cards = new CardLayout();
     private final JPanel pagesContainer = new JPanel(cards);
     private JLabel pageTitle;
@@ -40,59 +39,57 @@ public class ManagerDashboardPanel extends JPanel {
         add(createContentArea(), BorderLayout.CENTER);
     }
 
-    private JPanel createSideBar(){
+    private JPanel createSideBar() {
 
-        JPanel sidebar = new JPanel();
-        sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
-        sidebar.setPreferredSize(new Dimension(240, 0));
-        sidebar.setBackground(DARK_BROWN);
-        sidebar.setBorder(BorderFactory.createEmptyBorder(45, 12, 25, 12));
+    JPanel sidebar = new JPanel();
+    sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
+    sidebar.setPreferredSize(new Dimension(240, 0));
+    sidebar.setBackground(DARK_BROWN);
+    sidebar.setBorder(BorderFactory.createEmptyBorder(45, 12, 25, 12));
 
-        JLabel logo = new JLabel("Furniture Showroom");
-        logo.setForeground(new Color(250, 239, 222));
-        logo.setFont(new Font("serif", Font.PLAIN, 23));
-        logo.setAlignmentX(Component.LEFT_ALIGNMENT);
-        sidebar.add(logo);
-        sidebar.add(Box.createVerticalStrut(35));
+    JLabel logo = new JLabel("Furniture Showroom");
+    logo.setForeground(new Color(250, 239, 222));
+    logo.setFont(new Font("serif", Font.PLAIN, 23));
+    logo.setAlignmentX(Component.LEFT_ALIGNMENT);
+    sidebar.add(logo);
+    sidebar.add(Box.createVerticalStrut(35));
 
-        JPanel separator = new JPanel();
-        separator.setBackground(new Color(210, 180, 145));
-        separator.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
-        separator.setAlignmentX(Component.LEFT_ALIGNMENT);
-        sidebar.add(separator);
-        sidebar.add(Box.createVerticalStrut(35));
+    JPanel separator = new JPanel();
+    separator.setBackground(new Color(210, 180, 145));
+    separator.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
+    separator.setAlignmentX(Component.LEFT_ALIGNMENT);
+    sidebar.add(separator);
+    sidebar.add(Box.createVerticalStrut(35));
 
-        employeesButton = createMenuButton("Employees");
-        addEmployeeButton = createMenuButton("Add Employee");
-        furnitureButton = createMenuButton("Furniture");
-        warehouseButton = createMenuButton("Warehouse");
+    employeesButton = createMenuButton("Employees");
+    addEmployeeButton = createMenuButton("Add Employee");
+    furnitureButton = createMenuButton("Furniture");
+    warehouseButton = createMenuButton("Warehouse");
+    sidebar.add(employeesButton);
+    sidebar.add(Box.createVerticalStrut(10));
+    sidebar.add(addEmployeeButton);
+    sidebar.add(Box.createVerticalStrut(10));
+    sidebar.add(furnitureButton);
+    sidebar.add(Box.createVerticalStrut(10));
+    sidebar.add(warehouseButton);
 
-        sidebar.add(employeesButton);
-        sidebar.add(Box.createVerticalStrut(10));
-        sidebar.add(addEmployeeButton);
-        sidebar.add(Box.createVerticalStrut(10));
-        sidebar.add(furnitureButton);
-        sidebar.add(Box.createVerticalStrut(10));
-        sidebar.add(warehouseButton);
-        
-        sidebar.add(Box.createVerticalGlue());
+    sidebar.add(Box.createVerticalGlue());
 
-        JButton logoutButton = createMenuButton("Log out");
-        logoutButton.addActionListener(e -> {
-            if (onLogout != null)
-                onLogout.run();
-        });
-        sidebar.add(logoutButton);
+    JButton logoutButton = createMenuButton("Log out");
+    logoutButton.addActionListener(e -> {
+        if (onLogout != null)
+            onLogout.run();
+    });
+    sidebar.add(logoutButton);
 
-        employeesButton.addActionListener(e -> showCard("employees", "Employees"));
-        addEmployeeButton.addActionListener(e -> showCard("addemployee", "Add Employee"));
-        furnitureButton.addActionListener(e -> showCard("furniture", "Furniture"));
-        warehouseButton.addActionListener(e -> showCard("warehouse", "Warehouse"));
+    employeesButton.addActionListener(e -> showCard("employees", "Employees"));
+    addEmployeeButton.addActionListener(e -> showCard("addemployee", "Add Employee"));
+    furnitureButton.addActionListener(e -> showCard("furniture", "Furniture"));
+    warehouseButton.addActionListener(e -> showCard("warehouse", "Warehouse"));
+    setActiveButton(employeesButton);
 
-        setActiveButton(employeesButton);
-
-        return sidebar;
-    }
+    return sidebar;
+}
 
     private JButton createMenuButton(String text){
 
@@ -169,4 +166,5 @@ public class ManagerDashboardPanel extends JPanel {
             setActiveButton(warehouseButton);
         
     }
+
 }

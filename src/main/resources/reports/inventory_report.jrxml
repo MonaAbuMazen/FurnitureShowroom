@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="inventory_report" pageWidth="595" pageHeight="842"
+              columnWidth="515" leftMargin="40" rightMargin="40" topMargin="40" bottomMargin="40">
+
+    <style name="Base" isDefault="true" fontName="SansSerif" fontSize="10"/>
+    <style name="Head" style="Base" mode="Opaque" forecolor="#FFFFFF" backcolor="#5C3A21"
+           hAlign="Center" vAlign="Middle" isBold="true"/>
+    <style name="Qty" style="Base">
+        <conditionalStyle>
+            <conditionExpression><![CDATA[$F{quantity}.intValue() == 0]]></conditionExpression>
+            <style forecolor="#C00000" isBold="true"/>
+        </conditionalStyle>
+    </style>
+
+    <queryString>
+        <![CDATA[
+        SELECT i.inventory_id,
+               f.furniture_category || ' (' || f.furniture_section || ')' AS furniture,
+               w.warehouse_city || ' - ' || w.warehouse_street AS warehouse,
+               i.inventory_color AS color,
+               i.inventory_size AS size,
+               i.inventory_selling_price AS price,
+               (COALESCE((SELECT SUM(s.supplied_quantity) FROM SUPPLYMENT s
+                           WHERE s.furniture_id = i.furniture_id AND s.warehouse_id = i.warehouse_id
+                             AND s.supplied_color = i.inventory_color AND s.supplied_size = i.inventory_size
+                             AND s.supply_date IS NOT NULL), 0)
+              - COALESCE((SELECT SUM(o.ordered_quantity) FROM ORDER_DETAILS o
+                           WHERE o.furniture_id = i.furniture_id AND o.warehouse_id = i.warehouse_id
+                             AND o.ordered_color = i.inventory_color AND o.ordered_size = i.inventory_size), 0))::int AS quantity
+        FROM INVENTORY i
+        JOIN FURNITURE f ON f.furniture_id = i.furniture_id
+        JOIN WAREHOUSE w ON w.warehouse_id = i.warehouse_id
+        ORDER BY i.inventory_id
+        ]]>
+    </queryString>
+
+    <field name="inventory_id" class="java.lang.Integer"/>
+    <field name="furniture"    class="java.lang.String"/>
+    <field name="warehouse"    class="java.lang.String"/>
+    <field name="color"        class="java.lang.String"/>
+    <field name="size"         class="java.lang.String"/>
+    <field name="price"        class="java.math.BigDecimal"/>
+    <field name="quantity"     class="java.lang.Integer"/>
+
+    <title>
+        <band height="60">
+            <staticText>
+                <reportElement x="0" y="0" width="515" height="30"/>
+                <textElement>
+                    <font size="20" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Furniture Showroom - Inventory Report]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="34" width="515" height="18"/>
+                <textFieldExpression><![CDATA["Printed on: " + new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm").format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="24">
+            <staticText>
+                <reportElement style="Head" x="0" y="0" width="35" height="24"/>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Head" x="35" y="0" width="130" height="24"/>
+                <text><![CDATA[Furniture]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Head" x="165" y="0" width="120" height="24"/>
+                <text><![CDATA[Warehouse]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Head" x="285" y="0" width="55" height="24"/>
+                <text><![CDATA[Color]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Head" x="340" y="0" width="65" height="24"/>
+                <text><![CDATA[Size]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Head" x="405" y="0" width="60" height="24"/>
+                <text><![CDATA[Price]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="Head" x="465" y="0" width="50" height="24"/>
+                <text><![CDATA[Qty]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="22">
+            <textField>
+                <reportElement x="0" y="0" width="35" height="22"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{inventory_id}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="35" y="0" width="130" height="22"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{furniture}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="165" y="0" width="120" height="22"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{warehouse}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="285" y="0" width="55" height="22"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{color}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="340" y="0" width="65" height="22"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{size}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement x="405" y="0" width="60" height="22"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{price}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="Qty" x="465" y="0" width="50" height="22"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="21" width="515" height="1" forecolor="#D9CBB8"/>
+            </line>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="20">
+            <textField>
+                <reportElement x="0" y="0" width="515" height="18"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+</jasperReport>
