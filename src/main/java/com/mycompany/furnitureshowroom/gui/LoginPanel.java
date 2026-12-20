@@ -113,6 +113,7 @@ public class LoginPanel extends JPanel {
             }
 
             String type = e.getEmployeeType();
+          
             if (!"Accountant".equals(type) && !"Manager".equals(type)) {
                 showError("This account is not allowed to log in");
                 return;

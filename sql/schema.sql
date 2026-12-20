@@ -503,9 +503,6 @@ INSERT INTO ORDER_DETAILS (furniture_id, order_id, ordered_color, ordered_size, 
 (4, 4, 'white', '3-Door',   4, 3),
 (5, 5, 'white', '6-Seater', 1, 4);
 
---لهون
-
---جديد 12/18/2026
 UPDATE WAREHOUSE SET warehouse_phone = '0568888881' WHERE warehouse_id = 1;
 UPDATE WAREHOUSE SET warehouse_phone = '0568888882' WHERE warehouse_id = 2;
 UPDATE WAREHOUSE SET warehouse_phone = '0568888883' WHERE warehouse_id = 3;
@@ -514,24 +511,13 @@ UPDATE WAREHOUSE SET warehouse_phone = '0568888885' WHERE warehouse_id = 5;
 
 ALTER TABLE SUPPLIER  ADD CONSTRAINT uq_supplier_phone  UNIQUE (supplier_phone);
 ALTER TABLE WAREHOUSE ADD CONSTRAINT uq_warehouse_phone UNIQUE (warehouse_phone);
-<<<<<<< HEAD
---لهون
 
---جديد 12/18/2026
-=======
-
-
->>>>>>> 8a76096 (Dania's Part is Done.)
 DROP TRIGGER IF EXISTS trg_add_inventory ON SUPPLYMENT;
 CREATE TRIGGER trg_add_inventory AFTER INSERT OR UPDATE ON SUPPLYMENT
 FOR EACH ROW EXECUTE FUNCTION add_inventory_row();
 
 TRUNCATE INVENTORY RESTART IDENTITY;
 UPDATE SUPPLYMENT SET supplied_color = supplied_color;
-<<<<<<< HEAD
---لهون
-
---12/18/2026 جديد
 
 TRUNCATE EMPLOYEE RESTART IDENTITY CASCADE;
 
@@ -577,10 +563,6 @@ INSERT INTO WAREHOUSE_KEEPER (employee_id) VALUES (8);
 INSERT INTO SALES_ASSISTANT (sales_assistant_section, employee_id) VALUES ('Bedroom', 9);
 INSERT INTO SALES_ASSISTANT (sales_assistant_section, employee_id) VALUES ('Living Room', 10);
 
---لهون
-=======
-
---new(Dania-19/12)
+-- new (Dania-19/12)
 ALTER TABLE DELIVERY_ORDER
 ADD CONSTRAINT uq_delivery_order_order UNIQUE (order_id);
->>>>>>> 8a76096 (Dania's Part is Done.)

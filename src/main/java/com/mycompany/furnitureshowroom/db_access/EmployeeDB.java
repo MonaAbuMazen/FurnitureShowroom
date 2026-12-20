@@ -22,7 +22,7 @@ import java.util.List;
 
 public class EmployeeDB {
 
-    private static final String BASE =
+   /* private static final String BASE =
         "SELECT e.*, "
       + "CASE WHEN ds.employee_id IS NOT NULL THEN 'Delivery Staff' "
       + "     WHEN wk.employee_id IS NOT NULL THEN 'Warehouse Keeper' "
@@ -38,7 +38,34 @@ public class EmployeeDB {
       + "LEFT JOIN SALES_ASSISTANT sa ON sa.employee_id = e.employee_id "
       + "LEFT JOIN ACCOUNTANT ac ON ac.employee_id = e.employee_id "
       + "LEFT JOIN MANAGER m ON m.employee_id = e.employee_id";
+*/
+    private static final String BASE =   //i changed the order because it wasn't able to enter when i sign in.
+    "SELECT e.*, " +
 
+    "CASE WHEN m.employee_id IS NOT NULL THEN 'Manager' " +
+    "WHEN ac.employee_id IS NOT NULL THEN 'Accountant' " +
+    "WHEN sa.employee_id IS NOT NULL THEN 'Sales Assistant' " +
+    "WHEN wk.employee_id IS NOT NULL THEN 'Warehouse Keeper' " +
+    "WHEN ds.employee_id IS NOT NULL THEN 'Delivery Staff' " +
+    "END AS employee_type, " +
+
+    "COALESCE(m.manager_office_number::text, " +
+    "ac.accountant_role, " +
+    "sa.sales_assistant_section, " +
+    "wk.warehouse_keeper_number::text, " +
+    "ds.delivery_staff_role) AS extra1, " +
+
+    "ds.delivery_van_license AS extra2 " +
+
+    "FROM EMPLOYEE e " +
+
+    "LEFT JOIN DELIVERY_STAFF ds ON ds.employee_id=e.employee_id " +
+    "LEFT JOIN WAREHOUSE_KEEPER wk ON wk.employee_id=e.employee_id " +
+    "LEFT JOIN SALES_ASSISTANT sa ON sa.employee_id=e.employee_id " +
+    "LEFT JOIN ACCOUNTANT ac ON ac.employee_id=e.employee_id " +
+    "LEFT JOIN MANAGER m ON m.employee_id=e.employee_id ";
+    
+    
     private static EmployeeClass map(ResultSet r) throws SQLException {
 
         EmployeeClass e = new EmployeeClass(
